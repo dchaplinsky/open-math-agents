@@ -5,9 +5,9 @@ from itertools import islice
 from math import factorial, isqrt, prod
 
 
-# The 224-bit enclosure in zero-screen.md, in the logarithmic-window calculation.
-LOWER = 109_778_913_489_828_302_543_747_043_369_093_853_212
-UPPER = 109_778_913_489_828_303_110_573_353_482_359_918_563
+# The 224-bit prime-count enclosure in triangular-window.json.
+LOWER = 109_778_913_489_828_302_545_769_034_916_747_181_288
+UPPER = 109_778_913_489_828_303_108_504_849_563_158_714_797
 
 
 def polynomial_for_bits(bits):
@@ -31,16 +31,16 @@ def polynomial_for_bits(bits):
 def check_large_interval():
     candidates = range(isqrt(LOWER-1) + 1, isqrt(UPPER) + 1)
     squares = {m*m for m in candidates}
-    if len(squares) != 27:
+    if len(squares) != 26:
         raise ValueError('The root interval has changed')
 
     def residues(bits):
         return Counter(s % (1 << bits) for s in squares)
 
     residues8 = residues(8)
-    if set(residues8) != {i*i for i in range(16)} or max(residues8.values()) != 2:
+    if set(residues8) != {i*i for i in range(15)} or max(residues8.values()) != 2:
         raise ValueError('Unexpected residues modulo 256')
-    if len(residues(14)) != 26 or len(residues(15)) != 27:
+    if len(residues(14)) != 25 or len(residues(15)) != 26:
         raise ValueError('Unexpected minimum power of two for separating roots')
     if UPPER - LOWER >= 2**69:
         raise ValueError('69 bits do not specify every integer in this interval')

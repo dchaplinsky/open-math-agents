@@ -1,6 +1,6 @@
 # Low bits of prime counts at fourth powers
 
-Write $P=\pi(10^{40})$. The published interval $L\le P\le U$ contains 27 integer squares, with roots from $10{,}477{,}543{,}294{,}581{,}430{,}769$ through $10{,}477{,}543{,}294{,}581{,}430{,}795$. Their residues modulo 256 are precisely $0^2,1^2,\ldots,15^2$. Two roots at most give the same residue. Thus **240 of the 256 possible residues would exclude a square**. Modulo $2^{14}$ two candidate squares still coincide. Modulo $2^{15}$ all 27 are distinct. These counts give no probability for the actual residue. [224-bit enclosure](zero-screen.md#a-logarithmic-average-at-ten-billion) · [Lean proof of the 256-residue implication](PrimePowerBits.lean) · [Integer checks](prime_count_bits.py)
+Write $P=\pi(10^{40})$. The triangular-window enclosure $L\le P\le U$ contains 26 integer squares, with roots from $10{,}477{,}543{,}294{,}581{,}430{,}770$ through $10{,}477{,}543{,}294{,}581{,}430{,}795$. Their residues modulo 256 are precisely $0^2,1^2,\ldots,14^2$. Thus **241 of the 256 possible residues would exclude a square**. Modulo $2^{14}$ two candidate squares still coincide. Modulo $2^{15}$ all 26 are distinct. The actual residue remains unknown. The earlier calculation admitted one additional square, with residue 225. [Current interval and residue checks](triangular-window.md) · [Lean residue implication](FourthPowerWindow.lean) · [Earlier 27-square interval](zero-screen.md#a-logarithmic-average-at-ten-billion)
 
 Knowing 69 low bits determines $P$ within the interval, since $U-L<2^{69}$. This threshold is sharp if only the interval and a fixed number of low bits are given. The square of the first root and the nonsquare obtained by adding $2^{68}$ both lie in the interval. Below are exact formulas for the low bits. Their large sums at $10^{40}$ remain unevaluated.
 
@@ -31,7 +31,7 @@ $$
 The exponent-two term uses the published $\pi(10^{20})$. Gourdon 9.1 and Deleglise–Rivat 7.10 agree on the cube, fourth, fifth and sixth root counts. The verifier takes integer roots and sieves the small endpoints from the sixth root onward. A square $P$ therefore requires the four-term sum modulo 256 to lie in
 
 $$
-\{2,13,26,41,58,77,98,121,146,173,202,233,234,237,242,249\}.
+\{2,13,26,41,58,77,98,121,146,173,233,234,237,242,249\}.
 $$
 
 For comparison the script enumerates every coprime factor pair and every prime power through 100,000, and reproduces all test moduli there. [A006880 prime-count anchors](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A006/A006880.seq) · [Correction and arithmetic verifier](prime_power_bits.py)
@@ -72,12 +72,13 @@ The strict coprime factor-pair count and its use in the modulo-256 polynomial no
 
 ## Reproduction
 
-Run the two Python checks with standard Python 3. The finite quartic extension additionally uses python-flint and the existing interval routines in this directory.
+Run the two Python checks with standard Python 3. The triangular-window and finite quartic checks also use python-flint and the interval routines in this directory.
 
 ~~~sh
 python3 prime_count_bits.py
 python3 prime_power_bits.py
-python3 diagonal_bits.py
+python3 triangular_window.py
+python3 diagonal_bits.py --through 22002
 ~~~
 
 For the Lean checks, set `evidence_dir` to this directory and run the following in the pinned formal-conjectures checkout. The downloaded upstream Lean source has SHA-256 `314c3bcb01ef1981f2e1a0155033a4be747e8e78be88d38460872111f1b1da57`.
