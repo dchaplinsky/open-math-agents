@@ -12,8 +12,8 @@ The unrestricted conjecture remains open. [Sun's conjecture on OEIS](https://oei
 | Both inputs at most 100 | All 4,950 unordered pairs with $2\le x\le y\le100$ are excluded for **every** exponent $n\ge3$. An input of one gives zero. [Proof and computation](exponent-cutoff.md) |
 | Fixed inputs $x,y\ge2$, arbitrary exponent | Writing $a=xy$, every exponent $n\ge16a\log(2a)$ is excluded. [Lean proof](ExponentCutoff.lean) |
 | Fixed exponent $n\ge3$, both inputs varying | The proportion of pairs giving an $n$th power tends to zero, including in rectangles with arbitrary positive first-side lengths. [Lean proof and quantitative bounds](pair-count.md) |
-| Quartic product, $1\le z\le 402{,}005$ | Every root is excluded, for every pair of inputs. |
-| Quartic product, $1\le z\le1{,}000{,}000$ | 16 candidate triples remain. The least has $z=402{,}006$, $x=2$, and $y=692{,}300$. [Remaining triples](remaining-products.csv) |
+| Quartic product, $1\le z\le 416{,}009$ | Every root is excluded, for every pair of inputs. |
+| Quartic product, $1\le z\le1{,}000{,}000$ | 11 candidate triples remain. The least has $z=416{,}010$, $x=6$, and $y=289{,}550$. [Remaining triples](remaining-products.csv) |
 | Quartic square counts | $\pi(y^4)=m^2$ is excluded for every $y\ge2$ and $1\le m\le10{,}000{,}000$. [Exact square checks](diagonal-exact.csv) |
 
 The exponent and input cutoffs and the density consequence of the published prime-gap theorem are Lean-checked.
@@ -32,7 +32,7 @@ one possible value v = z⁴/u. This enumerates 445,063 distinct v.
 
 With primes numbered from p₁ = 2, v occurs as π(y⁴) exactly when the interval
 [pᵥ, pᵥ₊₁) contains a fourth power. The finite search equivalence and the monotone
-stopping criterion are checked in [QuarticSearch.lean](QuarticSearch.lean).
+stopping criterion are checked in [QuarticSearch.lean](QuarticSearch.lean). The submitted reduction proves that for each positive root it suffices to test square indices and complementary divisor pairs using these prime gaps. [Formal reduction](https://github.com/dchaplinsky/open-math-agents/blob/a92a38a81e875702209840ec96d25fe7dcf17cc3/reductions/oeis-a262700.R1.H2.R1.lean)
 
 We used exact prime counts for 2 ≤ y ≤ 2341. At each larger y we enclosed π(y⁴)
 using finite-range theorems and Arb interval arithmetic. Below and including 10¹⁹
@@ -54,9 +54,11 @@ Two explicit-formula calculations then excluded 16 of the original 48 triples.
 The larger calculation used 2,001,052 certified zeros from Andrew Odlyzko's
 table. Direct ball summation checked each extra exclusion obtained from that
 table. Twelve additional exact prime counts, one checked with both Gourdon and
-Deleglise–Rivat in different releases of primecount, bring the remaining list
-to 21 triples. A refinement using the integrated explicit formula then ruled out two of those 21, including the historical lower endpoint $z=290{,}958$. Additional exact counts for $z=332{,}024$, $354{,}620$, and $404{,}388$ leave 16 triples. Of the original 48 triples, interval bounds exclude 19 and exact counts exclude 16, with three in both groups. This covers every quartic root through 402,005. [Integral refinement and direct sums](integrated-bound.md) [Interval proof and reproduction](zero-screen.md)
-· [Additional exact counts](additional-exact.csv) · [Final table](remaining-products.csv)
+Deleglise–Rivat in different releases of primecount, brought the remaining list
+to 21 triples. A refinement using the integrated explicit formula then ruled out two of those 21, including the former smallest candidate $z=290{,}958$. Additional exact counts for $z=332{,}024$, $354{,}620$, and $404{,}388$ left 16 triples. Of the original 48 triples, interval bounds excluded 19 and exact counts excluded 16 at that stage, with three in both groups. This covered every quartic root through 402,005. [Integral refinement and direct sums](integrated-bound.md) · [Interval proof and reproduction](zero-screen.md)
+· [Additional exact counts](additional-exact.csv) · [Current candidate table](remaining-products.csv)
+
+The next computation bracketed 99,076,598 additional zeta zeros up to height 44 million, charged all 2,296,704 unbracketed zeros their full possible contribution, and excluded four more quartic triples. An exact count at $245517^4$ also excluded $z=598{,}325$. The least remaining root is 416,010. [Proof and reproducible grid computation](grid-bound.md) · [Remaining triples](remaining-products.csv)
 
 For the square question, the interval at y = 7679 already lies wholly above 10¹⁴.
 The prefix has no square counts. For the other inputs the enclosures left 879

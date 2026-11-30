@@ -22,10 +22,14 @@ def combine(folder, primecount=None):
         'direct-intervals.csv':('large-intervals.csv','explicit-intervals.csv'),
         'integrated-direct.csv':('integrated-intervals.csv','large-intervals.csv'),
     }
-    repeated = {'large-independent.csv':'large-intervals.csv',
-                'integrated-independent.csv':'integrated-intervals.csv'}
+    repeated = {
+        'large-independent.csv': 'large-intervals.csv',
+        'integrated-independent.csv': 'integrated-intervals.csv',
+        'grid-confirm.csv': 'grid-intervals.csv',
+    }
     for filename in ('explicit-intervals.csv','large-intervals.csv','large-independent.csv','direct-intervals.csv',
-                     'integrated-intervals.csv','integrated-independent.csv','integrated-direct.csv'):
+                     'integrated-intervals.csv','integrated-independent.csv','integrated-direct.csv',
+                     'grid-intervals.csv','grid-confirm.csv'):
         ruled_out = set()
         seen = set()
         for r in rows(folder/filename):

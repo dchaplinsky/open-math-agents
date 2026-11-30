@@ -1,0 +1,32 @@
+[
+  {
+    "start": 1132491,
+    "stop": 5000000,
+    "value_enclosures": 2142,
+    "python_integer_sums": 714
+  },
+  {
+    "start": 5000000,
+    "stop": 16000000,
+    "value_enclosures": 6048,
+    "python_integer_sums": 2016
+  },
+  {
+    "start": 16000000,
+    "stop": 32000000,
+    "value_enclosures": 8802,
+    "python_integer_sums": 2934
+  },
+  {
+    "start": 32000000,
+    "stop": 36194304,
+    "value_enclosures": 2304,
+    "python_integer_sums": 768
+  },
+  {
+    "start": 36194304,
+    "stop": 44000000,
+    "value_enclosures": 4302,
+    "python_integer_sums": 1434
+  }
+]

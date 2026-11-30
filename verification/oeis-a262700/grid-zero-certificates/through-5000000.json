@@ -1,0 +1,1082 @@
+{
+  "start": 1132491,
+  "stop": 5000000,
+  "radius": 16,
+  "scale": 16384,
+  "samples": 8,
+  "width": 16,
+  "bits": 128,
+  "segments": [
+    {
+      "start": 1132491,
+      "stop": 1165259,
+      "total": 63189,
+      "brackets": 62445,
+      "direct_checks": 9,
+      "file": "zeros-1132491-1165259.bin",
+      "sha256": "8ad46863ec6e32f2e87bc0e24a9117b1792769e8ef943ba46ef5bac66a2cb2f0"
+    },
+    {
+      "start": 1165259,
+      "stop": 1198027,
+      "total": 63336,
+      "brackets": 62520,
+      "direct_checks": 9,
+      "file": "zeros-1165259-1198027.bin",
+      "sha256": "7ff108fbad9eab4f701a16cafd961024663f2a31bd997247519cd3ac69d25e37"
+    },
+    {
+      "start": 1198027,
+      "stop": 1230795,
+      "total": 63479,
+      "brackets": 62769,
+      "direct_checks": 9,
+      "file": "zeros-1198027-1230795.bin",
+      "sha256": "e94103fb491b38b757e955ad99ea058fad319e6da7b22df8ff1c19c8635ae81e"
+    },
+    {
+      "start": 1230795,
+      "stop": 1263563,
+      "total": 63617,
+      "brackets": 62830,
+      "direct_checks": 9,
+      "file": "zeros-1230795-1263563.bin",
+      "sha256": "d4b4763dcb78426e4376b42e606508710106201358b9a914955845e53a7f7291"
+    },
+    {
+      "start": 1263563,
+      "stop": 1296331,
+      "total": 63753,
+      "brackets": 62962,
+      "direct_checks": 9,
+      "file": "zeros-1263563-1296331.bin",
+      "sha256": "89329f15288425ce5041ebd3d5fd2619876eadd6e7598c104b34126a6d66dbf0"
+    },
+    {
+      "start": 1296331,
+      "stop": 1329099,
+      "total": 63884,
+      "brackets": 63150,
+      "direct_checks": 9,
+      "file": "zeros-1296331-1329099.bin",
+      "sha256": "9764791ba7df09e6f97139cf1182022e8d66fb9dd933b7199d88433abb1a2050"
+    },
+    {
+      "start": 1329099,
+      "stop": 1361867,
+      "total": 64014,
+      "brackets": 63179,
+      "direct_checks": 9,
+      "file": "zeros-1329099-1361867.bin",
+      "sha256": "828933c2c9a6f19419163856c5ddbb3e26926a0faa446c4a92db889c3bd7100f"
+    },
+    {
+      "start": 1361867,
+      "stop": 1394635,
+      "total": 64138,
+      "brackets": 63362,
+      "direct_checks": 9,
+      "file": "zeros-1361867-1394635.bin",
+      "sha256": "3225770e3c67042857cd6e52903742caad5fa8943b86b8cb92dcb0ad3a58cebf"
+    },
+    {
+      "start": 1394635,
+      "stop": 1427403,
+      "total": 64262,
+      "brackets": 63451,
+      "direct_checks": 9,
+      "file": "zeros-1394635-1427403.bin",
+      "sha256": "1c5ccad0e24d13f4fcc43207469c8724fa318f4eb20d5f8317bce3df7363e070"
+    },
+    {
+      "start": 1427403,
+      "stop": 1460171,
+      "total": 64380,
+      "brackets": 63543,
+      "direct_checks": 9,
+      "file": "zeros-1427403-1460171.bin",
+      "sha256": "300b53b1304e689d5283e4bf3a5bb21cc59a36335f6081882f00df77500af573"
+    },
+    {
+      "start": 1460171,
+      "stop": 1492939,
+      "total": 64499,
+      "brackets": 63750,
+      "direct_checks": 9,
+      "file": "zeros-1460171-1492939.bin",
+      "sha256": "8157f36b1257c4d7a983dd6ccb01fa472cbd0ad80bd672a15334496664e46fad"
+    },
+    {
+      "start": 1492939,
+      "stop": 1525707,
+      "total": 64612,
+      "brackets": 63815,
+      "direct_checks": 9,
+      "file": "zeros-1492939-1525707.bin",
+      "sha256": "3a76940084b286e22ad4aecca575f726c60e6bb4ba0c7a9c6c1a137bada4572a"
+    },
+    {
+      "start": 1525707,
+      "stop": 1558475,
+      "total": 64724,
+      "brackets": 63949,
+      "direct_checks": 9,
+      "file": "zeros-1525707-1558475.bin",
+      "sha256": "1da7a885574195bea16b29b53ef838ff0126182c7c0925d42772dea11dc18677"
+    },
+    {
+      "start": 1558475,
+      "stop": 1591243,
+      "total": 64834,
+      "brackets": 64021,
+      "direct_checks": 9,
+      "file": "zeros-1558475-1591243.bin",
+      "sha256": "ffef9eb60d666ca7b2a2a6d99dc001fb8354dd6bcfcd83fa2962e304369966c3"
+    },
+    {
+      "start": 1591243,
+      "stop": 1624011,
+      "total": 64941,
+      "brackets": 64122,
+      "direct_checks": 9,
+      "file": "zeros-1591243-1624011.bin",
+      "sha256": "84f17047ddf3447ee043e86db17e8aedfe5468d87964d429c573417327ce4118"
+    },
+    {
+      "start": 1624011,
+      "stop": 1656779,
+      "total": 65047,
+      "brackets": 64271,
+      "direct_checks": 9,
+      "file": "zeros-1624011-1656779.bin",
+      "sha256": "24721d189968adde5a8da243044ac462f83a8ae8757553b59acc325eb08f45af"
+    },
+    {
+      "start": 1656779,
+      "stop": 1689547,
+      "total": 65150,
+      "brackets": 64322,
+      "direct_checks": 9,
+      "file": "zeros-1656779-1689547.bin",
+      "sha256": "9da1bad71c8e3878e893fb5ad3b22cc4fa5ed355f18bb54ed3a09306ae121be8"
+    },
+    {
+      "start": 1689547,
+      "stop": 1722315,
+      "total": 65251,
+      "brackets": 64449,
+      "direct_checks": 9,
+      "file": "zeros-1689547-1722315.bin",
+      "sha256": "2aa18d0c5e0e1bdaf781ff1d36093e274141847805e80f5e90c626e8b131619f"
+    },
+    {
+      "start": 1722315,
+      "stop": 1755083,
+      "total": 65351,
+      "brackets": 64509,
+      "direct_checks": 9,
+      "file": "zeros-1722315-1755083.bin",
+      "sha256": "dc59e330e8d3e3bd979bbe76f032b0ac05b6fba184e9b72bc2f2c0f16b7fb230"
+    },
+    {
+      "start": 1755083,
+      "stop": 1787851,
+      "total": 65447,
+      "brackets": 64605,
+      "direct_checks": 9,
+      "file": "zeros-1755083-1787851.bin",
+      "sha256": "f93ae2ae351fbe9d820d08352194b63a36520868ead36d6a50f90b28791b244f"
+    },
+    {
+      "start": 1787851,
+      "stop": 1820619,
+      "total": 65544,
+      "brackets": 64699,
+      "direct_checks": 9,
+      "file": "zeros-1787851-1820619.bin",
+      "sha256": "ef856a6bfd51076ff9f4e181c1c53fc7507297cfa6af73002512d15eadea5967"
+    },
+    {
+      "start": 1820619,
+      "stop": 1853387,
+      "total": 65637,
+      "brackets": 64801,
+      "direct_checks": 9,
+      "file": "zeros-1820619-1853387.bin",
+      "sha256": "d2dcf4aa5ad37746b89e26a057265b9d7dcf16d7d23f589744c5b38ad006988b"
+    },
+    {
+      "start": 1853387,
+      "stop": 1886155,
+      "total": 65729,
+      "brackets": 64965,
+      "direct_checks": 9,
+      "file": "zeros-1853387-1886155.bin",
+      "sha256": "af335e9a6a7ad5cbc1aceb5e8462f1278e6e30d04a68235f5d0d025045b2f923"
+    },
+    {
+      "start": 1886155,
+      "stop": 1918923,
+      "total": 65820,
+      "brackets": 64972,
+      "direct_checks": 9,
+      "file": "zeros-1886155-1918923.bin",
+      "sha256": "7c7789936ed06c0418ce08a11f3f743c620593e35161dea87dd42531025b7ef1"
+    },
+    {
+      "start": 1918923,
+      "stop": 1951691,
+      "total": 65908,
+      "brackets": 65037,
+      "direct_checks": 9,
+      "file": "zeros-1918923-1951691.bin",
+      "sha256": "de8ba39b3420e926ce8a62a9cd98e272d3878f7916d538665caf7f3740a22110"
+    },
+    {
+      "start": 1951691,
+      "stop": 1984459,
+      "total": 65997,
+      "brackets": 65156,
+      "direct_checks": 9,
+      "file": "zeros-1951691-1984459.bin",
+      "sha256": "0d9ba27b3ca852b0c4b0c7628feaa40cf8cbf789bd1f83b622bb8bcb99faf3e1"
+    },
+    {
+      "start": 1984459,
+      "stop": 2017227,
+      "total": 66082,
+      "brackets": 65225,
+      "direct_checks": 9,
+      "file": "zeros-1984459-2017227.bin",
+      "sha256": "ef3709eb28b7d62919a2d9c005750f424b249290c802408392f874b311df9efe"
+    },
+    {
+      "start": 2017227,
+      "stop": 2049995,
+      "total": 66169,
+      "brackets": 65294,
+      "direct_checks": 9,
+      "file": "zeros-2017227-2049995.bin",
+      "sha256": "a19e2bb00060e84964adccd5c75cc6206ddad336841b7ac7e33ca8f36de66a47"
+    },
+    {
+      "start": 2049995,
+      "stop": 2082763,
+      "total": 66250,
+      "brackets": 65377,
+      "direct_checks": 9,
+      "file": "zeros-2049995-2082763.bin",
+      "sha256": "42b924cb2ebd8b49264c405e9746b2ac96c43af566a65518963b98a3ef977fda"
+    },
+    {
+      "start": 2082763,
+      "stop": 2115531,
+      "total": 66332,
+      "brackets": 65456,
+      "direct_checks": 9,
+      "file": "zeros-2082763-2115531.bin",
+      "sha256": "0472b96bad091b7b0a5a8ab2bffffed7c3b8eed37619500518d09e8d91b8fe9f"
+    },
+    {
+      "start": 2115531,
+      "stop": 2148299,
+      "total": 66414,
+      "brackets": 65602,
+      "direct_checks": 9,
+      "file": "zeros-2115531-2148299.bin",
+      "sha256": "b6f0598ab2af43d7c7d9d97b4aaa4f80eb2e437f31c708c00602a3e7d82f1842"
+    },
+    {
+      "start": 2148299,
+      "stop": 2181067,
+      "total": 66494,
+      "brackets": 65594,
+      "direct_checks": 9,
+      "file": "zeros-2148299-2181067.bin",
+      "sha256": "c3dfa2f0965f04c5e1896eeaad7e75e71d970613d07e226363966764154b58c9"
+    },
+    {
+      "start": 2181067,
+      "stop": 2213835,
+      "total": 66571,
+      "brackets": 65749,
+      "direct_checks": 9,
+      "file": "zeros-2181067-2213835.bin",
+      "sha256": "43e6c5e0b6efccbfb76aa6ed15f27cc89caffdb587b52e43631cf938e06dc47b"
+    },
+    {
+      "start": 2213835,
+      "stop": 2246603,
+      "total": 66648,
+      "brackets": 65835,
+      "direct_checks": 9,
+      "file": "zeros-2213835-2246603.bin",
+      "sha256": "abe8e374a95ea49b90e6da7b3698452562e59a3d7dd22b88ca14bdd780e2cf02"
+    },
+    {
+      "start": 2246603,
+      "stop": 2279371,
+      "total": 66725,
+      "brackets": 65818,
+      "direct_checks": 9,
+      "file": "zeros-2246603-2279371.bin",
+      "sha256": "0156f2b42698b694005475209c4afb6febef42320e1f9039acad33d8e58f256b"
+    },
+    {
+      "start": 2279371,
+      "stop": 2312139,
+      "total": 66799,
+      "brackets": 65930,
+      "direct_checks": 9,
+      "file": "zeros-2279371-2312139.bin",
+      "sha256": "239e8357982830638257695077b484ab06c877d8f1dcc59d0354089b2828e4b6"
+    },
+    {
+      "start": 2312139,
+      "stop": 2344907,
+      "total": 66875,
+      "brackets": 65958,
+      "direct_checks": 9,
+      "file": "zeros-2312139-2344907.bin",
+      "sha256": "339a273ab6b8450d1731d0ce99291155da673eb901d5ff242dc7723cc781796f"
+    },
+    {
+      "start": 2344907,
+      "stop": 2377675,
+      "total": 66947,
+      "brackets": 66076,
+      "direct_checks": 9,
+      "file": "zeros-2344907-2377675.bin",
+      "sha256": "7ebb407083c3960cc1990910cefe569ec6a15c0a65bc7478ed2001917821448b"
+    },
+    {
+      "start": 2377675,
+      "stop": 2410443,
+      "total": 67018,
+      "brackets": 66135,
+      "direct_checks": 9,
+      "file": "zeros-2377675-2410443.bin",
+      "sha256": "1c26567cb5d6f3e35277ac9cc627bca3dc72b550f93abf52ee189f80e248cf90"
+    },
+    {
+      "start": 2410443,
+      "stop": 2443211,
+      "total": 67088,
+      "brackets": 66237,
+      "direct_checks": 9,
+      "file": "zeros-2410443-2443211.bin",
+      "sha256": "f5196472f932dbf36d8a60cc602697e39ff7e6884279dee2ecd3aad643fa1b2b"
+    },
+    {
+      "start": 2443211,
+      "stop": 2475979,
+      "total": 67160,
+      "brackets": 66275,
+      "direct_checks": 9,
+      "file": "zeros-2443211-2475979.bin",
+      "sha256": "e91ba61f71778b3e582d4add1331765cdb347a1eb8cfd3a44f14d6c76938c1ac"
+    },
+    {
+      "start": 2475979,
+      "stop": 2508747,
+      "total": 67228,
+      "brackets": 66362,
+      "direct_checks": 9,
+      "file": "zeros-2475979-2508747.bin",
+      "sha256": "85a976bddec260e278ade6db3e8e823ad48926534557b732fad21aacc976e6e5"
+    },
+    {
+      "start": 2508747,
+      "stop": 2541515,
+      "total": 67297,
+      "brackets": 66407,
+      "direct_checks": 9,
+      "file": "zeros-2508747-2541515.bin",
+      "sha256": "4004638a87ae56bd13d63265334977e5746b4c81a469271b36ca2e1a858c183a"
+    },
+    {
+      "start": 2541515,
+      "stop": 2574283,
+      "total": 67363,
+      "brackets": 66396,
+      "direct_checks": 9,
+      "file": "zeros-2541515-2574283.bin",
+      "sha256": "dbe9332e1aa27cf1c679696869e62a8a94f57564822f8db8bd8a61c3e7b9d42e"
+    },
+    {
+      "start": 2574283,
+      "stop": 2607051,
+      "total": 67430,
+      "brackets": 66557,
+      "direct_checks": 9,
+      "file": "zeros-2574283-2607051.bin",
+      "sha256": "46d039196d2139f8b3bb7aea65cb54adfadb528ba1c169091950340e84ee0ed1"
+    },
+    {
+      "start": 2607051,
+      "stop": 2639819,
+      "total": 67495,
+      "brackets": 66617,
+      "direct_checks": 9,
+      "file": "zeros-2607051-2639819.bin",
+      "sha256": "0df08068c256200bb614ddac5b65b3cd127634c34bab2c00776ec6ac040a9d61"
+    },
+    {
+      "start": 2639819,
+      "stop": 2672587,
+      "total": 67561,
+      "brackets": 66664,
+      "direct_checks": 9,
+      "file": "zeros-2639819-2672587.bin",
+      "sha256": "54f910ecee9961e983a556f94c7a6505dbdbabf3c39d5ed9b3d03c21a644ca2e"
+    },
+    {
+      "start": 2672587,
+      "stop": 2705355,
+      "total": 67625,
+      "brackets": 66751,
+      "direct_checks": 9,
+      "file": "zeros-2672587-2705355.bin",
+      "sha256": "3c43f2291165881c9d8023c9c530cb17bab6db5feb4e68b99d801a57cf9d3f20"
+    },
+    {
+      "start": 2705355,
+      "stop": 2738123,
+      "total": 67687,
+      "brackets": 66807,
+      "direct_checks": 9,
+      "file": "zeros-2705355-2738123.bin",
+      "sha256": "19769670610548ffc44bfa287597aca5700935f880feea1eb796369dcd5a6fe2"
+    },
+    {
+      "start": 2738123,
+      "stop": 2770891,
+      "total": 67750,
+      "brackets": 66845,
+      "direct_checks": 9,
+      "file": "zeros-2738123-2770891.bin",
+      "sha256": "c16e31a3c6fbb509628c7a06b29bb980d3aa283c922ee1c7059c01c3efb7d2e5"
+    },
+    {
+      "start": 2770891,
+      "stop": 2803659,
+      "total": 67811,
+      "brackets": 66921,
+      "direct_checks": 9,
+      "file": "zeros-2770891-2803659.bin",
+      "sha256": "4d50bc02a9cb201688a327894d9d2a920844d9553bbaaf711ef0a81a079903bd"
+    },
+    {
+      "start": 2803659,
+      "stop": 2836427,
+      "total": 67872,
+      "brackets": 66969,
+      "direct_checks": 9,
+      "file": "zeros-2803659-2836427.bin",
+      "sha256": "ccc552878347b5ff90ad91dc85a61dc943b3632a91e41ed63ddc1521e38c8407"
+    },
+    {
+      "start": 2836427,
+      "stop": 2869195,
+      "total": 67933,
+      "brackets": 67038,
+      "direct_checks": 9,
+      "file": "zeros-2836427-2869195.bin",
+      "sha256": "9760019eff5a777ca0cce1dab371b2829426b008d165edf0b912467f3ae2d2b7"
+    },
+    {
+      "start": 2869195,
+      "stop": 2901963,
+      "total": 67993,
+      "brackets": 67083,
+      "direct_checks": 9,
+      "file": "zeros-2869195-2901963.bin",
+      "sha256": "beb99b14514dc2dbf80a63a5ea983d630ccccb52bb6b686719c5db21ddafb3cb"
+    },
+    {
+      "start": 2901963,
+      "stop": 2934731,
+      "total": 68051,
+      "brackets": 67063,
+      "direct_checks": 9,
+      "file": "zeros-2901963-2934731.bin",
+      "sha256": "76d919c59960d5c6432d623bb07f5c325bb3423d5153373199bbaed250b3003b"
+    },
+    {
+      "start": 2934731,
+      "stop": 2967499,
+      "total": 68109,
+      "brackets": 67214,
+      "direct_checks": 9,
+      "file": "zeros-2934731-2967499.bin",
+      "sha256": "9774f0aec9f6a9e90b24de2be06eaa587f8c37132d45f00c43213302f0eca478"
+    },
+    {
+      "start": 2967499,
+      "stop": 3000267,
+      "total": 68167,
+      "brackets": 67211,
+      "direct_checks": 9,
+      "file": "zeros-2967499-3000267.bin",
+      "sha256": "0c5d204508d98cbdd1a62ea5446b44b79c7814b1d7d008728edd0ef5c5e7f7f3"
+    },
+    {
+      "start": 3000267,
+      "stop": 3033035,
+      "total": 68225,
+      "brackets": 67320,
+      "direct_checks": 9,
+      "file": "zeros-3000267-3033035.bin",
+      "sha256": "6551593984e44c5e1755cf914d42f3ae3bf30d95584a76a8b4e6988ca6d38078"
+    },
+    {
+      "start": 3033035,
+      "stop": 3065803,
+      "total": 68280,
+      "brackets": 67292,
+      "direct_checks": 9,
+      "file": "zeros-3033035-3065803.bin",
+      "sha256": "ab047a40106c37950fdb85b5ee1caf672fe2318bc781fa97088e7f05db0c5f23"
+    },
+    {
+      "start": 3065803,
+      "stop": 3098571,
+      "total": 68336,
+      "brackets": 67417,
+      "direct_checks": 9,
+      "file": "zeros-3065803-3098571.bin",
+      "sha256": "92c3e81399afab1aa300d1c0168bb9d3ef82a0deef0d4682674f38bfe53feb28"
+    },
+    {
+      "start": 3098571,
+      "stop": 3131339,
+      "total": 68391,
+      "brackets": 67511,
+      "direct_checks": 9,
+      "file": "zeros-3098571-3131339.bin",
+      "sha256": "46869832395eddf1f5a4d9972900d07d2e82666d4f17bf1edf219baec9637fb8"
+    },
+    {
+      "start": 3131339,
+      "stop": 3164107,
+      "total": 68446,
+      "brackets": 67465,
+      "direct_checks": 9,
+      "file": "zeros-3131339-3164107.bin",
+      "sha256": "2b9a3b6cdf84319013a30cf6f3488fb6ada9d1a8e56e74eefbae29dc5f66c9d6"
+    },
+    {
+      "start": 3164107,
+      "stop": 3196875,
+      "total": 68498,
+      "brackets": 67622,
+      "direct_checks": 9,
+      "file": "zeros-3164107-3196875.bin",
+      "sha256": "1464198dba74e7a613c07c955341ff3b0878dc48f1398461f54b79e4ce7bf25f"
+    },
+    {
+      "start": 3196875,
+      "stop": 3229643,
+      "total": 68554,
+      "brackets": 67638,
+      "direct_checks": 9,
+      "file": "zeros-3196875-3229643.bin",
+      "sha256": "46f5ac2eb5373fb3243788c0879ea1516c99c9094174b0d0c8b19940a6f0b6bb"
+    },
+    {
+      "start": 3229643,
+      "stop": 3262411,
+      "total": 68606,
+      "brackets": 67696,
+      "direct_checks": 9,
+      "file": "zeros-3229643-3262411.bin",
+      "sha256": "b19c66bb8f3a71ea9d2c7ba6396b27a922d72321867af1e105e6b0cb1c80d5f0"
+    },
+    {
+      "start": 3262411,
+      "stop": 3295179,
+      "total": 68659,
+      "brackets": 67706,
+      "direct_checks": 9,
+      "file": "zeros-3262411-3295179.bin",
+      "sha256": "338919f855e044e5b8257c31ae23fba327e52467f1d799cd125a1d36bb23a226"
+    },
+    {
+      "start": 3295179,
+      "stop": 3327947,
+      "total": 68710,
+      "brackets": 67805,
+      "direct_checks": 9,
+      "file": "zeros-3295179-3327947.bin",
+      "sha256": "14366a8210b2b6bd55df44adcebe102a1f2424f9a5b78b01e8e1f7e6aebb33d1"
+    },
+    {
+      "start": 3327947,
+      "stop": 3360715,
+      "total": 68763,
+      "brackets": 67789,
+      "direct_checks": 9,
+      "file": "zeros-3327947-3360715.bin",
+      "sha256": "758bcce616409a27efb485fc6d7f076dbbc9f238cc8a15946580c546327c50c2"
+    },
+    {
+      "start": 3360715,
+      "stop": 3393483,
+      "total": 68812,
+      "brackets": 67880,
+      "direct_checks": 9,
+      "file": "zeros-3360715-3393483.bin",
+      "sha256": "a550d057e1cca03c73a6705969808f99925b439ad25aaf3bec5978255579c922"
+    },
+    {
+      "start": 3393483,
+      "stop": 3426251,
+      "total": 68863,
+      "brackets": 67896,
+      "direct_checks": 9,
+      "file": "zeros-3393483-3426251.bin",
+      "sha256": "270b2449175ed952b2c3dbf2820ff536e46c64271308844fe90d9a932d99be3f"
+    },
+    {
+      "start": 3426251,
+      "stop": 3459019,
+      "total": 68912,
+      "brackets": 68020,
+      "direct_checks": 9,
+      "file": "zeros-3426251-3459019.bin",
+      "sha256": "fb1cf96a8b7ec3bc87f5203bc8935b2e18a75cc43c0c6eea49c4cc66fedd1bff"
+    },
+    {
+      "start": 3459019,
+      "stop": 3491787,
+      "total": 68962,
+      "brackets": 67946,
+      "direct_checks": 9,
+      "file": "zeros-3459019-3491787.bin",
+      "sha256": "2381555a841431d19df45fa8104bdb34a6d9bb54f07ea3e0f2da421a8e6ccabb"
+    },
+    {
+      "start": 3491787,
+      "stop": 3524555,
+      "total": 69012,
+      "brackets": 68050,
+      "direct_checks": 9,
+      "file": "zeros-3491787-3524555.bin",
+      "sha256": "1e1cf20354501d0be7d3cba22605cfdcc4536f5756badf566620c8020147053b"
+    },
+    {
+      "start": 3524555,
+      "stop": 3557323,
+      "total": 69059,
+      "brackets": 68040,
+      "direct_checks": 9,
+      "file": "zeros-3524555-3557323.bin",
+      "sha256": "6bcfeed635ba25e2e826759f4912fd8164e7fcc46b1f710a3aca84fe56a6345c"
+    },
+    {
+      "start": 3557323,
+      "stop": 3590091,
+      "total": 69109,
+      "brackets": 68152,
+      "direct_checks": 9,
+      "file": "zeros-3557323-3590091.bin",
+      "sha256": "cc941b553bcb761fcf56ecfc39038b00925e67d157e390a25fbb3f193ab888d5"
+    },
+    {
+      "start": 3590091,
+      "stop": 3622859,
+      "total": 69155,
+      "brackets": 68185,
+      "direct_checks": 9,
+      "file": "zeros-3590091-3622859.bin",
+      "sha256": "86c4b463da90f759d922482fa166b6c8cffe853e00efd58746167ac3617c826c"
+    },
+    {
+      "start": 3622859,
+      "stop": 3655627,
+      "total": 69202,
+      "brackets": 68208,
+      "direct_checks": 9,
+      "file": "zeros-3622859-3655627.bin",
+      "sha256": "7d2e7e7e1e271c4df493fda5fad39634b6bffd9b9cf3198a6e456215af185432"
+    },
+    {
+      "start": 3655627,
+      "stop": 3688395,
+      "total": 69249,
+      "brackets": 68296,
+      "direct_checks": 9,
+      "file": "zeros-3655627-3688395.bin",
+      "sha256": "9c5288b6648ae7bb4291fab2745bf18c26915799f6149762ac56e9adb7735ff0"
+    },
+    {
+      "start": 3688395,
+      "stop": 3721163,
+      "total": 69296,
+      "brackets": 68230,
+      "direct_checks": 9,
+      "file": "zeros-3688395-3721163.bin",
+      "sha256": "5ef5dd957936f6577a94b779f91b6c0fb566d281a7ea99fd5257eaabef98f637"
+    },
+    {
+      "start": 3721163,
+      "stop": 3753931,
+      "total": 69341,
+      "brackets": 68373,
+      "direct_checks": 9,
+      "file": "zeros-3721163-3753931.bin",
+      "sha256": "956b5894794388526ed13c64e03f7f3c5d8607ccf7a861c7497a4c388107b3e9"
+    },
+    {
+      "start": 3753931,
+      "stop": 3786699,
+      "total": 69387,
+      "brackets": 68342,
+      "direct_checks": 9,
+      "file": "zeros-3753931-3786699.bin",
+      "sha256": "d5b30d365e6193c2a8fb1e6cf585be7ad1986a9bf5981b0db514e946062c58bc"
+    },
+    {
+      "start": 3786699,
+      "stop": 3819467,
+      "total": 69432,
+      "brackets": 68463,
+      "direct_checks": 9,
+      "file": "zeros-3786699-3819467.bin",
+      "sha256": "7e9b42f85d38f4818103774f341fee748e5b86c82acdcbd9efb83aa69150ba80"
+    },
+    {
+      "start": 3819467,
+      "stop": 3852235,
+      "total": 69477,
+      "brackets": 68412,
+      "direct_checks": 9,
+      "file": "zeros-3819467-3852235.bin",
+      "sha256": "3cf1f385892fc408544e6d9998fd788dc704c638b720a130edade748ed87976d"
+    },
+    {
+      "start": 3852235,
+      "stop": 3885003,
+      "total": 69521,
+      "brackets": 68486,
+      "direct_checks": 9,
+      "file": "zeros-3852235-3885003.bin",
+      "sha256": "407561f8c0a815a2b957985ddd69058b1282479288169c624a3bb929231799ad"
+    },
+    {
+      "start": 3885003,
+      "stop": 3917771,
+      "total": 69566,
+      "brackets": 68550,
+      "direct_checks": 9,
+      "file": "zeros-3885003-3917771.bin",
+      "sha256": "0662b8d53cc88716044e39cebe49260abeb279d019e4c5a7432ae67886ba5f3c"
+    },
+    {
+      "start": 3917771,
+      "stop": 3950539,
+      "total": 69609,
+      "brackets": 68622,
+      "direct_checks": 9,
+      "file": "zeros-3917771-3950539.bin",
+      "sha256": "f534a169e1a72250a7f58a4592fec5ae12b56ba62e1d0cffb62dfc346b7be337"
+    },
+    {
+      "start": 3950539,
+      "stop": 3983307,
+      "total": 69652,
+      "brackets": 68642,
+      "direct_checks": 9,
+      "file": "zeros-3950539-3983307.bin",
+      "sha256": "0c948b2645632a1faae85a93603603fa3f6e832d88da975c3816ac14e3ad3cbe"
+    },
+    {
+      "start": 3983307,
+      "stop": 4016075,
+      "total": 69694,
+      "brackets": 68615,
+      "direct_checks": 9,
+      "file": "zeros-3983307-4016075.bin",
+      "sha256": "1de965aa1cc51fba11762cc09e2b49d012c9813e240cb9e872c2a0e06987c3a3"
+    },
+    {
+      "start": 4016075,
+      "stop": 4048843,
+      "total": 69738,
+      "brackets": 68744,
+      "direct_checks": 9,
+      "file": "zeros-4016075-4048843.bin",
+      "sha256": "a03500df1fb25430468642d7874ab9a6f3ab6decf43621bca58e35c089950ad8"
+    },
+    {
+      "start": 4048843,
+      "stop": 4081611,
+      "total": 69780,
+      "brackets": 68832,
+      "direct_checks": 9,
+      "file": "zeros-4048843-4081611.bin",
+      "sha256": "781b2be5fead21e6fe2dfcea514c6521490e336086d04a6c012646acca442baf"
+    },
+    {
+      "start": 4081611,
+      "stop": 4114379,
+      "total": 69821,
+      "brackets": 68828,
+      "direct_checks": 9,
+      "file": "zeros-4081611-4114379.bin",
+      "sha256": "73ec0809b781da80074eeeb1c58384c4aff56fd203d49b377fe708207ca2e10b"
+    },
+    {
+      "start": 4114379,
+      "stop": 4147147,
+      "total": 69863,
+      "brackets": 68919,
+      "direct_checks": 9,
+      "file": "zeros-4114379-4147147.bin",
+      "sha256": "dfaca0411ef1fa092ee246dd6e4f645627b60b645405b6a561986a7b3a40b0b0"
+    },
+    {
+      "start": 4147147,
+      "stop": 4179915,
+      "total": 69905,
+      "brackets": 68966,
+      "direct_checks": 9,
+      "file": "zeros-4147147-4179915.bin",
+      "sha256": "3335dd5b8e084b415b269839ed9f5839fdd7ba7cb10b29d054c641ca2c7a1479"
+    },
+    {
+      "start": 4179915,
+      "stop": 4212683,
+      "total": 69946,
+      "brackets": 68988,
+      "direct_checks": 9,
+      "file": "zeros-4179915-4212683.bin",
+      "sha256": "4bd3be4e7f022850d4ec01c57475763658f044f7d5c4d976787c26897af1ea99"
+    },
+    {
+      "start": 4212683,
+      "stop": 4245451,
+      "total": 69985,
+      "brackets": 68896,
+      "direct_checks": 9,
+      "file": "zeros-4212683-4245451.bin",
+      "sha256": "1574d111ffa54d6e0b18264c27218bee4ecef3297e7fb8fb94110025af8e96df"
+    },
+    {
+      "start": 4245451,
+      "stop": 4278219,
+      "total": 70026,
+      "brackets": 69010,
+      "direct_checks": 9,
+      "file": "zeros-4245451-4278219.bin",
+      "sha256": "b9954ab9694b932f4ffeb11379e86aa02e8025fed990beb9342b6d0ec98ca8a7"
+    },
+    {
+      "start": 4278219,
+      "stop": 4310987,
+      "total": 70066,
+      "brackets": 69099,
+      "direct_checks": 9,
+      "file": "zeros-4278219-4310987.bin",
+      "sha256": "f2f304bf547db3ebb37e48c8823663e7e86d9825c51280adca5c74d47585b7a0"
+    },
+    {
+      "start": 4310987,
+      "stop": 4343755,
+      "total": 70106,
+      "brackets": 69148,
+      "direct_checks": 9,
+      "file": "zeros-4310987-4343755.bin",
+      "sha256": "47098857c8b89be8f2838841dce24128333d7691a47b31bd778bdb207a87f2d0"
+    },
+    {
+      "start": 4343755,
+      "stop": 4376523,
+      "total": 70144,
+      "brackets": 69127,
+      "direct_checks": 9,
+      "file": "zeros-4343755-4376523.bin",
+      "sha256": "9ab338e27c72d3afc6e5cbc21c5d699e2b1fdab7352ff9cc7555432ac09823e0"
+    },
+    {
+      "start": 4376523,
+      "stop": 4409291,
+      "total": 70185,
+      "brackets": 69114,
+      "direct_checks": 9,
+      "file": "zeros-4376523-4409291.bin",
+      "sha256": "1ce78788906ebdef568efc506a1ee9dea5612a8ecf78a5a9ff39419a2f58ce30"
+    },
+    {
+      "start": 4409291,
+      "stop": 4442059,
+      "total": 70222,
+      "brackets": 69228,
+      "direct_checks": 9,
+      "file": "zeros-4409291-4442059.bin",
+      "sha256": "2dae7021d4a09940a4d1905f7741b97dfd2b97bf792f360ad3e4f0811eed25fb"
+    },
+    {
+      "start": 4442059,
+      "stop": 4474827,
+      "total": 70262,
+      "brackets": 69207,
+      "direct_checks": 9,
+      "file": "zeros-4442059-4474827.bin",
+      "sha256": "03f763276baae381bd2f88685db03c630c53d050012e0e6e5899071074a27d5a"
+    },
+    {
+      "start": 4474827,
+      "stop": 4507595,
+      "total": 70299,
+      "brackets": 69246,
+      "direct_checks": 9,
+      "file": "zeros-4474827-4507595.bin",
+      "sha256": "9735198febecf1e442286980c789e1e437bdc3e18d3995230e895c14df406726"
+    },
+    {
+      "start": 4507595,
+      "stop": 4540363,
+      "total": 70338,
+      "brackets": 69293,
+      "direct_checks": 9,
+      "file": "zeros-4507595-4540363.bin",
+      "sha256": "0c2185248264e221c9cacc83e21c87c59f2b950fd09ec46af2e0a3e87f5c1635"
+    },
+    {
+      "start": 4540363,
+      "stop": 4573131,
+      "total": 70375,
+      "brackets": 69346,
+      "direct_checks": 9,
+      "file": "zeros-4540363-4573131.bin",
+      "sha256": "f37332a2e3d0d3d39865ebb2d4ff550124392b6f0f429d6ef0214c457cf89066"
+    },
+    {
+      "start": 4573131,
+      "stop": 4605899,
+      "total": 70412,
+      "brackets": 69401,
+      "direct_checks": 9,
+      "file": "zeros-4573131-4605899.bin",
+      "sha256": "5b870c985dcd8499789029ac5a4184a5a1df5f1ebd005d94b558e1e335731fd3"
+    },
+    {
+      "start": 4605899,
+      "stop": 4638667,
+      "total": 70450,
+      "brackets": 69445,
+      "direct_checks": 9,
+      "file": "zeros-4605899-4638667.bin",
+      "sha256": "d0c03f6fc302d1218c9a5e47e395841a9cff78557900a971ff2d745764c65d38"
+    },
+    {
+      "start": 4638667,
+      "stop": 4671435,
+      "total": 70486,
+      "brackets": 69486,
+      "direct_checks": 9,
+      "file": "zeros-4638667-4671435.bin",
+      "sha256": "1ce9338647f2f26184fed8314495279a9bfcd85fd439e1bccc357bfef08ac810"
+    },
+    {
+      "start": 4671435,
+      "stop": 4704203,
+      "total": 70523,
+      "brackets": 69535,
+      "direct_checks": 9,
+      "file": "zeros-4671435-4704203.bin",
+      "sha256": "278a3bcf46dbdf21a3246ce23e7e7b64f32e5b766ce49e9d3ccd28afc6a00c7b"
+    },
+    {
+      "start": 4704203,
+      "stop": 4736971,
+      "total": 70559,
+      "brackets": 69510,
+      "direct_checks": 9,
+      "file": "zeros-4704203-4736971.bin",
+      "sha256": "ad2f911566857ef1ed70a250cfc45a1c9fff41508515457c0fca452385e13cb4"
+    },
+    {
+      "start": 4736971,
+      "stop": 4769739,
+      "total": 70595,
+      "brackets": 69539,
+      "direct_checks": 9,
+      "file": "zeros-4736971-4769739.bin",
+      "sha256": "437986c6f779519cea9018adbf0ebd346cefe37bc9ac44ec3e637f6edd116214"
+    },
+    {
+      "start": 4769739,
+      "stop": 4802507,
+      "total": 70631,
+      "brackets": 69575,
+      "direct_checks": 9,
+      "file": "zeros-4769739-4802507.bin",
+      "sha256": "d059097d980343664fc5bd7301bfe352afdb51b3192b8001f5c05d6458615baa"
+    },
+    {
+      "start": 4802507,
+      "stop": 4835275,
+      "total": 70667,
+      "brackets": 69599,
+      "direct_checks": 9,
+      "file": "zeros-4802507-4835275.bin",
+      "sha256": "b3bec54b328374944d213e04dd8d20cf3d0c72ba77dbefa92a285ccd8d7421e7"
+    },
+    {
+      "start": 4835275,
+      "stop": 4868043,
+      "total": 70703,
+      "brackets": 69641,
+      "direct_checks": 9,
+      "file": "zeros-4835275-4868043.bin",
+      "sha256": "36f0639e195129a21eddc603e3be0b035fb0676517909d6ec618ae42b067fc33"
+    },
+    {
+      "start": 4868043,
+      "stop": 4900811,
+      "total": 70736,
+      "brackets": 69703,
+      "direct_checks": 9,
+      "file": "zeros-4868043-4900811.bin",
+      "sha256": "2592eeef2cab5549856eb1f6f1bdcd66af43d2eb18a2abca13a3b51c57a7b787"
+    },
+    {
+      "start": 4900811,
+      "stop": 4933579,
+      "total": 70772,
+      "brackets": 69706,
+      "direct_checks": 9,
+      "file": "zeros-4900811-4933579.bin",
+      "sha256": "7f7d5fc765d3572552c947416bd43292aedb6d777669346691a03a3f9f5ca914"
+    },
+    {
+      "start": 4933579,
+      "stop": 4966347,
+      "total": 70808,
+      "brackets": 69682,
+      "direct_checks": 9,
+      "file": "zeros-4933579-4966347.bin",
+      "sha256": "4944cbb5fc7b31c478290893f2d838e3c1e601754ca89985b4035055be596728"
+    },
+    {
+      "start": 4966347,
+      "stop": 4999115,
+      "total": 70840,
+      "brackets": 69819,
+      "direct_checks": 9,
+      "file": "zeros-4966347-4999115.bin",
+      "sha256": "392dd2e2f035b8fe9707aaefa5209137f716b94880959763c825c3564d2bab65"
+    },
+    {
+      "start": 4999115,
+      "stop": 5000000,
+      "total": 1914,
+      "brackets": 1859,
+      "direct_checks": 9,
+      "file": "zeros-4999115-5000000.bin",
+      "sha256": "0d474b8152179d5d7afde559c5b430a92a9d0e2ec65219d79b3458548b795572"
+    }
+  ]
+}

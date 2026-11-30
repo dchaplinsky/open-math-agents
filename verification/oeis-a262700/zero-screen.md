@@ -2,6 +2,8 @@
 
 The original finite search supplied 48 triples $(z,x,y)$ and, for each triple, a required integer $v=z^4/\pi(x^4)$. A triple is excluded when $v$ lies outside an interval containing $\pi(y^4)$. Both endpoints in the CSV files are inclusive. [Original candidate search](screen.json)
 
+The later computation extends the zero brackets through height 44 million. It includes the updated prime-count intervals for all 48 triples. [Extended calculation](grid-bound.md)
+
 ## Zeros used in the computation
 
 The shorter calculation uses the first 16,384 positive ordinates of nontrivial zeros of the Riemann zeta function. FLINT isolated them and the next zero independently at 80-bit precision. We enclosed each ordinate between adjacent multiples of $2^{-32}$ and used 15,163 as a cutoff strictly between the last included zero and the next one. [Short-table calculation](zero_screen.py) · [FLINT zero isolation](https://flintlib.org/doc/acb_dirichlet/zeta-zeros.html)
