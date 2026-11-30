@@ -18,10 +18,13 @@ The unrestricted conjecture remains open. [Sun's conjecture on OEIS](https://oei
 | Quartic product, $1\le z\le 435{,}563$ | Every root is excluded, for every pair of inputs. |
 | Quartic product, $1\le z\le1{,}000{,}000$ | Nine candidate triples remain. The least has $z=435{,}564$, $x=2$, and $y=751{,}250$. [Remaining triples](remaining-products.csv) |
 | Quartic root $z$ a prime power | All 5,762,859 prime powers through 100,000,000 are excluded. Through one trillion both counts would have to equal $z^2$. [Proof and verification](prime-power-roots.md) |
-| Quartic square counts | Every input through 19,002 and every positive root through 58,288,295 is excluded. [Exact counts and boundary](#square-counts-through-input-19002) |
+| Quartic square counts | Every input through 21,001 and every positive root through 70,827,981 is excluded. [Exact counts and boundary](#square-counts-through-input-21001) |
+| Prime-count parity | A coprime factor-pair sum evaluates the actual parity with $\widetilde O(N^{3/7})$ time and $\widetilde O(N^{3/14})$ space. It rules out individual quartic candidates and reproduces published parities through $N=10^{20}$. [Proof, program and samples](prime-parity.md) |
 | The individual input ten billion | The 27 possible squares occupy 16 residues modulo 256. A four-term formula for the prime count gives a test for this input. The large sums remain unevaluated. [Modular proof and exact prime-power correction](prime-count-bits.md) |
 | Quartic counts modulo a prime power | For every prime $p$, some $y$ among $2,3,6,11,29$ has $\pi(y^4)$ square modulo $p^e$ for every positive $e$. [Lean proof including the prime counts](LocalPrimePowers.lean) |
 | Frequency of equal-input square counts | Every square class has $O_\varepsilon(X^{16/19+\varepsilon})$ inputs up to $X$, uniformly in the class. In particular this bounds the square hits and gives $O_\varepsilon(X^{35/19+\varepsilon})$ quartic solution pairs. [Written proof](pair-count.md#square-classes-and-prime-moduli) |
+| Two quartic square hits a fixed distance apart | For each fixed gap $h\ge1$, at most $O_h(X^{2/3}\log(2X))$ starting inputs through $X$ can have square counts at both $n$ and $n+h$. The square-root increments are equidistributed modulo one. [Written proof and Lean equivalence](pair-count.md#two-square-hits-a-fixed-distance-apart) |
+| Runs near squares | For each fixed length $r\ge2$ and arc of length $0<\ell<1/2$, the fraction of starts where all $r$ square roots land in the arc modulo one tends to $\ell^2/(r-1)$. The proof also gives the transition for growing runs and shrinking arcs. [Joint distribution and proof](pair-count.md#runs-near-squares-and-far-from-squares) |
 | Three consecutive quartic square hits | At most $O((\log X)^5)$ starting inputs through $X$ can have hits at $n,n+1,n+2$. [Written proof and local Lean lemma](pair-count.md#nearby-triples-of-square-hits) |
 | Simultaneous prime-power tests | Every pair of primes through one million admits a common input through 123. Among all ordered prime tuples of any fixed length, the limiting fraction that can rule out every input is zero. [Exact pair tests](#tests-with-two-prime-moduli) · [Global proof](pair-count.md#square-classes-and-prime-moduli) |
 
@@ -104,11 +107,21 @@ python3 diagonal_grid.py --below-library /path/to/libprimesieve.so.12.18 --above
 
 For the much larger individual input $x=10^{10}$, two explicit-formula calculations using zero brackets up to height 44 million and logarithmic averaging leave 27 possible roots. The published count at $x=10^7$ is $2\bmod4$, which excludes that input outright. [Large-input calculation and proof](zero-screen.md#a-logarithmic-average-at-ten-billion)
 
+### Square counts through input 21,001
+
+For $19{,}003\le x\le21{,}000$, two 192-bit interval computations using Büthe's theorem leave 305 inputs with exactly one possible square each. Direct Gourdon 9.1 counts exclude all 305. Deleglise–Rivat 7.10 independently reproduces 14 counts, including the eight nearest misses, the two parity examples below and the boundary checks. The nearest miss is $\pi(19{,}710^4)=62{,}587{,}060^2-29{,}394$. Of the 305 candidates, 141 have the wrong parity. The lowest eight bits suffice to distinguish every prime count from its candidate. [Counts and candidates](diagonal-parity-extension.csv) · [Verification of the two bands](diagonal_bits.py) · [Büthe, Theorem 2](https://arxiv.org/pdf/1511.02032#page=2)
+
+The interval at $x=21{,}001$ contains no square. At $x=21{,}002$ it is $[5{,}016{,}603{,}013{,}586{,}873,\ 5{,}016{,}603{,}036{,}414{,}411]$, which lies above $70{,}827{,}981^2$ and contains only $70{,}827{,}982^2$. Prime counts are nondecreasing. Together with the preceding ranges, this excludes every $2\le x\le21{,}001$ and every positive root $m\le70{,}827{,}981$ at arbitrary $x$. The first unresolved input in this contiguous calculation is 21,002.
+
+The parity can also be evaluated directly through squarefree common divisors of factor pairs. At $19{,}005$ the only candidate is even and the count is odd. At $19{,}011$ the only candidate is odd and the count is even. The two exact prime-counting algorithms agree on the corresponding full counts. [Parity computation and proof](prime-parity.md) · [Sample comparisons](diagonal-parity-samples.csv)
+
+There is also a separate verified band $55{,}001\le x\le55{,}080$. The enclosures alone exclude 64 inputs. Each of the remaining 16 has one candidate square and a direct nonsquare Gourdon count. The factor-pair program independently supplies the parity at all 16. For instance, at $55{,}047$ the only candidate is $464{,}048{,}333^2$ and the computed prime-count parity is even. The exact count is $215{,}340{,}855{,}407{,}790{,}476$. All enclosures in both new ranges, including the contiguous boundary at 21,002, agreed at 128, 192 and 256 bits. [Parity sample ledger](diagonal-parity-samples.csv) · [Band and reference checks](check_parity_samples.py)
+
 ### Square counts through input 19,002
 
 The earlier results below exclude inputs through 18,104. From 18,105 through 19,002, two implementations of Büthe's bounds leave 154 inputs with one candidate square each. Direct Gourdon 9.1 counts exclude all 154. Deleglise–Rivat 7.10 agrees at ten inputs including all six closest candidate misses. The closest of the 154 occurs at $x=18{,}704$, where the count is 186,269 above $56{,}515{,}228^2$. The enclosures and the lowest seven bits of each direct count suffice to reject all 154. [156 direct counts including boundary checks](diagonal-bit-extension.csv) · [Verification of candidates, residues and boundary](diagonal_bits.py)
 
-At 19,003 the interval contains only $58{,}288{,}296^2$ and lies strictly above $58{,}288{,}295^2$. Monotonicity then rules out every positive root through 58,288,295 at every input $x\ge2$. The first unresolved input in this contiguous search is 19,003.
+At 19,003 the interval contains only $58{,}288{,}296^2$ and lies strictly above $58{,}288{,}295^2$. Monotonicity then rules out every positive root through 58,288,295 at every input $x\ge2$. The calculation through 21,001 above resolves this candidate.
 
 ### Square counts through input 18,104
 

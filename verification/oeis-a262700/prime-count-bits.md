@@ -68,6 +68,8 @@ The identity follows from the binomial expansion of $(1-2)^{b_n}$. When each suc
 
 Ni has separately announced an exact $N^{o(1)}$ prime-counting algorithm and describes its complexity result as asymptotic. The formulas above provide explicit congruences. No practical evaluation time for the sums at $10^{40}$ follows from them. [Ni, Theorem 2](https://www.alphaxiv.org/abs/2611.sublinear-prime-counting-deterministic-finding.pdf)
 
+The strict coprime factor-pair count and its use in the modulo-256 polynomial now have a direct Lean proof. The parity specialization also has a standalone evaluator and quartic examples. [Formal count](CoprimePairs.lean) · [Evaluated parities](prime-parity.md)
+
 ## Reproduction
 
 Run the two Python checks with standard Python 3. The finite quartic extension additionally uses python-flint and the existing interval routines in this directory.

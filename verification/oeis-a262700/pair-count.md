@@ -292,6 +292,110 @@ An all-positive column gives a unit square at every chosen prime and lifts to al
 
 **Choosing a prime for an individual input.** Let $n=\pi(x^4)$ and $Q=8n$. If $n$ is a nonsquare then $a\mapsto(n/a)$ is a nontrivial quadratic character on the units modulo $Q$. For odd $a$ coprime to $Q$, reciprocity shows that the sign depends only on the class modulo $Q$. Choosing $a\equiv1$ or $5\bmod8$ and independently choosing square or nonsquare residues at the odd prime factors gives a negative sign at any one factor having odd exponent, and positive signs at the others. If $n$ is a square the character is identically one. Bach's bound under GRH gives a prime $p\nmid Q$, $p<3(\log Q)^2$, outside the kernel of any such nontrivial character. Hence a nonsquare count can always be certified by a single negative Legendre symbol with $p<3\log^2(8x^4)$. Here the prime is allowed to depend on $x$. A sharper numerical specialization for $x=10^{10}$ is given with the large-input bounds. [Bach's theorem](https://doi.org/10.1090/S0025-5718-1990-1023756-8) · [Coprime-prime statement and refinement](https://arxiv.org/pdf/1309.3595#page=1) · [Independent GRH verification for Dirichlet $L$-functions](https://math.mit.edu/~drew/shortgrh/) · [Large-input specialization](zero-screen.md#a-logarithmic-average-at-ten-billion)
 
+### Two square hits a fixed distance apart
+
+For every fixed integer $h\ge1$ there are $O_h(X^{2/3}\log(2X))$ starting inputs $2\le n\le X$ for which both $\pi(n^4)$ and $\pi((n+h)^4)$ are squares. This includes consecutive pairs when $h=1$. The argument below proves a statement about all the increments, with a bound uniform in $h$. It uses the classical Riemann hypothesis in the explicit formula. The analysis is a written proof. The equivalence between a nonzero integer increment and two square counts has a separate Lean proof. [Lean equivalence](ShiftedRoots.lean) · [Verification of the Riemann hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+
+Write $L=\log X$, $s_n=\sqrt{\pi(n^4)}$ and $\Delta_h s_n=s_{n+h}-s_n$. For integer $X$ sufficiently large and $1\le h\le X$, the discrepancy of the fractional parts of $\Delta_h s_n$ on $X<n\le2X$ satisfies
+
+$$
+D_{X,h}\ll \left(\frac{hL+L^3}{X}\right)^{1/3}.
+$$
+
+In particular the increments are uniformly distributed modulo one for fixed $h$, and the discrepancy still tends to zero if $h=o(X/\log X)$ is allowed to depend on the block. For all sufficiently large $n$ we have $\pi((n+h)^4)>\pi(n^4)$, uniformly for $h\ge1$, by the prime-count error bound and the main-term increase at $h=1$. For any integers $B>A\ge0$, if $\sqrt B-\sqrt A=k$ is integral then $k>0$ and $\sqrt A=(B-A-k^2)/(2k)$ is rational. A natural number with a rational square root is a square, and then $\sqrt B=\sqrt A+k$ is integral too. In either direction, two square counts always give an integer increment. The mass at zero is bounded by the discrepancy by shrinking intervals to zero. Summing the block estimates gives the fixed-$h$ bound.
+
+**Cancellation between endpoints.** Use the Chebyshev functions $\psi$ and $\theta$ from the earlier proof, and put $U(y)=(\psi(y^4)-y^4)/y^2$. The integrated explicit formula with smoothing width $\delta=X^{-3}$, uniformly for $X\le y\le3X$, gives
+$U(y)=-\sum_V S_V(4\log y)+O(L/X)$. Here $V=1,2,4,\dots$ ranges over dyadic bands of zeta-zero heights. The coefficients in $S_V$ have modulus $\ll b_V/V$ with $b_V=\min(1,1/(\delta V))$. The error follows from $(\delta y^4+1)\log(2y^4)/y^2\ll L/X$, with the constant and trivial-zero terms also covered. On any interval $I$ of fixed length containing all the sample points, the continuous derivative norm is $\|S'_V\|_{L^2(I)}\ll b_V\sqrt V\log(2V)$. The discrete norm on either set of endpoints satisfies $\|S_V(4\log(n+j))\|_{\ell^2(n)}\ll b_V\log(2V)(\sqrt{X/V}+1)$ for $j=0,h$. Both bounds follow from the separated samples and the $O(\log(2V))$ zeros per unit interval as in the earlier argument. The implied constants are uniform on the enlarged sample block. [Sampling estimates](#density-of-equal-inputs-under-the-riemann-hypothesis) · [Zero count](https://arxiv.org/abs/2412.15470)
+
+For $V\le X/h$, integrate $S'_V$ from $4\log n$ to $4\log(n+h)$. These intervals have length $O(h/X)$ and overlap at most $h+1$ times. Cauchy–Schwarz and integration give a discrete norm of the differences at most $O(h\|S'_V\|_2/\sqrt X)$. Summing these norms over the low bands costs $O(\sqrt h L)$. For $V>X/h$ take the sum of the two endpoint norms. The terms with $\sqrt{X/V}$ sum to $O(\sqrt h L)$ by geometric decay. The remaining terms sum to $O(L^2)$ up to $X^3$ and to $O(L)$ above $X^3$ using $b_V$. Thus
+
+$$
+\|\Delta_h U(n)\|_{\ell^2(X<n\le2X)}\ll\sqrt h L+L^2 .
+$$
+
+**Passing to the square roots.** Write $F(y)=\sqrt{\operatorname{li}(y^4)}$ and $t=y^4$. On the block, $F\asymp X^2/\sqrt L$. Under RH, $\psi(t)-t$ and $\theta(t)-t$ are $O(\sqrt t\log^2t)$, and partial summation gives $\pi(t)-\operatorname{li}(t)=O(\sqrt t\log t)$. More precisely
+$\pi(t)-\operatorname{li}(t)=(\theta(t)-t)/\log t+J(t)$, where $J(t)$ is a constant plus the integral of $(\theta(v)-v)/(v\log^2v)$ from 2 to $t$. Hence $J(t)=O(\sqrt t)$ and $J'(t)=O(1/\sqrt t)$ almost everywhere on this range. The prime-power decomposition gives $\psi(t)-\theta(t)=\sqrt t+O(t^{1/3}\log^2t)$. [Prime-count error bounds](https://arxiv.org/abs/2312.05628)
+
+Set $G(y)=y^2/(2F(y)\log(y^4))$. Taylor expansion of the square root around $F(y)^2$ gives, at the integer inputs,
+$$
+s_n-F(n)=G(n)\bigl(U(n)-1\bigr)+\frac{J(n^4)}{2F(n)}
+             +O(X^{-2/3}L^{3/2}+X^{-2}L^{7/2}).
+$$
+The second error bounds the quadratic remainder $(\pi(t)-\operatorname{li}(t))^2/F^3$. For $B(u)=e^{-4u}\operatorname{li}(e^{4u})$ we have $B(u)\asymp1/u$, $B'(u)=O(u^{-2})$ and $G(y)=1/(8u\sqrt{B(u)})$ with $u=\log y$. Thus $G=O(L^{-1/2})$ and $G'=O(1/(XL^{3/2}))$. Since $U=O(L^2)$, varying this coefficient across a gap $h$ costs $O(h\sqrt L/X)$ per sample. The derivative of $J(y^4)/(2F(y))$ is also $O(\sqrt L/X)$ almost everywhere, using $F'/F=O(1/X)$. Its absolute continuity lets us integrate over a gap. These two errors together have discrete norm $O(h\sqrt{L/X})\le O(\sqrt{hL})$. The Taylor remainder has norm $o(1)$ even after differencing. Combining with the estimate for $\Delta_h U$ yields
+
+$$
+\sum_{X<n\le2X}\big|\Delta_h s_n-\big(F(n+h)-F(n)\big)\big|^2\ll hL+L^3 .
+$$
+
+**Counting near integers.** Put $g(y)=F(y+h)-F(y)$. The expansion of $\operatorname{li}$ used above gives $F'''(y)\sim-1/(2y(\log y)^{3/2})$. Integrating from $y$ to $y+h$ gives $-g''(y)\asymp\lambda=h/(XL^{3/2})$ throughout the block. The second derivative test at frequency $k\ge1$ bounds the normalized exponential sum by $O(\sqrt{k\lambda}+(X\sqrt{k\lambda})^{-1})$. Erdős–Turán with cutoff $\lfloor\lambda^{-1/3}\rfloor$ then gives $D_g\ll\lambda^{1/3}+(X\sqrt\lambda)^{-1}$. Enlarge an arc at both ends by $\epsilon=((hL+L^3)/X)^{1/3}$ and use the squared-error bound. The fraction of exceptional inputs is $O((hL+L^3)/(X\epsilon^2))=O(\epsilon)$. Shrinking the arc gives the other inequality. Both terms in $D_g$ are $O(\epsilon)$ for $1\le h\le X$, and if $\epsilon\ge1/2$ the discrepancy bound is immediate. This proves the assertion. [Second derivative test, §3.1](https://perso.univ-st-etienne.fr/rool6510/robert-2015-indag.pdf) · [Erdős–Turán inequality, Theorem F.3](https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf)
+
+### Runs near squares and far from squares
+
+Let $I$ be any fixed arc modulo one of length $0<\ell<1/2$, and fix $r\ge2$. The set of starting inputs $n$ such that all $r$ consecutive values $\sqrt{\pi((n+j)^4)}$, $0\le j<r$, have fractional part in $I$ has natural density
+
+$$
+\frac{\ell^2}{r-1}.
+$$
+
+For example, the density of runs of three within $0.01$ of an integer is $1/5000$. For every fixed $r\ge2$, a proportion $1/(9(r-1))$ of starts have all $r$ fractional parts in $[1/3,2/3]$, so that each square root stays at least $1/3$ from every integer. The arc and the run length are fixed before taking the limit.
+
+Put $F(y)=\sqrt{\operatorname{li}(y^4)}$ as above. The two coordinates $F(n)$ and $F(n+1)-F(n)$ are jointly equidistributed on the unit torus. Indeed, consider the phase $kF(y)+j(F(y+1)-F(y))$ at a fixed nonzero integer frequency $(k,j)$. If $k\ne0$, its second derivative is asymptotic to $k/\sqrt{\log y}$. When $k=0$, its second derivative is asymptotic to $-j/(2y(\log y)^{3/2})$. The second derivative test shows that every normalized exponential sum on $X<n\le2X$ tends to zero. Weyl's criterion now gives the assertion on these blocks. The corresponding natural densities follow by summing dyadic blocks and bounding the remaining initial segment. [Second derivative test, §3.1](https://perso.univ-st-etienne.fr/rool6510/robert-2015-indag.pdf) · [Weyl's criterion on a torus, Proposition 1](https://terrytao.wordpress.com/2010/03/28/254b-notes-1-equidistribution-of-polynomial-sequences-in-torii/)
+
+For a fixed nonnegative shift $d$, Taylor's theorem and $F''=O(1/\sqrt{\log X})$ give $F(n+d)=F(n)+d(F(n+1)-F(n))+O_d(1/\sqrt{\log X})$. The earlier mean-square bound gives $s_{n+d}-F(n+d)\to0$ in mean absolute value on the block, since a fixed shift changes only its endpoints and the bound applies on a slightly enlarged block. For any fixed list of shifts $d_1,\ldots,d_r$, the limiting joint distribution of the fractional parts is therefore the distribution of
+
+$$
+(u+d_1v,\ldots,u+d_rv)\pmod1
+$$
+
+for independent uniform $u,v$ modulo one. This follows on each Fourier character by the mean absolute value estimate, then for continuous functions by uniform approximation. Each coordinate has a uniform marginal, so arc endpoints have measure zero. [Prime-count mean-square estimate](#density-of-equal-inputs-under-the-riemann-hypothesis)
+
+For consecutive shifts translate $I$ to $[0,\ell]$. If all the progression coordinates lie there, their successive real differences are in $[-\ell,\ell]$. As $2\ell<1$, those differences all equal the same real representative $d$ of $v$. Once the first coordinate $u\in[0,\ell]$ is fixed, the whole progression lies in the interval exactly when $-u/(r-1)\le d\le(\ell-u)/(r-1)$. The range of steps has length $\ell/(r-1)$. Integrating over the first coordinate gives $\ell^2/(r-1)$.
+
+**Growing runs with shrinking errors.** On $X<n\le2X$ put $L=\log X$, choose any fixed $0<\gamma<1/6$ and let $r=\lfloor L^\gamma\rfloor$. For any arc $I_X$ of length $\ell=L^{-\gamma}$, the number of starts for which all $r$ consecutive $s_{n+j}$ lie in $I_X$ modulo one is
+$$
+(1+o(1))\,\frac{X\ell^2}{r-1}=(1+o(1))\,\frac{X}{(\log X)^{3\gamma}} .
+$$
+For example, take $I_X=(L^{-\gamma},2L^{-\gamma})$. Each count in each such run exceeds a square by a positive $O(X^2/L^{1/2+\gamma})$. The same statement with the arc reflected gives runs lying on the lower side of squares.
+
+First, the rectangle discrepancy of the smooth pair $(F(n),F(n+1)-F(n))$ is $O_A(L^{-A})$ for every fixed $A>0$. For frequencies $|k|,|j|\le H=\lfloor L^{A+1}\rfloor$ with $k\ne0$, differentiate the phase above three times. Its third derivative has fixed sign and magnitude comparable to $\lambda=|k|/(XL^{3/2})$. Indeed $F'''(y)\sim-1/(2y(\log y)^{3/2})$ and $F''''(y)=O(1/(y^2(\log y)^{3/2}))$, by the same differentiated logarithmic-integral expansion. Thus the term multiplied by $j$ is $o(\lambda)$ uniformly. The third derivative bound used earlier gives a normalized sum $O(\lambda^{1/6}+X^{-1/2}\lambda^{-1/6})=O(X^{-1/6}L^{O_A(1)})$. If $k=0$ and $j\ne0$, the second derivative test gives $O(X^{-1/2}L^{O_A(1)})$. The two-dimensional Erdős–Turán–Koksma inequality sums these bounds with total weight $O((\log(2H))^2)$ and adds $O(1/H)$. [Third derivative estimate](#a-power-saving-for-equal-inputs) · [Erdős–Turán–Koksma inequality](https://publi.math.unideb.hu/paper/1640/download/10_5486_PMD_2011_5092.pdf#page=2)
+
+Choose $0<\kappa<1/2-3\gamma$ and put $\eta=L^{-\gamma-\kappa}$. Uniformly for $0\le j<r$ the difference between $F(n+j)$ and $F(n)+j(F(n+1)-F(n))$ is $O(r^2/\sqrt L)=o(\eta)$. By the earlier mean-square estimate, the proportion of starts having any $|s_{n+j}-F(n+j)|>\eta$ is $O(r/(L\eta^2))=o(\ell^2/r)$. For every shift, the sum is bounded by the same estimate over $[X,3X]$. Outside this exceptional set, the progression in the smooth pair with its arc contracted or expanded by $2\eta$ at each endpoint bounds the desired test from both sides.
+
+For an arc of length $a=\ell+O(\eta)$ the allowed smooth pairs have area $a^2/(r-1)$ by the preceding real-step calculation. In the unit square the region is a bounded number of polygons of uniformly bounded perimeter. Translating the first coordinate and splitting at the wrap of the step coordinate preserve these bounds. Cover with a square grid of mesh comparable to $L^{-M}$. Boundary cells have total area $O(L^{-M})$ and the discrepancy cost of all grid cells is $O_A(L^{2M-A})$. Taking $M>3\gamma+1$ and $A>2M+3\gamma+1$ makes both errors $o(\ell^2/r)$. The contraction and expansion each change the area by $o(\ell^2/r)$. This proves the claimed asymptotic.
+
+**The transition at $\gamma=1/6$.** For the same arc length $\ell=L^{-1/6}$ and $R=r-1\sim cL^{1/6}$ with a fixed $c>0$, the number of starts is
+$$
+\frac{X\ell^2}{R}\big(V(c^2/2)+o(1)\big),\qquad
+V(A)=\operatorname{area}\{(\alpha,\beta)\in[0,1]^2:\sqrt\alpha+\sqrt\beta\ge\sqrt A\}.
+$$
+In particular, for $r=\lfloor L^{1/6}\rfloor$ the leading constant in front of $X/\sqrt L$ is $23/24$. For any fixed $\gamma>1/6$, returning to $r=\lfloor L^\gamma\rfloor$ and $\ell=L^{-\gamma}$, at most $O_\gamma(L^{3+3\gamma})$ starts on the block have every fractional part in a single prescribed arc of length $\ell$.
+
+At the transition use the explicit-formula center $f=\sqrt{C_T}$ from the earlier proof with $T=X^{1/4}$. The normalized sampled mean square of $s_n-f(n)$ is $O(X^{-1/4}L)$ on the enlarged block. This follows by using this $T$ in the displayed bound for $R_T(n^4)/n^2$ and in the partial-summation error before the choice $T=\sqrt X$. The derivative argument there applies through order four: after the first derivative, each of the next three costs at most a factor $1+T$. The normalized center perturbation $e^{-4u}(C_T(e^u)-\operatorname{li}(e^{4u}))$ and its first four derivatives are $O(X^{-2}(1+T)^4\log(2T))=O(X^{-1}L)$. Taking square roots incurs a factor polynomial in $L$ through these four derivatives. Consequently $f''(y)=L^{-1/2}+O(L^{-3/2})$, $f'''(y)\sim-1/(2y(\log y)^{3/2})$ and $f''''(y)\ll1/(y^2L^{3/2})$ uniformly on the block enlarged to $3X$. The same frequency estimates give rectangle discrepancy $O_A(L^{-A})$ for $(f(n),f(n+1)-f(n))$. [Sampled remainder and differentiated center](#a-power-saving-for-equal-inputs)
+
+Put $t=L^{-1/2}$. Summing second differences, each equal to $t+O(L^{-3/2})$ by integration of $f''$, gives
+$$
+f(n+j)=f(n)+j(f(n+1)-f(n))+t\,j(j-1)/2+O(R^2L^{-3/2}).
+$$
+The error is $O(\ell/L)$. Outside a proportion $O(rX^{-1/4}L/(\ell/\sqrt L)^2)=o(\ell^2/R)$ of starts, all $r$ sampled errors $|s_{n+j}-f(n+j)|$ are at most $\ell/\sqrt L$. It suffices to count the quadratic model with arc length $a=\ell+O(\ell/\sqrt L)$, using both the contracted and enlarged arc as before.
+
+Translate the arc to $[0,a]$. Consecutive real differences of lifted values in this interval lie in $[-a,a]$, and their successive changes equal $t$ modulo one. Since $2a+t<1$, those changes equal $t$ as real numbers. Thus the lifts are $u+jd+t\,j(j-1)/2$, with $d$ the unique step representative in $[-a,a]$. The allowed $(u,d)$ form a convex polygon in a bounded box, cut into at most a bounded number of pieces by the torus coordinates. Its boundary meets $O(1/\delta)$ cells in a grid of mesh $\delta$, uniformly in $r$, by splitting the convex boundary into coordinate-monotone arcs. The rectangle discrepancy and grid argument above therefore give its area up to $o(\ell^2/R)$.
+
+Write $u=a\alpha$ and let $a\beta$ be the final lifted value. At $j/R=z$ the intermediate value is
+$$
+a((1-z)\alpha+z\beta)-tR^2z(1-z)/2 .
+$$
+For $\alpha,\beta\in[0,1]$ the upper constraint holds throughout. The lower constraint at the grid points $0<z<1$ requires $\alpha/z+\beta/(1-z)\ge tR^2/(2a)$. The infimum over $0<z<1$ is $(\sqrt\alpha+\sqrt\beta)^2$, by Cauchy–Schwarz with equality at the minimizing ratio, or by taking an endpoint limit. The grid becomes dense and $tR^2/(2a)\to c^2/2$. Off the zero-area equality curve, the indicators converge to the indicator defining $V(c^2/2)$. The change from $(u,d)$ to the two scaled endpoints contributes the factor $a^2/R$ in area. Bounded convergence now gives the claimed formula for either arc. For $0\le A\le1$, substituting $(\sqrt\alpha,\sqrt\beta)=(p,q)$ gives excluded area $\int_{p+q<\sqrt A}4pq\,dp\,dq=A^2/6$ in the positive quadrant. At $A=1/2$ this gives $V=23/24$.
+
+There is also a finite check on the leading constant. For $0<A\le1$, the forbidden region at a mesh point $z_j=j/R$ is the triangle below the line with intercepts $(Az_j,0)$ and $(0,A(1-z_j))$. The upper boundary of their union switches from line $j$ to line $j+1$ at $(Az_jz_{j+1},A(1-z_j)(1-z_{j+1}))$. This follows by equating their heights. Their slopes increase with $j$ and the intersections increase in the first coordinate, so every interior line appears in this order. The endpoint knots at $j=0,R-1$ lie on the axes. Summing the trapezoid areas gives
+$$
+\frac{2A^2}{R^4}\sum_{j=1}^{R-1}j(R-j)^2
+=\frac{A^2}{6}(1-R^{-2}).
+$$
+At $A=1/2$ the allowed area is exactly $23/24+1/(24R^2)$. Lean checks the finite sum identity for every positive $R$. [Finite area calculation](ShiftedRoots.lean)
+
+
+For $\gamma>1/6$ use instead the center with $T=X/L^2$, whose total squared sample error is $O(L^3)$ and whose positive curvature is $\asymp L^{-1/2}$ as in the nearby-triples proof. There are $O(L^3/\ell^2)$ individual inputs where the error exceeds $\ell$. On a run avoiding these inputs, choose integers $m_j$ so that every $f(n+j)-m_j$ lies in one real interval of length $3\ell$. The integer second differences of $m_j$ have modulus $O(L^{-1/2}+\ell)<1$, so $m_j$ is affine in $j$. For $k=\lfloor R/2\rfloor$, the centered second difference $f(n+2k)-2f(n+k)+f(n)$ is at least a constant times $k^2/\sqrt L$ by two integrations. The same difference of the residuals is at most $6\ell$. Since $R^2/(\sqrt L\,\ell)\to\infty$, every such run contains an exceptional input. Each exceptional input belongs to at most $r$ runs. This gives the stated polylogarithmic bound. [Total squared error and curvature](#nearby-triples-of-square-hits)
+
 ### Nearby triples of square hits
 
 There is a constant $c>0$ such that, on every sufficiently large block $X<n\le2X$, at most $O((\log X)^4)$ triples of distinct square hits have first and last inputs within $c(\log X)^{1/6}$ of each other. In particular at most $O((\log X)^5)$ positive starting inputs $n\le X$ give three consecutive square hits. The statement allows an individual hit at any sufficiently large input.
