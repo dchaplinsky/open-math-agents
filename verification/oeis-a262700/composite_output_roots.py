@@ -89,6 +89,20 @@ def verify(independent, gourdon=None, parity_binary=None):
         raise ArithmeticError('The analytic candidate list did not reproduce')
     exact = {int(x):n for x,n in certificate['exact_counts'].items()}
     parity = {int(x):v for x,v in certificate['parities'].items()}
+    for key, bits in certificate.get('partitioned_parities', {}).items():
+        x = int(key)
+        if len(bits) != 16 or any(v not in (0, 1) for v in bits) or sum(bits)%2 != parity[x]:
+            raise ArithmeticError(f'The parity components disagree at {x}')
+        lo, hi = enclosure(x) if independent else count_bounds(x)
+        first, last = isqrt(lo-1)+1, isqrt(hi)
+        if x == 629734 and ((first, last) != (54787360482, 54787360496) or
+                            sum(m % 2 == parity[x] for m in range(first, last+1)) != 8):
+            raise ArithmeticError('The remaining square candidates at 629734 changed')
+        if parity_binary:
+            for i, expected in enumerate(bits):
+                out = subprocess.check_output([parity_binary, str(x**4), str(i), str(len(bits))])
+                if int(out) != expected:
+                    raise ArithmeticError(f'The independent component {i} changed at {x}')
     xs = {case[3] for case in result['after_finite_bounds']}
     if not exact.keys() <= xs or not parity.keys() <= xs:
         raise ArithmeticError('Extraneous count or parity')
@@ -114,7 +128,8 @@ def verify(independent, gourdon=None, parity_binary=None):
             undecided.append([m,p,e,x])
     if undecided != certificate['undecided']:
         raise ArithmeticError('The surviving root/input pairs disagree')
-    print(f"{result['distinct_roots']:,} composite prime powers, {len(undecided)} unresolved pairs")
+    noun = "pair" if len(undecided) == 1 else "pairs"
+    print(f"{result['distinct_roots']:,} composite prime powers, {len(undecided)} unresolved {noun}")
     for m,p,e,x in undecided:
         print(f'm={p}^{e}={m}, x={x}')
 

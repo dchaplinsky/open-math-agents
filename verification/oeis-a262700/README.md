@@ -18,7 +18,7 @@ The unrestricted conjecture remains open. [Sun's conjecture on OEIS](https://oei
 | Quartic product, $1\le z\le 435{,}563$ | Every root is excluded, for every pair of inputs. |
 | Quartic product, $1\le z\le1{,}000{,}000$ | Nine candidate triples remain. The least has $z=435{,}564$, $x=2$, and $y=751{,}250$. [Remaining triples](remaining-products.csv) |
 | Quartic root $z$ a prime power | All 5,762,859 prime powers through 100,000,000 are excluded. Through one trillion both counts would have to equal $z^2$. [Proof and verification](prime-power-roots.md) |
-| Composite prime-power roots of the full quartic product | Of 80,070 such roots through one trillion, two specific equal-input pairs remain. Every prime power of exponent at least three in this range is excluded at arbitrary inputs. [Proof and surviving pairs](power-output-roots.md#all-composite-prime-power-roots-through-one-trillion) |
+| Composite prime-power roots of the full quartic product | Of 80,070 such roots through one trillion, only $907{,}397^2$ at input $2{,}503{,}191$ remains. Every composite prime-power root through 823,369,315,608 is excluded at arbitrary inputs, as is every $p^e\le10^{12}$ with $e\ge3$. [Proof and surviving pair](power-output-roots.md#all-composite-prime-power-roots-through-one-trillion) |
 | Quartic square counts | Every input through 23,074 and every positive root through 85,087,814 is excluded. Across inputs 22,030 through 56,234 the analytic tests leave 4,485 possible squares. [Proof, exact counts and boundary](power-windows.md) |
 | Hits on any fixed integer algebraic curve | An explicit finite decision procedure holds for every nonzero polynomial in the input and root. Every hit has $m^2-x^3\ge6{,}032{,}804{,}317{,}381{,}364$. [Proof, Lean decision procedure and translated cubes](algebraic-curves.md) |
 | Inputs and roots with a common base | If $x=a^r$, $m=a^s$ and $\pi(x^4)=m^2$, then $r>18{,}000{,}000{,}000$ and $a^{2r-s}>10^6$. Also $\pi(x^4)$ never equals an integer power of $x$ for any $x\ge2$. [Proof and independent computations](algebraic-curves.md#inputs-and-square-roots-that-share-a-base) |
@@ -115,7 +115,7 @@ For the individual input $x=10^{10}$, a triangular average and signed zero sums 
 
 ### Square counts through input 23,074
 
-Across 34,205 inputs, two implementations of weighted prime-power and Chebyshev bounds give the same 4,485 possible squares. Exact counts now exclude 212 of them. A hit at one of the two larger prime-square candidate roots would also require a specific deviation in the Chebyshev function. [Proof and exact-count ledger](power-windows.md)
+Across 34,205 inputs, two implementations of weighted prime-power and Chebyshev bounds give the same 4,485 possible squares. Exact counts now exclude 212 of them. The surviving prime-square root at input 2,503,191 would require the Chebyshev function to fall below its argument by more than 16 times the square root of that argument. [Proof and exact-count ledger](power-windows.md)
 
 ### Square counts through input 22,029
 
