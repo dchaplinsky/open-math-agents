@@ -101,6 +101,60 @@ For every sufficiently large integer $n$, the interval $[n^8,2n^8)$ contains **$
 
 Take $b=5/8$. At $P=2n^8$, either exceptional set has at most $(A_b+2n^5)n$ elements. Partition the interval into $n^7$ disjoint blocks of length $n$. For large $n$ the union of both exceptional sets has fewer than $n^7$ elements, so at least one block misses the union. [Lean theorem on consecutive exclusions](RootDensity.lean)
 
+### Density of equal inputs under the Riemann hypothesis
+
+Assume the Riemann hypothesis for the Riemann zeta function. For $X<n\le2X$, the fractional parts of $s_n=\sqrt{\pi(n^4)}$ have discrepancy $O((\log X)^{-1/6})$ as $X\to\infty$. Here discrepancy is the largest difference, over subintervals of $[0,1)$, between the observed fraction and the interval length. Consequently the number of inputs $2\le n\le X$ giving a square is $O(X/(\log X)^{1/6})$. This written argument allows both finitely and infinitely many square hits.
+
+**Sampling the prime-count error.** Write $\psi(t)=\sum_{p^j\le t}\log p$, set $\delta=X^{-3}$, and take $t=n^4$ with $X<n\le2X$. Averaging $\psi$ over $[t,(1+\delta)t]$ changes it by at most $(\delta t+1)\log(2t)$. The average of the main term changes by $\delta t/2$. The integrated von Mangoldt formula therefore gives, uniformly on this block,
+
+$$
+\frac{\psi(t)-t}{\sqrt t}=-\sum_\rho a_\rho e^{i\gamma\log t}+O(1),
+\qquad
+a_\rho=\frac{(1+\delta)^{\rho+1}-1}{\delta\,\rho(\rho+1)}.
+$$
+
+Here RH gives $\rho=1/2+i\gamma$. For $U\le|\gamma|<2U$ with $U\ge1$, integration of $(1+u)^\rho$ on $[0,\delta]$ and the absolute bound on the numerator give $|a_\rho|\ll b_U/U$, where $b_U=\min(1,(\delta U)^{-1})$. The series converges absolutely for each fixed block. The constant and trivial-zero terms in the averaged formula are bounded. [Integrated formula and endpoint convention](integrated-bound.md#bounding-the-primitive) · [Dudek, equation (3) and Lemma 4](https://arxiv.org/pdf/1402.6417#page=3)
+
+Let $S_U(v)$ denote the sum on one dyadic range. The zero-counting formula gives $O(\log(2U))$ ordinates per unit interval in this range, counted with multiplicity. On any interval $I$ of fixed length, enlarging the integral by a smooth majorant of $1_I$ gives
+
+$$
+\int_I \left|\sum_\gamma c_\gamma e^{i\gamma v}\right|^2dv
+\ll \log(2U)\sum_\gamma |c_\gamma|^2 .
+$$
+
+Indeed the Fourier transform of a translated smooth majorant is bounded in modulus by $C(1+|u|)^{-2}$, with $C$ independent of the translate. The matrix with entries $(1+|\gamma-\gamma'|)^{-2}$ has row sums $O(\log(2U))$. Using $2|ab|\le |a|^2+|b|^2$ gives the displayed bound, including repeated zeros. Thus $\|S_U\|_{L^2(I)}\ll b_U\log(2U)/\sqrt U$ and $\|S'_U\|_{L^2(I)}\ll b_U\sqrt U\log(2U)$. [Zero-count estimate](https://arxiv.org/abs/2412.15470)
+
+The sample points $v_n=4\log n$ are separated by $\gg X^{-1}$ and lie in an interval of length $4\log2$. Put disjoint intervals of length $c/X$ about them inside a fixed-length enlargement $I$. Averaging $|S_U|^2$ on each small interval and integrating its derivative gives
+
+$$
+\sum_n |S_U(v_n)|^2
+\ll X\|S_U\|_{L^2(I)}^2+\|S_U\|_{L^2(I)}\|S'_U\|_{L^2(I)} .
+$$
+
+The square root is $\ll b_U\log(2U)(\sqrt{X/U}+1)$. Sum these norms over $U=1,2,4,\ldots$ by the triangle inequality. The terms with $\sqrt{X/U}$ sum to $O(\sqrt X)$. The other terms sum to $O((\log X)^2)$ through $U=\delta^{-1}$, and to $O(\log X)$ above it. Hence $\sum_{X<n\le 2X}|(\psi(n^4)-n^4)/n^2|^2\ll X$.
+
+**Passing to square roots.** Put $\theta(t)=\sum_{p\le t}\log p$. Chebyshev's bound gives $\psi(t)-\theta(t)=O(\sqrt t)$ by summing over the higher prime powers. The preceding discrete mean-square estimate therefore holds for $\theta$ too. Under RH the integrated explicit formula also gives $\int_2^u(\psi(t)-t)\,dt=O(u^{3/2})$ since $\sum_\rho|\rho(\rho+1)|^{-1}<\infty$. Subtracting the prime powers gives the same bound for the primitive of $\theta(t)-t$. Integration by parts against $1/(t\log^2 t)$ now yields
+
+$$
+\pi(u)-\operatorname{li}(u)=
+\frac{\theta(u)-u}{\log u}+O\!\left(\frac{\sqrt u}{\log^2 u}\right).
+$$
+
+For $f(y)=\sqrt{\operatorname{li}(y^4)}$ the denominator $s_n+f(n)$ is $\gg X^2/\sqrt{\log X}$ throughout the block. Dividing the prime-count error by this denominator and applying the discrete estimate gives
+
+$$
+\frac1X\sum_{X<n\le2X}|s_n-f(n)|^2\ll\frac1{\log X}.
+$$
+
+**Fractional parts.** With $L=\log y$ and $A=\operatorname{li}(y^4)$, we have $A\sim y^4/(4L)$, $A'=y^3/L$ and $A''=y^2(3/L-1/L^2)$. Differentiating $\sqrt A$ gives $f''(y)\sim 1/\sqrt L$. For $h\ge1$, the second derivative estimate for $h f$ bounds its normalized exponential sum on the block by
+
+$$
+\ll \sqrt h\,(\log X)^{-1/4}+\frac{(\log X)^{1/4}}{X\sqrt h}.
+$$
+
+Replacing $f(n)$ by $s_n$ changes the normalized sum by $O(h/\sqrt{\log X})$, by Cauchy–Schwarz and $|e^{2\pi i u}-e^{2\pi i v}|\le2\pi|u-v|$. In the Erdős–Turán inequality use $1\le h\le H=\lfloor(\log X)^{1/6}\rfloor$. The resulting discrepancy is
+$O(H^{-1}+\sqrt H(\log X)^{-1/4}+(\log X)^{1/4}/X+H/\sqrt{\log X})$. This proves the stated bound. The fraction of exact integer values is at most the discrepancy, by taking intervals $[0,\varepsilon)$ and letting $\varepsilon$ decrease to zero. Dyadic summation gives the bound up to $X$. [Second derivative estimate](https://perso.univ-st-etienne.fr/rool6510/robert-2015-indag.pdf) · [Erdős and Turán, Theorem I](https://users.renyi.hu/~p_erdos/1948-02.pdf)
+
 ### Separation of square-indexed prime gaps
 
 Write $q_j$ for the $j$th prime, starting with $q_1=2$. A diagonal quartic solution with positive root $m$ is equivalent to a fourth power in $[q_{m^2},q_{m^2+1})$. For every fixed real $0\le g<1/2$, there is a threshold such that, if two square indices $m^2<n^2$ beyond it both have this property, then

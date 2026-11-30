@@ -18,7 +18,9 @@ The unrestricted conjecture remains open. [Sun's conjecture on OEIS](https://oei
 | Quartic product, $1\le z\le 435{,}563$ | Every root is excluded, for every pair of inputs. |
 | Quartic product, $1\le z\le1{,}000{,}000$ | Nine candidate triples remain. The least has $z=435{,}564$, $x=2$, and $y=751{,}250$. [Remaining triples](remaining-products.csv) |
 | Quartic root $z$ a prime power | All 5,762,859 prime powers through 100,000,000 are excluded. Through one trillion both counts would have to equal $z^2$. [Proof and verification](prime-power-roots.md) |
-| Quartic square counts | $\pi(y^4)=m^2$ is excluded for every $y\ge2$ and $1\le m\le10{,}000{,}000$. [Exact square checks](diagonal-exact.csv) |
+| Quartic square counts | $\pi(y^4)=m^2$ is excluded for every $y\ge2$ and $1\le m\le16{,}713{,}674$. This covers every input through 10,000. [Original exact counts](diagonal-exact.csv) · [Extension](diagonal-band.csv) |
+| Quartic counts modulo a prime power | For every prime $p$, some $y$ among $2,3,6,11,29$ has $\pi(y^4)$ square modulo $p^e$ for every positive $e$. [Lean proof including the prime counts](LocalPrimePowers.lean) |
+| Equal-input density assuming RH | Assuming the Riemann hypothesis, at most $O(X/(\log X)^{1/6})$ inputs $y\le X$ give a square. [Written proof](pair-count.md#density-of-equal-inputs-under-the-riemann-hypothesis) |
 
 The exponent and input cutoffs and the density consequence of the published prime-gap theorem are Lean-checked.
 The finite exclusions use reproducible software computations. The bounded-input runs at 128 and
@@ -68,12 +70,26 @@ Two exact Gourdon counts then ruled out $z=416{,}010$ and $z=591{,}745$. The com
 
 For prime-power roots, both factors must be powers of the same prime. Testing those exponents rules out every prime-power root through 100 million and every pair of unequal counts at a prime-power root through one trillion. [Lean proof, count intervals, and exact checks](prime-power-roots.md)
 
+### Square counts through input 10,000
+
 For the square question, the interval at y = 7679 already lies wholly above 10¹⁴.
 The prefix has no square counts. For the other inputs the enclosures left 879
 possible squares. We evaluated all 879 using Gourdon and Deleglise–Rivat in
 primecount 7.10. The two methods agreed at every input and every value differed
 from the proposed square. The finite classifications use software computation.
 The Lean files verify the mathematical search criteria. [Exact square checks](diagonal-exact.csv)
+
+Extending the root limit from 10 million to 16 million leaves 349 further candidate inputs. Another 43 take the search through input $y=10{,}000$. Two implementations of Büthe's finite-range inequalities produce the same 392 candidates at 128 and 192 bits. At $y=10{,}000$ the upper bound is $279{,}238{,}344{,}248{,}558$. At $y=10{,}001$ the lower bound is $279{,}346{,}927{,}946{,}297$. The square of $16{,}713{,}674$ lies strictly between these bounds, so monotonicity covers every larger input for roots through that limit. The two exact methods agree on all 392 candidates. One close count is $\pi(8019^4)=10{,}880{,}647^2+1028$. [Exact counts from Gourdon 9.1 and Deleglise–Rivat 7.10](diagonal-band.csv) · [Verifier for both bands](diagonal_band.py) · [Büthe, Theorem 2](https://arxiv.org/pdf/1511.02032#page=2)
+
+We also ranked candidates among inputs from 9,780 to 35,000 using truncated zeta-zero sums. Exact Gourdon 9.1 counts exclude eight individual targets beyond 10,000. The ranking only selected which counts to compute. [Eight exact counts](diagonal-targeted.csv)
+
+### Equal inputs and prime-power moduli
+
+The prime counts at $2^4$, $6^4$ and $11^4$ are $6$, $210$ and $1715$. Their product is $1470^2$. For any prime $p>7$, these counts are units modulo $p$. If all three were quadratic nonresidues, their product would have Legendre symbol $-1$, whereas $1470^2$ has symbol $+1$. A unit square modulo an odd prime lifts to every power of that prime. At $p=3,7$ use $\pi(3^4)=22$, at $p=5$ use $\pi(2^4)=6$, and at $p=2$ use $\pi(29^4)=57097\equiv1\pmod8$. Thus each fixed prime admits a single input that works at all its powers. Lean proves the lifting, verifies all five prime counts with a proved sieve, and checks the quantifiers. [Kernel-checked theorem](LocalPrimePowers.lean)
+
+The same product identity applies to any integer-valued completely multiplicative function $f$. The product $f(6)f(210)f(1715)=f(1470)^2$ is nonnegative, so at least one value is nonnegative. In particular the Jacobi symbol at any fixed odd denominator cannot equal $-1$ at all three inputs. The Lean file proves this general sign statement. [Multiplicative character lemma](LocalPrimePowers.lean)
+
+The choice of input matters for composite moduli. For example, none of these five counts is a square modulo 40, while $\pi(8^4)=564\equiv2^2\pmod{40}$. A stronger finite example is $\pi(1325^4)=111{,}200{,}781{,}241$. It is $1$ modulo $8$ and has a nonzero square residue at every odd prime through $43$ except $11$. At $11$ it is $11^2$ times a unit congruent to $9$. Lifting and the Chinese remainder theorem make this same count a square modulo **every** integer whose prime factors are at most $43$. It is a quadratic nonresidue modulo $47$. [Exact input table](prefix.csv)
 
 ## Reproduce the results
 
@@ -90,7 +106,10 @@ python3 audit.py --prefix prefix.csv --screen reproduced-screen.json --ledger re
 primecount 41854009591227965121 --gourdon --threads=4
 primecount 41854009591227965121 --deleglise-rivat --threads=4
 python3 check_candidates.py
+python3 diagonal_band.py
 ```
+
+To recompute the 392 counts in the extension, pass the Gourdon 9.1 and Deleglise–Rivat 7.10 primecount executables to `diagonal_band.py --gourdon PATH --deleglise-rivat PATH`. The verifier checks the original 879 exact candidates and both interval implementations on every run.
 
 To reconstruct the supplied prefix from both prime-counting methods, use
 `python3 make_prefix.py reproduced-prefix.csv`. Its SHA-256 digest is
