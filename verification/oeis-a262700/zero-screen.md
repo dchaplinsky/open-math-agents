@@ -79,3 +79,56 @@ and compare the result to the published candidate table. Passing
 each algorithm recorded for that argument.
 
 Integrating the explicit formula before bounding the partial-summation term raises the interval exclusions to 19. [Derivation and direct checks](integrated-bound.md)
+
+## The input ten billion
+
+For $x=10^{10}$ there are 29 possible integer roots of $\pi(x^4)=m^2$ after applying the following bounds. They are the consecutive integers from $10{,}477{,}543{,}294{,}581{,}430{,}768$ through $10{,}477{,}543{,}294{,}581{,}430{,}796$. Whether any of these is the actual square root remains open here. At the smaller input $x=10^7$ the published value $\pi(10^{28})=157{,}589{,}269{,}275{,}973{,}410{,}412{,}739{,}598$ is $2\bmod 4$, which excludes a square there. [Kim Walisch and David Baugh's double-checked count](https://github.com/kimwalisch/primecount/blob/3933e97981319503b62d86cce3ebe8127fda0c21/doc/Records.md#a006880-records)
+
+Put $t=10^{40}$, $M=1{,}132{,}491$, $h=27\sqrt t$ and $T=\lfloor 2t/h\rfloor$. Use the certified $K=2{,}001{,}052$ positive zero ordinates through $M$, together with their conjugates. By RH every nontrivial zero has $\rho=1/2+i\gamma$. Let $Z=\sum_{|\gamma|\le M}t^\rho/\rho$. The two implementations enclose this real sum using fixed-point sine weights and direct outward-rounded evaluations of every sine and cosine. Their shared zero brackets have disjoint Hardy sign changes and a certified zero count. [Zero certificate](zero-certificate.json) · [Verification of the Riemann hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+
+Write $N(v)$ for the number of positive ordinates through $v$. With $F(v)=v\log(v/(2\pi e))/(2\pi)+7/8$ and $d=0.28$, we have $|N(v)-F(v)|\le d\log v$ for $v\ge2\pi$. Partial summation against $v^{-1}$ on $(M,T]$ and $v^{-2}$ on $(T,\infty)$ bounds the signed-ordinate sums of $|\gamma|^{-1}$ and $|\gamma|^{-2}$ respectively by
+
+$$
+\begin{aligned}
+B &= \frac{\log^2(T/(2\pi))-\log^2(M/(2\pi))}{2\pi}
+     +2d\left(\frac{\log T}T+\frac{2\log M+1}M\right),\\
+E &= \frac{\log(T/(2\pi))+1}{\pi T}
+     +\frac{2d(2\log T+1/2)}{T^2}.
+\end{aligned}
+$$
+
+Both sums include both signs. The main terms follow by integrating $F'(v)=\log(v/(2\pi))/(2\pi)$. The boundary values and the integral of $d\log v$ against the absolute derivative of the weight give the stated errors. [Lee and Nosal, equation (8)](https://arxiv.org/pdf/2312.05628#page=3)
+
+Monotonicity puts $\psi(t)$ between its averages on $[t-h,t]$ and $[t,t+h]$. The average of the main term differs from $t$ by $h/2$. For a low zero the derivative of $v^\rho/\rho$ has modulus $v^{-1/2}$, so averaging changes each term by at most $h/(2\sqrt{t-h})$. The middle zeros cost at most $\sqrt{t+h}\,B$. For each high zero integrate first to obtain the bound $2(t+h)^{3/2}/(h\gamma^2)$. The constant and trivial-zero terms in the integrated formula cost less than three. This proves
+
+$$
+|\psi(t)-t+Z|
+ \le h/2+Kh/\sqrt{t-h}+\sqrt{t+h}\,B+2(t+h)^{3/2}E/h+3.
+$$
+
+The normalized finite sums used in the code have numerator $t^\rho-1$. Adding the omitted $\sum_{|\gamma|\le M}1/\rho$ costs an interval $[0,1/4]$ by conjugate pairing and the previously checked reciprocal-square bound. [Integrated formula and the bound $1/4$](integrated-bound.md#bounding-the-primitive)
+
+To pass to $\theta(t)$, the square prime powers contribute $\theta(\sqrt t)$. Use $|\theta(v)-v|\le D(v)=\sqrt v\log v(\log v-\log\log v)/(8\pi)$ for $v\ge2657$. The remaining prime powers contribute between zero and $t^{1/3}\log^2(t)/\log2$, since $\theta(v)\le v\log v$ for $v\ge2$. [Lee and Nosal, Theorem 1.2](https://arxiv.org/pdf/2312.05628#page=2)
+
+Anchor partial summation at $a=10^{28}$ with the exact count above. This gives
+
+$$
+\pi(t)=\operatorname{li}(t)+\pi(a)-\operatorname{li}(a)
+ +\frac{\theta(t)-t}{\log t}-\frac{\theta(a)-a}{\log a}
+ +\int_a^t \frac{\theta(v)-v}{v\log^2v}\,dv.
+$$
+
+The anchor error has magnitude at most $D(a)/\log a$. For the integral write $G(v)=\int_a^v(\psi(w)-w)\,dw$. The integrated formula and the reciprocal-square bound give $|G(v)|\le(v^{3/2}+a^{3/2})/4+3(v-a)\le v^{3/2}$. With $w(v)=1/(v\log^2v)$, integration by parts bounds the $\psi$ integral by $(3+4/\log a)\sqrt t/\log^2a$. For $v\ge a$ one has $\psi(v)-\theta(v)\le3\sqrt v$. Indeed $\theta(\sqrt v)\le2\sqrt v$ by the explicit bound, and $\log^2 v/((\log 2)v^{1/6})$ decreases from a value below one at $a$. The correction from the higher powers is thus at most $6\sqrt t/\log^2a$. All bounds in the code use outward rounding.
+
+The 192-bit integer-weight calculation and the 224-bit direct calculation give the same possible roots. The latter encloses the count between the following integers. [Reproducible calculation](ten_billion_input.py)
+
+$$
+109{,}778{,}913{,}489{,}828{,}302{,}523{,}663{,}306{,}251{,}776{,}978{,}972
+\ \le\pi(10^{40})\le\
+109{,}778{,}913{,}489{,}828{,}303{,}130{,}656{,}939{,}416{,}827{,}973{,}603.
+$$
+
+~~~sh
+python3 ten_billion_input.py /path/to/zeros6.gz
+python3 ten_billion_input.py /path/to/zeros6.gz --direct --bits 224
+~~~

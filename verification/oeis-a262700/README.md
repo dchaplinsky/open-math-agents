@@ -18,9 +18,9 @@ The unrestricted conjecture remains open. [Sun's conjecture on OEIS](https://oei
 | Quartic product, $1\le z\le 435{,}563$ | Every root is excluded, for every pair of inputs. |
 | Quartic product, $1\le z\le1{,}000{,}000$ | Nine candidate triples remain. The least has $z=435{,}564$, $x=2$, and $y=751{,}250$. [Remaining triples](remaining-products.csv) |
 | Quartic root $z$ a prime power | All 5,762,859 prime powers through 100,000,000 are excluded. Through one trillion both counts would have to equal $z^2$. [Proof and verification](prime-power-roots.md) |
-| Quartic square counts | $\pi(y^4)=m^2$ is excluded for every $y\ge2$ and $1\le m\le16{,}713{,}674$. This covers every input through 10,000. [Original exact counts](diagonal-exact.csv) · [Extension](diagonal-band.csv) |
+| Quartic square counts | Every input through 17,783 and every root through 51,221,826 is excluded. [Exact counts and verification](#square-counts-through-input-17783) |
 | Quartic counts modulo a prime power | For every prime $p$, some $y$ among $2,3,6,11,29$ has $\pi(y^4)$ square modulo $p^e$ for every positive $e$. [Lean proof including the prime counts](LocalPrimePowers.lean) |
-| Equal-input density assuming RH | Assuming the Riemann hypothesis, at most $O(X/(\log X)^{1/6})$ inputs $y\le X$ give a square. [Written proof](pair-count.md#density-of-equal-inputs-under-the-riemann-hypothesis) |
+| Frequency of equal-input square counts | The number of hits up to $X$ is $O(X^{6/7}(\log X)^{-3/14})$. The written proof uses Alpöge's formally verified Riemann hypothesis. [Proof and near-miss estimates](pair-count.md#a-power-saving-for-equal-inputs) |
 
 The exponent and input cutoffs and the density consequence of the published prime-gap theorem are Lean-checked.
 The finite exclusions use reproducible software computations. The bounded-input runs at 128 and
@@ -82,6 +82,24 @@ The Lean files verify the mathematical search criteria. [Exact square checks](di
 Extending the root limit from 10 million to 16 million leaves 349 further candidate inputs. Another 43 take the search through input $y=10{,}000$. Two implementations of Büthe's finite-range inequalities produce the same 392 candidates at 128 and 192 bits. At $y=10{,}000$ the upper bound is $279{,}238{,}344{,}248{,}558$. At $y=10{,}001$ the lower bound is $279{,}346{,}927{,}946{,}297$. The square of $16{,}713{,}674$ lies strictly between these bounds, so monotonicity covers every larger input for roots through that limit. The two exact methods agree on all 392 candidates. One close count is $\pi(8019^4)=10{,}880{,}647^2+1028$. [Exact counts from Gourdon 9.1 and Deleglise–Rivat 7.10](diagonal-band.csv) · [Verifier for both bands](diagonal_band.py) · [Büthe, Theorem 2](https://arxiv.org/pdf/1511.02032#page=2)
 
 We also ranked candidates among inputs from 9,780 to 35,000 using truncated zeta-zero sums. Exact Gourdon 9.1 counts exclude eight individual targets beyond 10,000. The ranking only selected which counts to compute. [Eight exact counts](diagonal-targeted.csv)
+
+### Square counts through input 17,783
+
+Every input from 10,001 through 17,782 has an exact count in the new ledger. The closest of these is $\pi(10{,}144^4)=17{,}181{,}426^2+5182$. Two direct prime-counting algorithms also give $\pi(17{,}783^4)=2{,}623{,}675{,}477{,}387{,}759$, strictly between $51{,}221{,}826^2$ and $51{,}221{,}827^2$. Together with the preceding range this excludes every $2\le x\le17{,}783$. By monotonicity it also excludes every $1\le m\le51{,}221{,}826$ in $\pi(x^4)=m^2$ for arbitrary $x\ge2$. [Full ledger](diagonal-grid.csv) · [Ten independent direct counts](diagonal-direct.csv)
+
+For $A=10^9\lfloor x^4/10^9\rfloor$ and $B=A+10^9$, use Andrey Kulsha's published $\pi(A)$ and $\pi(B)$. Decode the signed two-byte increments in pi.dat to get $b_k=\operatorname{round}(3(\pi(10^9 k)-\operatorname{li}(10^9k))/2)$. The nearest integer to $\operatorname{li}(10^9k)+2b_k/3$ recovers $\pi(10^9 k)$ since the rounding error is at most $1/3$. Arb certifies the rounding at every endpoint used. The SHA-256 of the data archive is in the verifier. All 19,000 distinct common checkpoints in Tomás Oliveira e Silva's $10^{12}$ and $10^{13}$ tables agreed, up to $10^{17}$. [Kulsha's billion-step archive and encoding](http://www.primefan.ru/stuff/primes/table.html) · [Oliveira e Silva's tables](https://sweet.ua.pt/tos/primes.html)
+
+Sieve the shorter of $(A,x^4]$ and $(x^4,B]$ and add or subtract its count from the corresponding endpoint. At all 1,268 inputs where the finite-range inequalities allow a square, sieve both sides. The lower segments used primesieve 12.18 and the upper segments used 12.0. Their two answers agreed at every one of those inputs. Direct Gourdon 9.1 and Deleglise–Rivat 7.10 computations independently confirm ten selected prime counts including the closest miss, both ends of the table extension, and the stopping value. The exact ledger depends on the published endpoint counts. The verifier can re-read the archive, match the second table, and re-sieve the segments. [Verifier](diagonal_grid.py) · [Büthe, Theorem 2](https://arxiv.org/pdf/1511.02032#page=2)
+
+The first root beyond the old cutoff, $m=16{,}713{,}675$, can also be excluded by working backwards. The prime at index $m^2$ is $10{,}004{,}000{,}665{,}396{,}021$. Its successor is exactly 30 larger. Both lie strictly between $10{,}001^4$ and $10{,}002^4$. Starting from the direct count at $10{,}001^4$, sieving up to but excluding the first prime counts an additional $1{,}774{,}837$ primes. Sieving the two singletons and the open gap verifies both indices. [Prime-gap equivalence](QuarticSearch.lean) · [Recomputation with either sieve library](diagonal_grid.py)
+
+~~~sh
+python3 diagonal_band.py
+python3 diagonal_grid.py --archive /path/to/pi.zip --silva /path/to/oliveira-tables
+python3 diagonal_grid.py --below-library /path/to/libprimesieve.so.12.18 --above-library /path/to/libprimesieve.so.12.0.0
+~~~
+
+For the much larger individual input $x=10^{10}$, an explicit-formula calculation with 2,001,052 certified positive zeta zeros leaves 29 possible roots. The published count at $x=10^7$ is $2\bmod4$, which excludes that input outright. [Large-input calculation and proof](zero-screen.md#the-input-ten-billion)
 
 ### Equal inputs and prime-power moduli
 

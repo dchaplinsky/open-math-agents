@@ -103,7 +103,7 @@ Take $b=5/8$. At $P=2n^8$, either exceptional set has at most $(A_b+2n^5)n$ elem
 
 ### Density of equal inputs under the Riemann hypothesis
 
-Assume the Riemann hypothesis for the Riemann zeta function. For $X<n\le2X$, the fractional parts of $s_n=\sqrt{\pi(n^4)}$ have discrepancy $O((\log X)^{-1/6})$ as $X\to\infty$. Here discrepancy is the largest difference, over subintervals of $[0,1)$, between the observed fraction and the interval length. Consequently the number of inputs $2\le n\le X$ giving a square is $O(X/(\log X)^{1/6})$. This written argument allows both finitely and infinitely many square hits.
+The following argument is phrased as an implication from the classical Riemann hypothesis. The next section supplies the source for that theorem and strengthens the exponent. For $X<n\le2X$, the fractional parts of $s_n=\sqrt{\pi(n^4)}$ have discrepancy $O((\log X)^{-1/6})$ as $X\to\infty$. Here discrepancy is the largest difference, over subintervals of $[0,1)$, between the observed fraction and the interval length. Consequently the number of inputs $2\le n\le X$ giving a square is $O(X/(\log X)^{1/6})$. This written argument allows both finitely and infinitely many square hits.
 
 **Sampling the prime-count error.** Write $\psi(t)=\sum_{p^j\le t}\log p$, set $\delta=X^{-3}$, and take $t=n^4$ with $X<n\le2X$. Averaging $\psi$ over $[t,(1+\delta)t]$ changes it by at most $(\delta t+1)\log(2t)$. The average of the main term changes by $\delta t/2$. The integrated von Mangoldt formula therefore gives, uniformly on this block,
 
@@ -153,7 +153,103 @@ $$
 $$
 
 Replacing $f(n)$ by $s_n$ changes the normalized sum by $O(h/\sqrt{\log X})$, by Cauchy–Schwarz and $|e^{2\pi i u}-e^{2\pi i v}|\le2\pi|u-v|$. In the Erdős–Turán inequality use $1\le h\le H=\lfloor(\log X)^{1/6}\rfloor$. The resulting discrepancy is
-$O(H^{-1}+\sqrt H(\log X)^{-1/4}+(\log X)^{1/4}/X+H/\sqrt{\log X})$. This proves the stated bound. The fraction of exact integer values is at most the discrepancy, by taking intervals $[0,\varepsilon)$ and letting $\varepsilon$ decrease to zero. Dyadic summation gives the bound up to $X$. [Second derivative estimate](https://perso.univ-st-etienne.fr/rool6510/robert-2015-indag.pdf) · [Erdős and Turán, Theorem I](https://users.renyi.hu/~p_erdos/1948-02.pdf)
+$O(H^{-1}+\sqrt H(\log X)^{-1/4}+(\log X)^{1/4}/X+H/\sqrt{\log X})$. This proves the stated bound. The fraction of exact integer values is at most the discrepancy, by taking intervals $[0,\varepsilon)$ and letting $\varepsilon$ decrease to zero. Dyadic summation gives the bound up to $X$. [Second derivative estimate](https://perso.univ-st-etienne.fr/rool6510/robert-2015-indag.pdf) · [Erdős–Turán inequality, Theorem F.3](https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf)
+
+### A power saving for equal inputs
+
+Write $s_n=\sqrt{\pi(n^4)}$ and $L=\log X$. For integer $X$ tending to infinity, the discrepancy of the fractional parts of $s_n$ on $X<n\le2X$ satisfies
+
+$$
+D_X\ll (X L^{3/2})^{-1/7}.
+$$
+
+In particular the number of $2\le n\le X$ for which $\pi(n^4)$ is a square is $O(X^{6/7}(\log X)^{-3/14})$. This holds over the full range of inputs. It permits an isolated hit and even infinitely many hits. The analytic argument below is a written proof. It uses the classical Riemann hypothesis, proved by Levent Alpöge and certified by the Lean FRO and Mathlib Initiative on November 21, 2026. Andrew Sutherland records independent checks of the shorter proof, including comparison with Mathlib's statement. The finite squared-error inequality used to bound square hits has a separate Lean proof in this evidence tree. [RH certification](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Independent verification](https://math.mit.edu/~drew/shortgrh/) · [Finite transfer lemma](SquareError.lean)
+
+**A smooth approximation.** Set $T=\sqrt X$ and $t=n^4$. All sums over $\rho=1/2+i\gamma$ count zeros with multiplicity and include both signs. Define
+
+$$
+R_T(v)=\psi(v)-v+\sum_{|\gamma|\le T}v^\rho/\rho,\qquad
+H_T(v)=v-\sqrt v-\sum_{|\gamma|\le T}v^\rho/\rho.
+$$
+
+Use the average over $[t,(1+\delta)t]$ from the preceding proof, with $\delta=X^{-3}$. Keeping its remainder after division by $\sqrt t$ gives $O((\delta t+1)\log(2t)/\sqrt t)$. This accounts for the change in $\psi$, the change in the main term and the bounded constant and trivial-zero terms. For $|\gamma|\le T$ the smoothed coefficient is $a_\rho=(\delta\rho)^{-1}\int_0^\delta(1+u)^\rho\,du$. The derivative of $(1+u)^\rho$ has modulus at most $|\rho|$, so $|a_\rho-1/\rho|\le\delta/2$. Replacing all these coefficients costs $O(\delta T\log(2T))$. [Averaged explicit formula](integrated-bound.md#bounding-the-primitive) · [Dudek, equation (3) and Lemma 4](https://arxiv.org/pdf/1402.6417#page=3)
+
+Apply the preceding sample estimate only to $T<|\gamma|$. On $U<|\gamma|\le2U$ the root mean square over the $X$ inputs is at most a constant times
+
+$$
+\min(1,(\delta U)^{-1})\log(2U)(U^{-1/2}+X^{-1/2}).
+$$
+
+Sum over $U=T,2T,4T,\ldots$. The first terms sum to $O(\log(2T)/\sqrt T)$. Splitting the second sum at $\delta^{-1}$ gives $O(L^2/\sqrt X)$. Both smoothing errors above are smaller. Thus
+
+$$
+\left(\frac1X\sum_{X<n\le2X}
+ \left|\frac{R_T(n^4)}{n^2}\right|^2\right)^{1/2}
+ \ll \frac{\log(2T)}{\sqrt T}+\frac{L^2}{\sqrt X}.
+$$
+
+**Passing from $\psi$ to $\pi$.** The integrated explicit formula at $2$ and $u$ gives, uniformly for $u\ge2$ and $T\ge2$,
+
+$$
+\left|\int_2^u R_T(v)\,dv\right|
+ \ll u^{3/2}\frac{\log(2T)}{T}+u.
+$$
+
+Indeed the absolute sum of $|\rho(1+\rho)|^{-1}$ over $|\gamma|>T$ is $O(\log(2T)/T)$ by the zero count. The linear and trivial-zero terms contribute $O(u)$. Write $D_T(v)=\theta(v)-H_T(v)$. The prime-power identity $\psi(v)-\theta(v)=\sum_{j\ge2}\theta(v^{1/j})$, the bound $\theta(w)=w+O(\sqrt w\log^2(2w))$ at $w=\sqrt v$, and $\theta(w)\ll w$ for the remaining terms imply $D_T(v)=R_T(v)+O(v^{1/3}\log^2(2v))$. [Explicit bound for $\theta$, Theorem 1.2](https://arxiv.org/pdf/2312.05628#page=2)
+
+Define the real-valued center for $y^4\ge2$ by
+
+$$
+C_T(y)=\frac{H_T(2)}{\log2}+
+ \int_2^{y^4}\frac{H'_T(v)}{\log v}\,dv .
+$$
+
+Partial summation gives exactly $\pi(t)-C_T(n)=D_T(t)/\log t+\int_2^t D_T(v)/(v\log^2v)\,dv$. Integrating the primitive estimate by parts against the decreasing weight $1/(v\log^2v)$ bounds this last integral by
+
+$$
+O\!\left(\frac{\sqrt t\log(2T)}{T\log^2t}
+           +t^{1/3}\log^2(2t)+1\right).
+$$
+
+For the first term one uses $\int_2^t v^{-1/2}/\log^2v\,dv\ll\sqrt t/\log^2t$. The linear term in the primitive contributes $O(1)$ since $\int_2^\infty dv/(v\log^2v)$ converges.
+
+**Curvature of the center.** Write $u=\log y$. Uniformly on $X\le y\le2X$, the function $e^{-4u}(C_T(e^u)-\operatorname{li}(e^{4u}))$ and its first three $u$-derivatives are $O(X^{-2}(1+T)^3\log(2T))$. To see the derivative bounds, differentiate the defining integral once. The integrand of the difference has numerator $-1/(2\sqrt v)-\sum_{|\gamma|\le T}v^{\rho-1}$. The chain rule contributes $4v$ at the first differentiation. The next two differentiations cost at most two factors of $1+T$. There are $O(T\log(2T))$ zeros and $|v^\rho|=\sqrt v$. For the undifferentiated term, integrate the absolute bound $O((1+T\log(2T))/\sqrt v)$ from $2$ and include $H_T(2)=O(1+\log^2(2T))$. With $T=\sqrt X$ the resulting error, even after three derivatives, is $O(X^{-1/2}L)$.
+
+For $B(u)=e^{-4u}\operatorname{li}(e^{4u})$ and $g=\sqrt B$, integration by parts gives $B(u)=\sum_{k=0}^{j-1} k!/(4u)^{k+1}+O_j(u^{-j-1})$ for every fixed $j$. The identity $B'=1/u-4B$ gives expansions of the derivatives by substitution to the required order. It follows that $g'=-1/(4u^{3/2})+O(u^{-5/2})$, $g''=O(u^{-5/2})$, and $g'''=O(u^{-7/2})$. The bounds on the perturbation and $B\asymp L^{-1}$ preserve these estimates for $g_T(u)=\sqrt{e^{-4u} C_T(e^u)}$ throughout the block. In particular $C_T(y)\asymp X^4/L$ and $f(y)=\sqrt{C_T(y)}=y^2g_T(\log y)$ satisfies, uniformly,
+
+$$
+f'''(y)=\frac{2g_T'+3g_T''+g_T'''}y
+       =-\frac{1+O(L^{-1})}{2y(\log y)^{3/2}} .
+$$
+
+The square-root denominator $s_n+f(n)$ is $\gg X^2/\sqrt L$. Dividing the partial-summation identity by this denominator and using the discrete estimate with $T=\sqrt X$ gives
+
+$$
+\frac1X\sum_{X<n\le 2X}|s_n-f(n)|^2\ll X^{-1/2} L .
+$$
+
+**Counting near integers.** For $h\ge1$ put $\lambda=h/(XL^{3/2})$ and $S_h=\sum_{X<n\le2X}\exp(2\pi i h f(n))$. The second derivative of $h(f(y+r)-f(y))$ has fixed sign and magnitude comparable to $r\lambda$ on its domain. The second-derivative bound for the correlation sum is $O(X\sqrt{r\lambda}+(r\lambda)^{-1/2})$. Van der Corput differencing with $R$ shifts gives
+
+$$
+ |S_h|^2/X^2\ll R^{-1}+\sqrt{R\lambda}+
+                       (X\sqrt{R\lambda})^{-1}.
+$$
+
+Take $H=\lfloor(XL^{3/2})^{1/7}\rfloor$ and $R\asymp\lambda^{-1/3}$. For $1\le h\le H$ and large $X$, this gives $1\le R<X$ and $|S_h|/X\ll\lambda^{1/6}+X^{-1/2}\lambda^{-1/6}$. The Erdős–Turán inequality bounds the discrepancy of $f$ by $O(H^{-1}+\sum_{h\le H}|S_h|/(hX))$. The two contributions to the sum are $O((H/(XL^{3/2}))^{1/6})$ and $O(X^{-1/3}L^{1/4})$. Hence $D_f\ll (XL^{3/2})^{-1/7}$. [Second derivative test and differencing, §§3.1 and 3.3](https://perso.univ-st-etienne.fr/rool6510/robert-2015-indag.pdf) · [Montgomery and Vaughan, Theorem F.3](https://personal.science.psu.edu/rcv4/Vol2/Vol2.pdf)
+
+For an arc on the unit circle enlarge or shrink both ends by $\epsilon$. The two counts for $f$ bound the count for $s_n$ up to the fraction with $|s_n-f(n)|>\epsilon$, which is $O(X^{-1/2}L/\epsilon^2)$. Enlarging an arc changes its length by at most $2\epsilon$ and a wrapped arc splits into at most two intervals. Taking $\epsilon=X^{-1/6} L^{1/3}$ makes both error terms $o((XL^{3/2})^{-1/7})$. This proves the asserted discrepancy. An integer value has fractional part zero. Letting the length of $[0,\eta)$ decrease to zero therefore bounds the fraction of hits by $D_X$. Summation over dyadic blocks gives the stated bound up to $X$. The same estimates hold with an endpoint rounded to the nearest integer, introducing $O(1)$ inputs per block.
+
+There are also guaranteed near misses on **both** sides of integers. In every sufficiently large block $X<n\le2X$, $(1+o(1))X^{6/7}$ values of $s_n$ lie strictly between an integer and $X^{-1/7}$ above it, and the same number lie strictly below an integer by less than $X^{-1/7}$. Indeed the length of either arc is $X^{-1/7}$ while the discrepancy is $o(X^{-1/7})$, including the mass at either endpoint. At these inputs the prime count differs from a square by a positive amount $O(X^{13/7}/\sqrt L)$. The assertion about proximity leaves exact equality open.
+
+**A limitation of a fixed smooth enclosure.** For fixed $c>0$, consider $C(n)=\operatorname{li}(n^4)$ and the interval $[C(n)-c n^2/\log(n^4),C(n)]$. The number of these intervals containing a square for $X<n\le2X$ is asymptotic to $cX/(4\sqrt{\log X})$. The same conclusion holds for any fixed real perturbation $C(y)-\operatorname{li}(y^4)$ whose $j$th derivatives are $O(y^{4-\eta-j})$ for some $\eta>0$ and $0\le j\le3$, for example a fixed finite sum of the zero corrections in the center above. The curvature and discrepancy argument for $\sqrt C$ uses only calculus and exponential sums for such a fixed perturbation. The square-root width of the interval is
+
+$$
+\frac{c n^2/\log(n^4)}
+ {\sqrt{C(n)}+\sqrt{C(n)-c n^2/\log(n^4)}}
+ =\frac{c(1+o(1))}{4\sqrt{\log X}}
+$$
+
+uniformly on the block. Sandwich its width between two constant multiples tending to this equivalent and apply the discrepancy bound at the origin. Thus a test using only this particular type of enclosure necessarily leaves candidates on every sufficiently large block.
 
 ### Separation of square-indexed prime gaps
 

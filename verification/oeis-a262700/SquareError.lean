@@ -1,0 +1,51 @@
+import Mathlib.NumberTheory.PrimeCounting
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic
+
+namespace QuarticSquareError
+
+noncomputable def countRoot (n : ℕ) : ℝ := Real.sqrt ((n^4).primeCounting : ℝ)
+
+noncomputable def hits (s : Finset ℕ) : Finset ℕ := by
+  classical
+  exact s.filter fun n => ∃ m : ℕ, (n^4).primeCounting = m^2
+
+noncomputable def near (s : Finset ℕ) (f : ℕ → ℝ) (ε : ℝ) : Finset ℕ := by
+  classical
+  exact s.filter fun n => ∃ k : ℤ, |f n - (k : ℝ)| ≤ ε
+
+/-- A square hit outside the comparison function's integer neighborhoods costs at
+least ε² in the squared approximation error. -/
+theorem square_hits_error (s : Finset ℕ) (f : ℕ → ℝ) {ε : ℝ} (he : 0 < ε) :
+    (((hits s).card : ℝ) - ((near s f ε).card : ℝ)) * ε^2 ≤
+      ∑ n ∈ s, (countRoot n - f n)^2 := by
+  classical
+  let H := hits s
+  let N := near s f ε
+  have hcard : (H.card : ℝ) ≤ ((H \ N).card : ℝ) + (N.card : ℝ) := by
+    exact_mod_cast (Finset.card_le_card_sdiff_add_card (s := H) (t := N))
+  have hsub : H \ N ⊆ s := fun n hn => (Finset.mem_filter.mp (Finset.mem_sdiff.mp hn).1).1
+  have hfar (n) (hn : n ∈ H \ N) : ε^2 ≤ (countRoot n - f n)^2 := by
+    obtain ⟨inH, outN⟩ := Finset.mem_sdiff.mp hn
+    obtain ⟨ins, m, hm⟩ := Finset.mem_filter.mp inH
+    have hv : countRoot n = (m : ℝ) := by
+      simp [countRoot, hm, Real.sqrt_sq]
+    have dist : ε < |f n - (m : ℝ)| := by
+      by_contra! h
+      apply outN
+      exact Finset.mem_filter.mpr ⟨ins, (show ∃ k : ℤ, |f n - (k : ℝ)| ≤ ε from
+        ⟨(m : ℤ), by simpa using h⟩)⟩
+    calc
+      ε^2 ≤ |f n - (m : ℝ)|^2 := pow_le_pow_left₀ he.le dist.le _
+      _ = (countRoot n - f n)^2 := by rw [sq_abs, hv]; ring
+  calc
+    _ ≤ ((H \ N).card : ℝ) * ε^2 :=
+      mul_le_mul_of_nonneg_right (by dsimp [H, N] at hcard ⊢; linarith) (sq_nonneg ε)
+    _ = ∑ _n ∈ H \ N, ε^2 := by simp
+    _ ≤ ∑ n ∈ H \ N, (countRoot n - f n)^2 := Finset.sum_le_sum hfar
+    _ ≤ ∑ n ∈ s, (countRoot n - f n)^2 :=
+      Finset.sum_le_sum_of_subset_of_nonneg hsub (fun n _ _ => sq_nonneg _)
+
+#print axioms square_hits_error
+
+end QuarticSquareError
