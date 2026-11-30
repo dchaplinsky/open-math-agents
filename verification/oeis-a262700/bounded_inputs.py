@@ -150,9 +150,11 @@ def possible_count_divisor(x, y, d, z, px=None, py=None):
     return visit(0,1)
 
 
-def search_pair(x, y, band_divisor):
+def search_pair(x, y, band_divisor, *, max_root=None, stop=None):
     a = x*y
     cutoff = int((16*a*arb(2*a).log()).upper().ceil().unique_fmpz())
+    if stop is not None:
+        cutoff = min(cutoff,stop)
     first_large = 3
     while x**first_large <= JOHNSTON_MAX:
         first_large += 1
@@ -171,6 +173,8 @@ def search_pair(x, y, band_divisor):
             # Evaluating over an entire real interval covers every integer exponent in it.
             interval = a*((log_ratio_dusart(x,ds)+log_ratio_dusart(y,ds))/ds).exp()
         left, right = integer_range(interval)
+        if max_root is not None:
+            right = min(right,max_root)
         if left > right:
             return
         if lo == hi:
@@ -185,9 +189,9 @@ def search_pair(x, y, band_divisor):
     # Use bands whose endpoint ratio is at most two to avoid interval division across zero.
     start = first_large
     while start < cutoff:
-        stop = min(start+max(1,start//band_divisor)-1,cutoff-1)
-        inspect(start,stop)
-        start = stop+1
+        band_end = min(start+max(1,start//band_divisor)-1,cutoff-1)
+        inspect(start,band_end)
+        start = band_end+1
     return cutoff-3, checked_blocks, unresolved
 
 

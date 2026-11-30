@@ -75,3 +75,5 @@ Run `python3 check_candidates.py` to combine the intervals and exact counts
 and compare the result to the published candidate table. Passing
 `--primecount /path/to/primecount` repeats the additional exact counts with
 each algorithm recorded for that argument.
+
+Integrating the explicit formula before bounding the partial-summation term raises the interval exclusions to 19. [Derivation and direct checks](integrated-bound.md)

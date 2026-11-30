@@ -18,7 +18,14 @@ def combine(folder, primecount=None):
         raise ValueError('Unexpected original search')
     intervals = {z:[] for z in cases}
     exclusions = {}
-    for filename in ('explicit-intervals.csv','large-intervals.csv','large-independent.csv','direct-intervals.csv'):
+    direct_checks = {
+        'direct-intervals.csv':('large-intervals.csv','explicit-intervals.csv'),
+        'integrated-direct.csv':('integrated-intervals.csv','large-intervals.csv'),
+    }
+    repeated = {'large-independent.csv':'large-intervals.csv',
+                'integrated-independent.csv':'integrated-intervals.csv'}
+    for filename in ('explicit-intervals.csv','large-intervals.csv','large-independent.csv','direct-intervals.csv',
+                     'integrated-intervals.csv','integrated-independent.csv','integrated-direct.csv'):
         ruled_out = set()
         seen = set()
         for r in rows(folder/filename):
@@ -31,12 +38,13 @@ def combine(folder, primecount=None):
                 assert int(r['excluded']) == int(miss)
             if miss:
                 ruled_out.add(z)
-        if filename == 'direct-intervals.csv':
-            assert seen == ruled_out == exclusions['large-intervals.csv'] - exclusions['explicit-intervals.csv']
+        if filename in direct_checks:
+            new, old = direct_checks[filename]
+            assert seen == ruled_out == exclusions[new] - exclusions[old]
         else:
             assert seen == set(cases)
-        if filename == 'large-independent.csv':
-            assert ruled_out == exclusions['large-intervals.csv']
+        if filename in repeated:
+            assert ruled_out == exclusions[repeated[filename]]
         exclusions[filename] = ruled_out
     assert all(max(lo for lo,_ in r) <= min(hi for _,hi in r) for r in intervals.values())
 

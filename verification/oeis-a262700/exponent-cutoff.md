@@ -101,3 +101,5 @@ python3 bounded_inputs.py --max-base 100 --bits 192 --band-divisor 3 --output se
 cmp first.csv second.csv
 cmp first.csv bounded-input-candidates.csv
 ~~~
+
+For a specified positive output root, a further input bound makes both inputs and the exponent finite. [Bounded-root theorem and computation](bounded-roots.md)

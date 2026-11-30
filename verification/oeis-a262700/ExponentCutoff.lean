@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! An effective upper bound on the exponent in Sun's perfect-power-product equation. -/
+/-! Finite exponent and input bounds in Sun's perfect-power-product equation. -/
 namespace SunExponentCutoff
 
 open Real
@@ -141,6 +141,247 @@ theorem no_root_above_cutoff {x y d : ℕ} (hx : 2 ≤ x) (hy : 2 ≤ y) (hd : 3
   rcases le_or_gt z (x*y-1) with hz | hz
   · exact ne_of_gt ((Nat.pow_le_pow_left hz d).trans_lt hl)
   · exact ne_of_lt (hu.trans_le (Nat.pow_le_pow_left (by omega : x*y ≤ z) d))
+
+private lemma log_ge_one_of_four_le {a : ℝ} (ha : 4 ≤ a) : 1 ≤ log a := by
+  have h4 : (1 : ℝ) ≤ log 4 := by
+    rw [show (4 : ℝ) = 2^2 by norm_num, Real.log_pow]
+    norm_num
+    linarith [log_two_half]
+  exact h4.trans (Real.log_le_log (by norm_num) ha)
+
+/-- A root budget bounds the ratio of the input product to that budget at each exponent. -/
+theorem root_budget_ratio {x y d z Z : ℕ} (hx : 2 ≤ x) (hy : 2 ≤ y) (hd : 3 ≤ d)
+    (hz : 0 < z) (hzZ : z ≤ Z) (he : (x^d).primeCounting * (y^d).primeCounting = z^d) :
+    (((x:ℝ)*y)/Z)^d ≤ 4*(d:ℝ)^2*(log ((x:ℝ)*y))^2 := by
+  have hz0 : (0:ℝ) < z := by exact_mod_cast hz
+  have hZ : (z:ℝ) ≤ Z := by exact_mod_cast hzZ
+  have hlx : 0 ≤ log (x:ℝ) := Real.log_nonneg (by exact_mod_cast (show 1 ≤ x by omega))
+  have hxL := count_lower hx hd
+  have hyL := count_lower hy hd
+  have hprod := mul_le_mul hxL hyL (by positivity) (by positivity)
+  have hcounts : ((x^d).primeCounting : ℝ) * (y^d).primeCounting = (z:ℝ)^d := by exact_mod_cast he
+  have hb : ((x:ℝ)*y)^d ≤ (16*(d:ℝ)^2*(log x*log y))*(z:ℝ)^d := by
+    rw [mul_pow, ← hcounts]
+    nlinarith only [hprod]
+  have hlogs : 4 * (log (x:ℝ)*log y) ≤ (log ((x:ℝ)*y))^2 := by
+    rw [Real.log_mul (by positivity) (by positivity)]
+    nlinarith only [sq_nonneg (log (x:ℝ)-log y)]
+  calc
+    _ ≤ (((x:ℝ)*y)/z)^d := pow_le_pow_left₀ (by positivity)
+      (div_le_div_of_nonneg_left (by positivity) hz0 hZ) _
+    _ ≤ _ := by
+      rw [div_pow]
+      apply (div_le_iff₀ (pow_pos hz0 d)).mpr
+      apply hb.trans
+      apply mul_le_mul_of_nonneg_right _ (by positivity)
+      nlinarith only [mul_nonneg (show 0 ≤ 4*(d:ℝ)^2 by positivity) (sub_nonneg.mpr hlogs)]
+
+/-- Once the exponential overtakes the quadratic term above this starting point, it stays ahead. -/
+theorem power_exceeds_quadratic {q c : ℝ} (hq : 1 < q) (hc : 0 < c) {k d : ℕ}
+    (hk : 3 ≤ k) (hkd : k ≤ d) (hstep : 3 ≤ (k:ℝ)*(q-1)) (hfirst : c*(k:ℝ)^2 < q^k) :
+    c*(d:ℝ)^2 < q^d := by
+  induction d, hkd using Nat.le_induction with
+  | base => exact hfirst
+  | succ d hd ih =>
+    have hdR : (k:ℝ) ≤ d := by exact_mod_cast hd
+    have hdk : (3:ℝ) ≤ d := by exact_mod_cast hk.trans hd
+    have hlin := hstep.trans (mul_le_mul_of_nonneg_right hdR (by linarith))
+    have hs : ((d:ℝ)+1)^2 ≤ (d:ℝ)^2*q := by
+      nlinarith only [mul_le_mul_of_nonneg_left hlin (show 0 ≤ (d:ℝ) by positivity), hdk]
+    push_cast
+    calc
+      _ ≤ c * ((d:ℝ)^2*q) := mul_le_mul_of_nonneg_left hs hc.le
+      _ = c*(d:ℝ)^2*q := by ring
+      _ < q^d*q := mul_lt_mul_of_pos_right ih (by linarith)
+      _ = q^(d+1) := (pow_succ q d).symm
+
+/-- The input product admits one bound that is valid for every exponent d ≥ 3. -/
+theorem root_budget_product {x y d z Z : ℕ} (hx : 2 ≤ x) (hy : 2 ≤ y) (hd : 3 ≤ d)
+    (hz : 0 < z) (hzZ : z ≤ Z) (he : (x^d).primeCounting * (y^d).primeCounting = z^d) :
+    ((x:ℝ)*y)^3 ≤ 36*(Z:ℝ)^3*(log ((x:ℝ)*y))^2 := by
+  let a : ℝ := (x:ℝ)*y
+  let q : ℝ := a/Z
+  have ha : 4 ≤ a := by
+    dsimp only [a]
+    exact_mod_cast (show 4 ≤ x*y by nlinarith [Nat.mul_le_mul hx hy])
+  have hZ : (0:ℝ) < Z := by exact_mod_cast hz.trans_le hzZ
+  have hlog := log_ge_one_of_four_le ha
+  have hq0 : 0 ≤ q := div_nonneg (by linarith) hZ.le
+  by_contra! hbad
+  have hcube : 36*(log a)^2 < q^3 := by
+    change _ < (a/Z)^3
+    rw [div_pow]
+    apply (lt_div_iff₀ (pow_pos hZ 3)).mpr
+    change 36*(Z:ℝ)^3*(log a)^2 < a^3 at hbad
+    linarith only [hbad]
+  have hq2 : 2 ≤ q := by
+    by_contra! hsmall
+    have h := pow_le_pow_left₀ hq0 hsmall.le 3
+    nlinarith only [h, hcube, sq_nonneg (log a-1), hlog]
+  have hp := power_exceeds_quadratic (q:=q) (c:=4*(log a)^2) (k:=3) (d:=d)
+    (by linarith) (by positivity) (by decide) hd (by norm_num; linarith) (by norm_num; linarith)
+  exact (not_lt_of_ge (root_budget_ratio hx hy hd hz hzZ he)) (by simpa only [mul_right_comm] using hp)
+
+/-- An integer inequality that bounds both inputs once the positive root is specified. -/
+theorem product_square_le_root_cube {x y d z : ℕ} (hx : 2 ≤ x) (hy : 2 ≤ y) (hd : 3 ≤ d)
+    (hz : 0 < z) (he : (x^d).primeCounting * (y^d).primeCounting = z^d) :
+    (x*y)^2 ≤ 36*z^3 := by
+  let a : ℝ := (x:ℝ)*y
+  have ha : 0 < a := by dsimp only [a]; positivity
+  have ha1 : 1 ≤ a := by
+    dsimp only [a]
+    exact_mod_cast (show 1 ≤ x*y by nlinarith [Nat.mul_le_mul hx hy])
+  have hlog : log a ≤ √a := calc
+    _ = 2*log (√a/2) + 2*log 2 := by
+      rw [Real.log_div (by positivity) (by norm_num), Real.log_sqrt ha.le]
+      ring
+    _ ≤ _ := by linarith only [Real.log_le_sub_one_of_pos (by positivity : 0 < √a/2), Real.log_two_lt_d9]
+  have hsq : (log a)^2 ≤ a := (pow_le_pow_left₀ (Real.log_nonneg ha1) hlog 2).trans_eq
+    (Real.sq_sqrt ha.le)
+  have hb := root_budget_product hx hy hd hz (le_refl z) he
+  change a^3 ≤ 36*(z:ℝ)^3*(log a)^2 at hb
+  have hh : a^2 ≤ 36*(z:ℝ)^3 := by
+    apply le_of_mul_le_mul_right (a := a) _ ha
+    calc
+      a^2*a = a^3 := by ring
+      _ ≤ _ := hb
+      _ ≤ _ := mul_le_mul_of_nonneg_left hsq (by positivity)
+  dsimp only [a] at hh
+  exact_mod_cast hh
+
+/-- Each positive output root specifies a finite integer box for inputs and exponents. -/
+theorem finite_search_box {x y d z : ℕ} (hx : 2 ≤ x) (hy : 2 ≤ y) (hd : 3 ≤ d)
+    (hz : 0 < z) (he : (x^d).primeCounting * (y^d).primeCounting = z^d) :
+    (x*y)^2 ≤ 36*z^3 ∧ d < 1152*z^3 := by
+  have hsize := product_square_le_root_cube hx hy hd hz he
+  refine ⟨hsize, ?_⟩
+  have hcut : (d:ℝ) < 16*((x:ℝ)*y)*log (2*((x:ℝ)*y)) := by
+    apply lt_of_not_ge
+    intro hc
+    exact no_root_above_cutoff hx hy hd hc z he
+  have hsizeR : ((x:ℝ)*y)^2 ≤ 36*(z:ℝ)^3 := by exact_mod_cast hsize
+  have hbound : (d:ℝ) < 1152*(z:ℝ)^3 := calc
+    _ < _ := hcut
+    _ ≤ 16*((x:ℝ)*y)*(2*((x:ℝ)*y)) :=
+      mul_le_mul_of_nonneg_left (Real.log_le_self (by positivity)) (by positivity)
+    _ = 32*((x:ℝ)*y)^2 := by ring
+    _ ≤ _ := by linarith only [hsizeR]
+  exact_mod_cast hbound
+
+/-- An exhaustive finite decision procedure for one prescribed root. -/
+def bounded_root_search (z : ℕ) : Bool :=
+  decide (∃ x ∈ Finset.Icc 2 (36*z^3).sqrt.sqrt,
+    ∃ y ∈ Finset.Icc x ((36*z^3).sqrt / x), ∃ d ∈ Finset.Ico 3 (1152*z^3),
+      (x^d).primeCounting * (y^d).primeCounting = z^d)
+
+/-- The finite decision agrees with existence over all positive inputs and all exponents ≥ 3.
+An input of one has zero prime count and cannot give a positive root. -/
+theorem bounded_root_search_iff {z : ℕ} (hz : 0 < z) :
+    bounded_root_search z = true ↔ ∃ x y d : ℕ, 2 ≤ x ∧ 2 ≤ y ∧ 3 ≤ d ∧
+      (x^d).primeCounting * (y^d).primeCounting = z^d := by
+  simp only [bounded_root_search, decide_eq_true_eq, Finset.mem_Icc, Finset.mem_Ico]
+  constructor
+  · rintro ⟨x, ⟨hx,_⟩, y, ⟨hxy,_⟩, d, ⟨hd,_⟩, he⟩
+    exact ⟨x,y,d,hx,hx.trans hxy,hd,he⟩
+  · rintro ⟨x,y,d,hx,hy,hd,he⟩
+    have ordered (u v : ℕ) (hu : 2 ≤ u) (huv : u ≤ v)
+        (h : (u^d).primeCounting * (v^d).primeCounting = z^d) :
+        ∃ x, (2 ≤ x ∧ x ≤ (36*z^3).sqrt.sqrt) ∧
+          ∃ y, (x ≤ y ∧ y ≤ (36*z^3).sqrt/x) ∧ ∃ e, (3 ≤ e ∧ e < 1152*z^3) ∧
+            (x^e).primeCounting * (y^e).primeCounting = z^e := by
+      obtain ⟨hsize,he'⟩ := finite_search_box hu (hu.trans huv) hd hz h
+      have hprod := Nat.le_sqrt'.mpr hsize
+      have hleft := Nat.le_sqrt.mpr ((Nat.mul_le_mul_left u huv).trans hprod)
+      have hright := (Nat.le_div_iff_mul_le (show 0 < u by omega)).mpr ((Nat.mul_comm v u).trans_le hprod)
+      exact ⟨u,⟨hu,hleft⟩,v,⟨huv,hright⟩,d,⟨hd,he'⟩,h⟩
+    rcases le_total x y with hxy | hyx
+    · exact ordered x y hx hxy he
+    · exact ordered y x hy hyx ((Nat.mul_comm _ _).trans he)
+
+/-- Given a root budget, a single numerical inequality certifies an exclusive limit on x*y. -/
+theorem input_product_lt {x y d z Z A : ℕ} (hx : 2 ≤ x) (hy : 2 ≤ y) (hd : 3 ≤ d)
+    (hz : 0 < z) (hzZ : z ≤ Z) (he : (x^d).primeCounting * (y^d).primeCounting = z^d)
+    (hA : 4 ≤ A) (hcut : 36*(Z:ℝ)^3*(log A)^2 < (A:ℝ)^3) : x*y < A := by
+  let a : ℝ := (x:ℝ)*y
+  let r : ℝ := a/A
+  have hA0 : (0:ℝ) < A := by exact_mod_cast (show 0 < A by omega)
+  have hlog := log_ge_one_of_four_le (show (4:ℝ) ≤ A by exact_mod_cast hA)
+  by_contra! hbig
+  have hA' : (A:ℝ) ≤ a := by
+    dsimp only [a]
+    exact_mod_cast hbig
+  have hA4 : (4:ℝ) ≤ A := by exact_mod_cast hA
+  have hr : 1 ≤ r := (one_le_div hA0).mpr hA'
+  have hra : r*(A:ℝ) = a := div_mul_cancel₀ a hA0.ne'
+  have hla : log a ≤ r*log A := by
+    rw [← hra, Real.log_mul (by linarith) hA0.ne']
+    nlinarith only [Real.log_le_sub_one_of_pos (by linarith : 0 < r),
+      mul_nonneg (sub_nonneg.mpr hr) (sub_nonneg.mpr hlog)]
+  have hb := root_budget_product hx hy hd hz hzZ he
+  change a^3 ≤ 36*(Z:ℝ)^3*(log a)^2 at hb
+  have hq : a^3 < r^2*(A:ℝ)^3 := calc
+    _ ≤ 36*(Z:ℝ)^3*(r*log A)^2 := hb.trans
+      (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (Real.log_nonneg (by linarith)) hla 2) (by positivity))
+    _ = r^2*(36*(Z:ℝ)^3*(log A)^2) := by ring
+    _ < _ := mul_lt_mul_of_pos_left hcut (by positivity)
+  have hrev : r^2*(A:ℝ)^3 ≤ a^3 := calc
+    _ = a^2*(A:ℝ) := by rw [← hra]; ring
+    _ ≤ a^2*a := mul_le_mul_of_nonneg_left hA' (sq_nonneg a)
+    _ = a^3 := by ring
+  exact (not_lt_of_ge hrev) hq
+
+/-- For all positive roots at most 1000, all remaining searches have x*y < 16000. -/
+theorem thousand_root_product {x y d z : ℕ} (hx : 2 ≤ x) (hy : 2 ≤ y) (hd : 3 ≤ d)
+    (hz : 0 < z) (hzZ : z ≤ 1000) (he : (x^d).primeCounting * (y^d).primeCounting = z^d) :
+    x*y < 16000 := by
+  apply input_product_lt hx hy hd hz hzZ he (by decide)
+  have hl : log (16000:ℝ) < 10 := calc
+    _ ≤ log ((2:ℝ)^14) := Real.log_le_log (by norm_num) (by norm_num)
+    _ < _ := by rw [Real.log_pow]; norm_num; linarith [Real.log_two_lt_d9]
+  have hh := pow_le_pow_left₀ (Real.log_nonneg (by norm_num : 1 ≤ (16000:ℝ))) hl.le 2
+  norm_num at hh ⊢
+  linarith
+
+/-- The input product bound used for the all-exponent computation through 2500. -/
+theorem root_product_2500 {x y d z : ℕ} (hx : 2 ≤ x) (hy : 2 ≤ y) (hd : 3 ≤ d)
+    (hz : 0 < z) (hzZ : z ≤ 2500) (he : (x^d).primeCounting * (y^d).primeCounting = z^d) :
+    x*y < 42000 := by
+  apply input_product_lt hx hy hd hz hzZ he (by decide)
+  have hl : log (42000:ℝ) < 11 := calc
+    _ ≤ log ((3:ℝ)*2^14) := Real.log_le_log (by norm_num) (by norm_num)
+    _ < _ := by
+      rw [Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+      norm_num
+      linarith [Real.log_two_lt_d9, Real.log_three_lt_d9]
+  have hh := pow_le_pow_left₀ (Real.log_nonneg (by norm_num : 1 ≤ (42000:ℝ))) hl.le 2
+  norm_num at hh ⊢
+  linarith
+
+/-- The input product bound used for the all-exponent computation through 5000. -/
+theorem root_product_5000 {x y d z : ℕ} (hx : 2 ≤ x) (hy : 2 ≤ y) (hd : 3 ≤ d)
+    (hz : 0 < z) (hzZ : z ≤ 5000) (he : (x^d).primeCounting * (y^d).primeCounting = z^d) :
+    x*y < 85000 := by
+  apply input_product_lt hx hy hd hz hzZ he (by decide)
+  have hl : log (85000:ℝ) < 23/2 := calc
+    _ ≤ log ((3:ℝ)*2^15) := Real.log_le_log (by norm_num) (by norm_num)
+    _ < _ := by
+      rw [Real.log_mul (by norm_num) (by norm_num), Real.log_pow]
+      norm_num
+      linarith [Real.log_two_lt_d9, Real.log_three_lt_d9]
+  have hh := pow_le_pow_left₀ (Real.log_nonneg (by norm_num : 1 ≤ (85000:ℝ))) hl.le 2
+  norm_num at hh ⊢
+  linarith
+
+#print axioms bounded_root_search_iff
+#print axioms finite_search_box
+#print axioms root_product_5000
+#print axioms product_square_le_root_cube
+#print axioms root_product_2500
+#print axioms root_budget_ratio
+#print axioms power_exceeds_quadratic
+#print axioms root_budget_product
+#print axioms input_product_lt
+#print axioms thousand_root_product
 
 #print axioms between_consecutive_powers
 #print axioms no_root_above_cutoff
