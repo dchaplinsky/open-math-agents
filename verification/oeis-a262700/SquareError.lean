@@ -48,4 +48,42 @@ theorem square_hits_error (s : Finset ℕ) (f : ℕ → ℝ) {ε : ℝ} (he : 0 
 
 #print axioms square_hits_error
 
+private theorem integer_distance {v : ℝ} (z : ℤ) (hv : 0 ≤ v) (hh : v ≤ 1/2) :
+    v ≤ |(z : ℝ) - v| := by
+  by_cases hz : z ≤ 0
+  · have h : (z : ℝ) ≤ 0 := by exact_mod_cast hz
+    rw [abs_of_nonpos (by linarith : (z : ℝ) - v ≤ 0)]
+    linarith
+  · have hone : (1 : ℤ) ≤ z := by omega
+    have h : (1 : ℝ) ≤ (z : ℝ) := by exact_mod_cast hone
+    rw [abs_of_nonneg (by linarith : 0 ≤ (z : ℝ) - v)]
+    linarith
+
+/-- If three integers approximate the values at three abscissae, an integer
+linear combination of the values between zero and one half forces an error. -/
+theorem three_integer_errors (a b : ℕ) (i j k : ℤ) (u v w e : ℝ)
+    (hu : |(i : ℝ) - u| ≤ e) (hv : |(j : ℝ) - v| ≤ e) (hw : |(k : ℝ) - w| ≤ e)
+    (hlo : 0 ≤ b*u - ((a : ℝ)+b)*v + a*w)
+    (hhi : b*u - ((a : ℝ)+b)*v + a*w ≤ 1/2) :
+    b*u - ((a : ℝ)+b)*v + a*w ≤ 2*((a : ℝ)+b)*e := by
+  let z : ℤ := b*i - ((a : ℤ)+b)*j + a*k
+  have H := integer_distance z hlo hhi
+  apply H.trans
+  obtain ⟨il, ir⟩ := abs_le.mp hu
+  obtain ⟨jl, jr⟩ := abs_le.mp hv
+  obtain ⟨kl, kr⟩ := abs_le.mp hw
+  have ha : 0 ≤ (a : ℝ) := by positivity
+  have hb : 0 ≤ (b : ℝ) := by positivity
+  have hab := add_nonneg ha hb
+  dsimp [z]
+  push_cast
+  apply abs_le.mpr
+  constructor
+  · nlinarith only [mul_le_mul_of_nonneg_left il hb, mul_le_mul_of_nonneg_left jr hab,
+      mul_le_mul_of_nonneg_left kl ha]
+  · nlinarith only [mul_le_mul_of_nonneg_left ir hb, mul_le_mul_of_nonneg_left jl hab,
+      mul_le_mul_of_nonneg_left kr ha]
+
+#print axioms three_integer_errors
+
 end QuarticSquareError

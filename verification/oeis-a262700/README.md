@@ -18,9 +18,11 @@ The unrestricted conjecture remains open. [Sun's conjecture on OEIS](https://oei
 | Quartic product, $1\le z\le 435{,}563$ | Every root is excluded, for every pair of inputs. |
 | Quartic product, $1\le z\le1{,}000{,}000$ | Nine candidate triples remain. The least has $z=435{,}564$, $x=2$, and $y=751{,}250$. [Remaining triples](remaining-products.csv) |
 | Quartic root $z$ a prime power | All 5,762,859 prime powers through 100,000,000 are excluded. Through one trillion both counts would have to equal $z^2$. [Proof and verification](prime-power-roots.md) |
-| Quartic square counts | Every input through 17,783 and every root through 51,221,826 is excluded. [Exact counts and verification](#square-counts-through-input-17783) |
+| Quartic square counts | Every input through 18,104 and every positive root through 53,043,624 is excluded. [Exact counts and boundary](#square-counts-through-input-18104) |
 | Quartic counts modulo a prime power | For every prime $p$, some $y$ among $2,3,6,11,29$ has $\pi(y^4)$ square modulo $p^e$ for every positive $e$. [Lean proof including the prime counts](LocalPrimePowers.lean) |
-| Frequency of equal-input square counts | The number of hits up to $X$ is $O(X^{6/7}(\log X)^{-3/14})$. The written proof uses Alpöge's formally verified Riemann hypothesis. [Proof and near-miss estimates](pair-count.md#a-power-saving-for-equal-inputs) |
+| Frequency of equal-input square counts | Every square class has $O_\varepsilon(X^{16/19+\varepsilon})$ inputs up to $X$, uniformly in the class. In particular this bounds the square hits and gives $O_\varepsilon(X^{35/19+\varepsilon})$ quartic solution pairs. [Written proof](pair-count.md#square-classes-and-prime-moduli) |
+| Three consecutive quartic square hits | At most $O((\log X)^5)$ starting inputs through $X$ can have hits at $n,n+1,n+2$. [Written proof and local Lean lemma](pair-count.md#nearby-triples-of-square-hits) |
+| Simultaneous prime-power tests | Every pair of primes through one million admits a common input through 123. Among all ordered prime tuples of any fixed length, the limiting fraction that can rule out every input is zero. [Exact pair tests](#tests-with-two-prime-moduli) · [Global proof](pair-count.md#square-classes-and-prime-moduli) |
 
 The exponent and input cutoffs and the density consequence of the published prime-gap theorem are Lean-checked.
 The finite exclusions use reproducible software computations. The bounded-input runs at 128 and
@@ -99,7 +101,13 @@ python3 diagonal_grid.py --archive /path/to/pi.zip --silva /path/to/oliveira-tab
 python3 diagonal_grid.py --below-library /path/to/libprimesieve.so.12.18 --above-library /path/to/libprimesieve.so.12.0.0
 ~~~
 
-For the much larger individual input $x=10^{10}$, an explicit-formula calculation with 2,001,052 certified positive zeta zeros leaves 29 possible roots. The published count at $x=10^7$ is $2\bmod4$, which excludes that input outright. [Large-input calculation and proof](zero-screen.md#the-input-ten-billion)
+For the much larger individual input $x=10^{10}$, two explicit-formula calculations using zero brackets up to height 44 million and logarithmic averaging leave 27 possible roots. The published count at $x=10^7$ is $2\bmod4$, which excludes that input outright. [Large-input calculation and proof](zero-screen.md#a-logarithmic-average-at-ten-billion)
+
+### Square counts through input 18,104
+
+Two independent implementations of Büthe's bounds leave 62 candidate squares for $17{,}784\le x\le18{,}101$. Direct Gourdon 9.1 and Deleglise–Rivat 7.10 counts agree on all 62 and at four boundary inputs. In particular $\pi(18{,}101^4)=2{,}811{,}205{,}583{,}995{,}855$. The enclosures at 18,102, 18,103 and 18,104 miss every square. The next interval, at 18,105, contains only $53{,}043{,}625^2$ and lies strictly above $53{,}043{,}624^2$. Monotonicity then excludes every positive root through 53,043,624 for **all** inputs. [66 direct counts](diagonal-class-extension.csv) · [Verification of the enclosures and boundary](quartic_characters.py)
+
+For a separate search between 18,002 and 31,622 we used Andrey Kulsha's trillion-step table, which credits Tomás Oliveira e Silva for the counts. All 9,001 common endpoints in Oliveira e Silva's $10^{14}$-step table agree. At the 2,188 inputs where Büthe's enclosure contains a square, we ranked proximity to the candidate by interpolating the neighboring values of $\pi(t)-\operatorname{li}(t)$. If $A\le t\le B$, the score is the absolute predicted count difference divided by $\sqrt{1+(t-A)(B-t)/((B-A)\log t)}$. The ranking selected 16 direct Gourdon counts, each independently reproduced using Deleglise–Rivat in another release. Eight more candidates were within two billion of an endpoint and were counted with two segmented-sieve libraries. Thirteen fourth powers fell exactly on published endpoints. Every one of these 37 individual counts is a nonsquare. Six of the sixteen direct inputs also occur in the earlier eight-input ledger. Beyond the contiguous cutoff, the sample table certifies the individual inputs listed. [Exact samples](diagonal-trillion-samples.csv) · [Verifier](diagonal_trillions.py) · [Kulsha's table index](http://www.primefan.ru/stuff/primes/table.html) · [Oliveira e Silva's tables](https://sweet.ua.pt/tos/primes.html)
 
 ### Equal inputs and prime-power moduli
 
@@ -108,6 +116,39 @@ The prime counts at $2^4$, $6^4$ and $11^4$ are $6$, $210$ and $1715$. Their pro
 The same product identity applies to any integer-valued completely multiplicative function $f$. The product $f(6)f(210)f(1715)=f(1470)^2$ is nonnegative, so at least one value is nonnegative. In particular the Jacobi symbol at any fixed odd denominator cannot equal $-1$ at all three inputs. The Lean file proves this general sign statement. [Multiplicative character lemma](LocalPrimePowers.lean)
 
 The choice of input matters for composite moduli. For example, none of these five counts is a square modulo 40, while $\pi(8^4)=564\equiv2^2\pmod{40}$. A stronger finite example is $\pi(1325^4)=111{,}200{,}781{,}241$. It is $1$ modulo $8$ and has a nonzero square residue at every odd prime through $43$ except $11$. At $11$ it is $11^2$ times a unit congruent to $9$. Lifting and the Chinese remainder theorem make this same count a square modulo **every** integer whose prime factors are at most $43$. It is a quadratic nonresidue modulo $47$. [Exact input table](prefix.csv)
+
+### Tests with two prime moduli
+
+The verifier for the finite results below uses an exact prime count at **every** $2\le x\le17{,}783$. To fill gaps in the earlier ledgers we sieved 6,388 segments from Kulsha's billion-step endpoints. For $2\le x\le10{,}000$, all 9,999 counts agree with the table Charles R. Greathouse IV had already published on OEIS in 2025. [Supplementary counts](diagonal-class-fill.csv) · [Verifier](quartic_characters.py) · [Greathouse's A380331 table](https://oeis.org/A380331/b380331.txt)
+
+Every pair of primes $p,q\le10^6$ has a common input $2\le x\le123$ for which $\pi(x^4)$ is a square modulo **every** positive power of $p$ and of $q$. The inputs through 122 do not suffice for $(2,439{,}961)$. Their first common witness is $\pi(123^4)=12{,}584{,}681$. The verifier divides out powers of each prime and checks the parity of the valuation. For an odd prime it tests the unit by the Jacobi symbol or Euler's criterion. At two the unit must be one modulo eight. Bit-set intersections check all 3,081,007,251 unordered pairs, including repeated primes. Both versions give the same sharp cutoff. The Chinese remainder theorem also covers each modulus made from powers of the pair. [Prime-pair verifier](prime_modulus_pairs.py) · [Exact counts](prefix.csv)
+
+There nevertheless exist two primes, both beyond any prescribed bound, such that **every** $2\le x\le17{,}783$ gives a nonresidue at one or both primes. To see this, assign to each prime factor a pair of signs, encoded in $\mathbf F_2^2$. Each distinct square class of a count imposes the condition that its prime labels sum to a nonzero vector. Remove a prime occurring in at most three remaining classes, together with all of those classes. This empties the system. Reversing the removal order leaves at most three forbidden values whenever a prime receives its label, so one of the four choices works. The verifier factors every count, checks primality and the products, finds this removal order, constructs the labels and rechecks every class. Quadratic reciprocity, the Chinese remainder theorem and Dirichlet's theorem realize each sign coordinate at an actual prime. Lean checks the realization theorem and the implication from a valid finite sign assignment. [Computational certificate](quartic_characters.py) · [Lean realization theorem](PrimeSigns.lean)
+
+The limiting fraction of ordered pairs of primes that reject this entire finite prefix is
+
+$$
+\frac{3^{17691}\, 9625167105419456431433491859984316}{4^{17766}}
+\quad (\log_{10}\text{ of the fraction}\approx-2221.46228).
+$$
+
+Factorization gives 17,780 distinct square classes and rank 17,766 over $\mathbf F_2$. With primes sampled independently up to $Y$ and $Y\to\infty$, the two vectors of signs on these classes are independent uniform words in the image of the sign map. This follows from the prime number theorem in arithmetic progressions as in the global proof. The 14 independent parity relations involve only 89 coordinates. All other 17,691 coordinates are free and each admits three of the four paired signs. On the 89 coordinates the image has rank 75. Write $D$ for its 14-dimensional orthogonal space. For $u,v\in D$ set $j(u,v)=|\operatorname{supp}(u)\cup\operatorname{supp}(v)|$. The Fourier transform of the indicator of the three allowed two-bit labels equals 3 at zero and $-1$ elsewhere. Orthogonality therefore gives exactly
+
+$$
+4^{-14}\sum_{u,v\in D}(-1)^{j(u,v)}3^{89-j(u,v)}
+=9625167105419456431433491859984316
+$$
+
+allowed pairs of words on these coordinates. The verifier enumerates all $2^{28}$ ordered dual pairs. Multiplying by $3^{17691}$ and dividing by the full $4^{17766}$ pairs gives the stated fraction. [Exact density calculation](quartic_characters.py) · [Distribution of prime signs](pair-count.md#square-classes-and-prime-moduli)
+
+An explicit composite modulus is $M=207{,}551{,}310{,}397{,}200=2^4 3^2 5^2\cdot7\cdot11\cdot17\cdot19\cdot31\cdot37\cdot43\cdot47$. Every count in the same prefix is a nonsquare modulo $M$. A divisor search proves that $M$ is the smallest divisor of $\operatorname{lcm}(1,\ldots,47)$ with this property. At a prime power the verifier tests whether the valuation reaches the exponent and otherwise checks the valuation and the unit residue. Intersecting those conditions gives the exact surviving inputs for a divisor. A branch ends if a survivor passes even the largest available remaining prime powers. Whether any larger input passes this particular modulus remains open. [Divisor search and local criteria](quartic_characters.py)
+
+~~~sh
+python3 quartic_characters.py --archive /path/to/pi.zip --oeis /path/to/b380331.txt --exact-density
+python3 prime_modulus_pairs.py
+python3 prime_modulus_pairs.py --euler
+python3 diagonal_trillions.py --grid '/path/to/17(12)18.txt' --silva /path/to/1d14.txt.gz
+~~~
 
 ## Reproduce the results
 

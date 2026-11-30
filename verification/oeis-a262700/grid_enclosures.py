@@ -83,15 +83,14 @@ def one_segment(task):
     return a,total,size,radius,list(out)
 
 
-def enclose(args):
-    ctx.prec=args.bits
-    base=json.loads(args.base.read_text())
-    if base['cut']!=CUT or base['weight_unit']!=WEIGHT_UNIT or args.bits<96 or not 8<=args.bin_bits<=18:
-        raise ValueError('Unexpected low-zero base or precision')
-    cases=base['rows']
+def extend_zero_sums(cases, certificates, library, bits, bin_bits, workers):
+    """Extend fixed-height signed sums of (t**rho - 1)/rho using verified grid brackets."""
+    ctx.prec=bits
+    if bits<96 or not 8<=bin_bits<=18 or not certificates or workers<1:
+        raise ValueError('Unexpected grid precision, segment list, or worker count')
     tasks=[]
     expect=CUT
-    for path in args.certificates:
+    for path in certificates:
         rec=json.loads(path.read_text())
         if rec['scale']!=SCALE or rec['start']!=expect or not 0<rec['radius']<SCALE:
             raise ValueError('Unexpected zero certificate')
@@ -106,8 +105,8 @@ def enclose(args):
     weighted_phase=reciprocal_known=reciprocal_sq=reciprocal_shift=reciprocal_missing=arb(0)
     brackets=total=0
     sums=[0]*len(cases)
-    with ProcessPoolExecutor(args.workers,initializer=moment_init,
-            initargs=(args.library,args.bits,args.bin_bits,cases)) as pool:
+    with ProcessPoolExecutor(workers,initializer=moment_init,
+            initargs=(library,bits,bin_bits,cases)) as pool:
         for a,count,known,ticks,mom in pool.map(one_segment,tasks):
             rad=arb(ticks)/SCALE
             one=arb(known)/a
@@ -122,8 +121,8 @@ def enclose(args):
             sums=[x+y for x,y in zip(sums,mom)]
     if total!=integral(arb(V).zeta_nzeros())-COUNT:
         raise ArithmeticError('Intermediate zero counts are inconsistent')
-    B1=arb(base['reciprocal_numerator'])/WEIGHT_UNIT+reciprocal_known+reciprocal_missing
-    trig_error=2*arb.pi()*(arb(1)/2**args.bin_bits+arb(2*V*SCALE)/TURN)+arb(2)/2**20
+    additional_reciprocals=reciprocal_known+reciprocal_missing
+    trig_error=2*arb.pi()*(arb(1)/2**bin_bits+arb(2*V*SCALE)/TURN)+arb(2)/2**20
     records=[]
     for row,acc in zip(cases,sums):
         z,x,y,target,base_lo,base_hi=row
@@ -133,6 +132,21 @@ def enclose(args):
         err=2*s*sin_error+s*reciprocal_sq+2*reciprocal_known+2*(s+1)*reciprocal_missing
         center=arb(2*s*acc)/(WEIGHT_UNIT*2**20)
         S=arb(base_lo).union(arb(base_hi))+(center-err).union(center+err)
+        records.append((row,S))
+    return records,additional_reciprocals,V,brackets,total
+
+
+def enclose(args):
+    ctx.prec=args.bits
+    base=json.loads(args.base.read_text())
+    if base['cut']!=CUT or base['weight_unit']!=WEIGHT_UNIT:
+        raise ValueError('Unexpected low-zero base')
+    moments,extra,V,brackets,total=extend_zero_sums(base['rows'],args.certificates,args.library,
+                                                    args.bits,args.bin_bits,args.workers)
+    B1=arb(base['reciprocal_numerator'])/WEIGHT_UNIT+extra
+    records=[]
+    for row,S in moments:
+        z,x,y,target,_,_=row
         lo,hi=interval_from_zero_sum(y,S,B1,V,args.kernel_bins)
         lo,hi=tighten(y**4,lo,hi,args.partition)
         records.append((z,x,y,target,lo,hi,int(not lo<=target<=hi)))

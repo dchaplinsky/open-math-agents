@@ -251,6 +251,61 @@ $$
 
 uniformly on the block. Sandwich its width between two constant multiples tending to this equivalent and apply the discrepancy bound at the origin. Thus a test using only this particular type of enclosure necessarily leaves candidates on every sufficiently large block.
 
+### Square classes and prime moduli
+
+For each positive integer $d$ and each $\varepsilon>0$ the number of inputs $2\le n\le X$ with $\pi(n^4)=d m^2$ for some integer $m$ satisfies
+
+$$
+\sup_{d\ge1}\#\{2\le n\le X:\ \pi(n^4)=dm^2\text{ for some }m\}
+\ll_\varepsilon X^{16/19+\varepsilon}.
+$$
+
+In particular this bounds the number of possible equal-input counterexamples to Sun's conjecture. For every $\varepsilon>0$, any sufficiently large block $X<n\le2X$ contains a run of $\gg_\varepsilon X^{3/19-\varepsilon}$ consecutive inputs with no square hit, by dividing the block into gaps between hits. The uniform estimate also bounds the number of ordered pairs $2\le x,y\le X$ for which $\pi(x^4)\pi(y^4)$ is a fourth power by $O_\varepsilon(X^{35/19+\varepsilon})$. For fixed $x$, a necessary condition on $y$ is that the two counts have the same squarefree part. Apply the uniform bound with that part as $d$ and sum over $x$. For the diagonal equation, the number of possible output roots $m\le P$ is $O_\varepsilon(P^{8/19+\varepsilon})$. Indeed $\pi(n^4)\le P^2$ implies $n\ll P^{1/2}(\log(2P))^{1/4}$ by the prime number theorem. Apply the input estimate with a smaller positive exponent allowance to absorb the logarithm.
+
+**Proof of the uniform estimate.** On $X<n\le2X$ put $L=\log X$ and $s_n=\sqrt{\pi(n^4)}$. The preceding explicit-formula argument, using the classical Riemann hypothesis, gives a smooth function $f$ with
+
+$$
+-f'''(t)\asymp (XL^{3/2})^{-1},\qquad
+\frac{1}{X}\sum_{X<n\le2X}|s_n-f(n)|^2\ll X^{-1/2}L.
+$$
+
+Both constants are absolute. Take $X$ integral here. Robert and Sargos give the following near-integer count for a real function $g$ on $[1,X]$ with $g'''\asymp\lambda>0$. For $0<\delta<1/2$ it is
+
+$$
+\#\{1\le j\le X:\ \|g(j)\|\le\delta\}
+=2X\delta+
+ O_\varepsilon(X^{1+\varepsilon}\lambda^{3/19}+X^{3/4+\varepsilon})
+ +O(\lambda^{-1/3}).
+$$
+
+Apply this with $g(t)=-f(X+t)/\sqrt d$, $\lambda=(X\sqrt d L^{3/2})^{-1}$ and $\delta=X^{-1/6}L^{1/3}$. If $\pi(n^4)=dm^2$, the distance to the nearest integer is at most $|s_n-f(n)|/\sqrt d$. The sum-of-squares bound gives at most $O(X^{1/2}L/(d\delta^2))=O(X^{5/6}L^{1/3}/d)$ exceptions to the test $\|g(n-X)\|\le\delta$. For $1\le d\le X^3$ the first error term is $O_\varepsilon(X^{16/19+\varepsilon})$ and $\lambda^{-1/3}\le X^{5/6}L^{1/2}$. All terms have the claimed bound. [Robert and Sargos, Corollary 2](https://www.impan.pl/shop/en/publication/transaction/download/product/81992#page=12) · [Verification of the Riemann hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+
+For $d>X^3$, any such $m$ is at most $4X^2/\sqrt d<4\sqrt X$. The prime count at fourth powers increases strictly for all sufficiently large $n$, as proved at the beginning of this note from the short-interval prime theorem. Each $m$ then occurs at most once in the block. The bounded initial inputs contribute an absolute constant. Summing the uniform block bounds over blocks with power-of-two endpoints gives the assertion.
+
+**How many different squarefree parts occur?** Each count is a unique squarefree $d$ times a square. The preceding estimate shows that $X<n\le2X$ yields at least $c_\varepsilon X^{3/19-\varepsilon}$ distinct squarefree parts. Represent each part by the vector of its prime exponents modulo two. A span of dimension $r$ contains only $2^r$ vectors. Thus the rank on the block is at least $(3/19-\varepsilon)\log_2 X-O_\varepsilon(1)$. In particular, past any chosen input there are arbitrarily many independent square classes. This deduction also holds if a square occurs. The rank still tends to infinity if the inputs are restricted to primes, or to any fixed arithmetic progression of positive integers. On a sufficiently large block either restriction retains $\gg X/\log X$ inputs, and the same uniform bound applies to each square class.
+
+**Tests with a fixed number of primes.** Fix positive integers $k,K$ and an input cutoff $N$. Choose an ordered tuple of $k$ primes independently from the primes up to $Y$. As $Y\to\infty$, the proportion of tuples for which at least $K$ distinct inputs $n>N$ have $\pi(n^4)$ a square modulo every positive power of each chosen prime tends to one.
+
+To prove this, choose $r$ inputs beyond $N$ with independent square classes. Discard the finitely many prime divisors of twice their product when sampling primes. For a sampled prime $p$, its Legendre signs on the prime factors of the counts are uniformly distributed in the limit. Indeed, condition on $p\bmod8$. For each odd prime factor $s$, reciprocity expresses $(s/p)$ as $(p/s)$ times a fixed sign, and exactly half the nonzero residues modulo $s$ give each sign. The Chinese remainder theorem and the prime number theorem in arithmetic progressions give their joint uniformity. The sign $(2/p)$ takes each value in two of the four invertible classes modulo $8$. The map from the factor signs to the signs of the $r$ counts is surjective by independence of their square classes. Its fibers have equal size. The resulting $k$ by $r$ array of signs therefore tends to the uniform distribution on all such arrays. [Prime number theorem in arithmetic progressions, Theorem 4.12](https://kskedlaya.org/ant/chap-primes-in-ap.html)
+
+An all-positive column gives a unit square at every chosen prime and lifts to all its powers. The number of such columns in this finite family has limiting distribution $\operatorname{Binomial}(r,2^{-k})$. The probability of fewer than $K$ tends to zero as $r\to\infty$. Taking $Y\to\infty$ first proves the assertion. One may also require the witness inputs to be prime, or to lie in any one prescribed arithmetic progression, by selecting the independent inputs from that set. Consequently any fixed-length tuples that obstruct all inputs form a set of density zero among prime tuples. The proof leaves the existence of an exceptional tuple open for $k\ge2$.
+
+**Choosing a prime for an individual input.** Let $n=\pi(x^4)$ and $Q=8n$. If $n$ is a nonsquare then $a\mapsto(n/a)$ is a nontrivial quadratic character on the units modulo $Q$. For odd $a$ coprime to $Q$, reciprocity shows that the sign depends only on the class modulo $Q$. Choosing $a\equiv1$ or $5\bmod8$ and independently choosing square or nonsquare residues at the odd prime factors gives a negative sign at any one factor having odd exponent, and positive signs at the others. If $n$ is a square the character is identically one. Bach's bound under GRH gives a prime $p\nmid Q$, $p<3(\log Q)^2$, outside the kernel of any such nontrivial character. Hence a nonsquare count can always be certified by a single negative Legendre symbol with $p<3\log^2(8x^4)$. Here the prime is allowed to depend on $x$. A sharper numerical specialization for $x=10^{10}$ is given with the large-input bounds. [Bach's theorem](https://doi.org/10.1090/S0025-5718-1990-1023756-8) · [Coprime-prime statement and refinement](https://arxiv.org/pdf/1309.3595#page=1) · [Independent GRH verification for Dirichlet $L$-functions](https://math.mit.edu/~drew/shortgrh/) · [Large-input specialization](zero-screen.md#a-logarithmic-average-at-ten-billion)
+
+### Nearby triples of square hits
+
+There is a constant $c>0$ such that, on every sufficiently large block $X<n\le2X$, at most $O((\log X)^4)$ triples of distinct square hits have first and last inputs within $c(\log X)^{1/6}$ of each other. In particular at most $O((\log X)^5)$ positive starting inputs $n\le X$ give three consecutive square hits. The statement allows an individual hit at any sufficiently large input.
+
+Put $L=\log X$. Use the same explicit-formula center $f_T(y)=\sqrt{C_T(y)}$ as above with $T=X/L^2$. The discrete estimate before the substitution $T=\sqrt X$ gives a root mean square of $O(\log(2T)/\sqrt T+L^2/\sqrt X)=O(L^2/\sqrt X)$ for $R_T(n^4)/n^2$. Passing to $s_n=\sqrt{\pi(n^4)}$ divides this term by a factor $\gg\sqrt L$. The remaining partial-summation terms after division are $O(\log(2T)/(T L^{3/2})+X^{-2/3}L^{5/2})$, and the square denominator is $\gg X^2/\sqrt L$. Hence
+
+$$
+\sum_{X<n\le2X}|s_n-f_T(n)|^2\ll L^3.
+$$
+
+Only two derivatives of the center are needed. For $u=\log y$ the earlier differentiation argument, now truncated after derivative two, bounds $e^{-4u}(C_T(e^u)-\operatorname{li}(e^{4u}))$ and its first two derivatives by $O(X^{-2}(1+T)^2\log(2T))=O(L^{-3})$. With $B(u)=e^{-4u}\operatorname{li}(e^{4u})\asymp1/L$, taking square roots changes $\sqrt B$ and its first two derivatives by $O(L^{-5/2})$. This follows by differentiating the square root and using $B'=O(L^{-2})$, $B''=O(L^{-3})$. Writing $f_T(y)=y^2 g_T(\log y)$ now gives $f_T''(y)=2g_T+3g_T'+g_T''\asymp L^{-1/2}$ with positive sign throughout the block. [Explicit-formula and derivative estimates](#a-power-saving-for-equal-inputs)
+
+For gaps $a,b\ge1$ write $u,v=u+a,w=u+a+b$. If all three are square hits, $bs_u-(a+b)s_v+as_w$ is an integer. The same expression formed with $f_T$ equals $ab(a+b)f_T''(\xi)/2$ for some $u<\xi<w$, by the second divided-difference formula. If $a+b\le cL^{1/6}$, choosing $c$ small makes this expression lie between $c_1 ab(a+b)/\sqrt L$ and $1/2$. Its distance to an integer is therefore at least the lower bound. At least one of the three approximation errors has magnitude $\ge c_1 ab/(2\sqrt L)$. The sum-of-squares estimate allows only $O(L^4/(a^2b^2))$ such exceptional inputs. For fixed gaps any single input belongs to at most three triples. Summing over the gaps costs a bounded factor because $\sum_{a,b\ge1}a^{-2}b^{-2}<\infty$. This proves the block bound. For consecutive inputs, summing over dyadic blocks and adding at most two crossing triples per boundary gives the claimed cumulative estimate. Lean verifies the integer-distance step for arbitrary nonnegative integer gaps and any three approximating real values. [Finite transfer theorem](SquareError.lean)
+
 ### Separation of square-indexed prime gaps
 
 Write $q_j$ for the $j$th prime, starting with $q_1=2$. A diagonal quartic solution with positive root $m$ is equivalent to a fourth power in $[q_{m^2},q_{m^2+1})$. For every fixed real $0\le g<1/2$, there is a threshold such that, if two square indices $m^2<n^2$ beyond it both have this property, then

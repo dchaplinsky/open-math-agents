@@ -82,7 +82,7 @@ Integrating the explicit formula before bounding the partial-summation term rais
 
 ## The input ten billion
 
-For $x=10^{10}$ there are 29 possible integer roots of $\pi(x^4)=m^2$ after applying the following bounds. They are the consecutive integers from $10{,}477{,}543{,}294{,}581{,}430{,}768$ through $10{,}477{,}543{,}294{,}581{,}430{,}796$. Whether any of these is the actual square root remains open here. At the smaller input $x=10^7$ the published value $\pi(10^{28})=157{,}589{,}269{,}275{,}973{,}410{,}412{,}739{,}598$ is $2\bmod 4$, which excludes a square there. [Kim Walisch and David Baugh's double-checked count](https://github.com/kimwalisch/primecount/blob/3933e97981319503b62d86cce3ebe8127fda0c21/doc/Records.md#a006880-records)
+The initial calculation for $x=10^{10}$ left 29 possible integer roots of $\pi(x^4)=m^2$ after applying the following bounds. They are the consecutive integers from $10{,}477{,}543{,}294{,}581{,}430{,}768$ through $10{,}477{,}543{,}294{,}581{,}430{,}796$. The sharper logarithmic average below reduces this list to 27. The square question remains open here. At the smaller input $x=10^7$ the published value $\pi(10^{28})=157{,}589{,}269{,}275{,}973{,}410{,}412{,}739{,}598$ is $2\bmod 4$, which excludes a square there. [Kim Walisch and David Baugh's double-checked count](https://github.com/kimwalisch/primecount/blob/3933e97981319503b62d86cce3ebe8127fda0c21/doc/Records.md#a006880-records)
 
 Put $t=10^{40}$, $M=1{,}132{,}491$, $h=27\sqrt t$ and $T=\lfloor 2t/h\rfloor$. Use the certified $K=2{,}001{,}052$ positive zero ordinates through $M$, together with their conjugates. By RH every nontrivial zero has $\rho=1/2+i\gamma$. Let $Z=\sum_{|\gamma|\le M}t^\rho/\rho$. The two implementations enclose this real sum using fixed-point sine weights and direct outward-rounded evaluations of every sine and cosine. Their shared zero brackets have disjoint Hardy sign changes and a certified zero count. [Zero certificate](zero-certificate.json) · [Verification of the Riemann hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
@@ -131,4 +131,40 @@ $$
 ~~~sh
 python3 ten_billion_input.py /path/to/zeros6.gz
 python3 ten_billion_input.py /path/to/zeros6.gz --direct --bits 224
+~~~
+
+### A logarithmic average at ten billion
+
+Two calculations with certified zero brackets up to height 44 million give **27** remaining roots for $\pi(10^{40})=m^2$. They are the consecutive integers from $10{,}477{,}543{,}294{,}581{,}430{,}769$ through $10{,}477{,}543{,}294{,}581{,}430{,}795$. The earlier 29-root enclosure is described above. The new calculation first rules out its smallest root using the additional brackets. The averaging estimate below also rules out its largest root. Both outcomes concern the specified input $x=10^{10}$. [Zero-bracket construction and error bounds](grid-bound.md) · [Calculation](ten_billion_input.py)
+
+Use the signed sum through $V=44{,}000{,}000$. The published grid brackets 99,076,598 positive ordinates above the earlier cutoff and charges the full possible magnitude for the 2,296,704 others. The conjugate-pair constants converting $(t^\rho-1)/\rho$ to $t^\rho/\rho$ sum to a positive quantity less than $1/4$. The new step bounds the contribution of the uncomputed zeros beyond $V$. Put $T=\lfloor 2t/(27\sqrt t)\rfloor$ and $\delta=2/T$. Average $\psi(te^u)$ over each of $[-\delta,0]$ and $[0,\delta]$. Monotonicity puts $\psi(t)$ between those averages. Their main terms differ from $t$ by at most $t\delta e^\delta/2$, and the constant and trivial-zero terms cost less than three. Integrating the explicit formula multiplies each zero term by the corresponding average of $e^{u\rho}$. The resulting series is absolutely convergent. For a known zero the factor differs from 1 by at most $|\rho|\delta e^{\delta/2}/2$. Under RH the total error from these factors is at most $N(V)\sqrt t\,\delta e^{\delta/2}$. [Integrated explicit formula](integrated-bound.md#bounding-the-primitive) · [RH verification](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
+
+For an unknown zero, $|e^{\pm\delta\rho}-1|\le2|\sin(\gamma/T)|+(e^{\delta/2}-1)$. After division by $\delta|\rho|^2$ its contribution in units of $\sqrt t$ is at most
+
+$$
+\frac{T|\sin(\gamma/T)|}{\gamma^2}+\frac{e^{\delta/2}}{2\gamma^2}.
+$$
+
+Apply the reciprocal-square bound above to the second term. For the first, the earlier majorant $\min(1/|\gamma|,T/\gamma^2)$ gives $B(V,T)+T E(T)$. Subtract a certified lower bound on its excess. In a cell $aT<\gamma\le bT$ with $1/16\le a<b\le1$, the saving per positive ordinate is at least $(a-\sin a)/(Tb^2)$ since $z-\sin z$ increases on that interval. For $1\le a<b$ the lower bound is $\max(0,1-|\sin((a+b)/2)|-(b-a)/2)/(Tb^2)$ by the Lipschitz bound for sine. Each cell contains at least $\max(0,F(bT)-F(aT)-0.28(\log(aT)+\log(bT)))$ positive ordinates. Double the sum of these savings to include the conjugates. The cells cover $[1/16,128]$ in the variable $\gamma/T$. Every zero outside the cells keeps its original allowance. All lower and upper bounds are evaluated with Arb.
+
+The 192-bit run used 64 cells per unit and the 224-bit run used 128. They used different sine tables for the additional ordinates, and independently evaluated the low-ordinate sum. The second enclosure is
+
+$$
+109{,}778{,}913{,}489{,}828{,}302{,}543{,}747{,}043{,}369{,}093{,}853{,}212
+\ \le\pi(10^{40})\le\
+109{,}778{,}913{,}489{,}828{,}303{,}110{,}573{,}353{,}482{,}359{,}918{,}563 .
+$$
+
+It has integer width $566{,}826{,}310{,}113{,}266{,}065{,}351<2^{69}$. An independently computed residue modulo $2^{69}$ would thus recover the exact count. Even the single residue modulo 79 would leave at most one candidate root. The 27 roots occupy the residues 40 through 66, and no two of those residues are equal up to sign modulo 79. Their squares are distinct. Of the 79 possible count residues, 52 therefore rule out a square immediately. A specific analytic target also suffices. For $s=\sqrt t/\log t$, Arb places $\operatorname{li}(t)$ more than $9.22s$ above $10{,}477{,}543{,}294{,}581{,}430{,}782^2$ and more than $10.07s$ below the next square. Consequently a proof of $-9s\le\pi(t)-\operatorname{li}(t)\le10s$ at this one value of $t$ would exclude all 27 candidates. Establishing that inequality remains open here.
+
+Planat and Solé published a numerical approximation at this same argument in 2015. As a calibration, the first eighteen digits they display for $\pi(10^{28})$ end in 3411. The later exact count has those digits ending in 3410. Their approximation at $10^{40}$ supplies no certified error interval strong enough to decide the square question. [Planat and Solé, §3](https://nntdm.net/papers/nntdm-21/NNTDM-21-3-38-44.pdf#page=4) · [Double-checked value at $10^{28}$](https://github.com/kimwalisch/primecount/blob/3933e97981319503b62d86cce3ebe8127fda0c21/doc/Records.md#a006880-records)
+
+There is also a bounded test for a single negative Legendre symbol. Set $n=\pi(t)$ and $Q=8n$. A nonsquare $n$ defines a proper kernel in $(\mathbf Z/Q\mathbf Z)^\times$ as above. Lamzouri, Li and Soundararajan's Theorem 1.1 bounds the least prime outside that kernel and coprime to $Q$ by $(\log Q+B(Q))^2$. The product of the primes through 103 exceeds the upper bound for $Q$, so $\omega(Q)\le26$. The summand $\log p/(p-1)$ decreases with $p$. Its sum over prime divisors of $Q$ is thus at most the sum through 101, which is below 4.162. Using the full outward-rounded endpoint bounds in their definitions gives $A(Q)>3.2312$, $B(Q)<17.2527$ and $(\log Q+B(Q))^2<11432.657$. Thus if $\pi(10^{40})$ is a nonsquare, there exists an odd prime $p\le11{,}432$ at which its actual residue is a quadratic nonresidue. The count residues themselves remain unknown here. This application uses GRH for Dirichlet $L$-functions. [Theorem 1.1](https://arxiv.org/pdf/1309.3595#page=2) · [GRH verification](https://math.mit.edu/~drew/shortgrh/) · [Character and general bound](pair-count.md#square-classes-and-prime-moduli)
+
+After reconstructing the five consecutive certificate directories and the shared library as in the grid verification, run the following commands. [Grid reproduction](grid-bound.md#reproduction)
+
+~~~sh
+set -- work/band5/certificate.json work/band16/certificate.json work/band32/certificate.json work/band44lo/certificate.json work/band44hi/certificate.json
+python3 ten_billion_input.py work/zeros6.gz --window-bins 64 --certificates "$@" --library ./grid_signs.so --workers 2
+python3 ten_billion_input.py work/zeros6.gz --window-bins 128 --direct --bits 224 --bin-bits 13 --certificates "$@" --library ./grid_signs.so
 ~~~
