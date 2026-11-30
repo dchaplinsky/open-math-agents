@@ -13,7 +13,7 @@ The unrestricted conjecture remains open. [Sun's conjecture on OEIS](https://oei
 | Fixed inputs $x,y\ge2$, arbitrary exponent | Writing $a=xy$, every exponent $n\ge16a\log(2a)$ is excluded. [Lean proof](ExponentCutoff.lean) |
 | Fixed exponent $n\ge3$, both inputs varying | The proportion of pairs giving an $n$th power tends to zero, including in rectangles with arbitrary positive first-side lengths. [Lean proof and quantitative bounds](pair-count.md) |
 | Quartic product, $1\le z\le 435{,}563$ | Every root is excluded, for every pair of inputs. |
-| Quartic product, $1\le z\le1{,}000{,}000$ | Ten candidate triples remain. The least has $z=435{,}564$, $x=2$, and $y=751{,}250$. [Remaining triples](remaining-products.csv) |
+| Quartic product, $1\le z\le1{,}000{,}000$ | Nine candidate triples remain. The least has $z=435{,}564$, $x=2$, and $y=751{,}250$. [Remaining triples](remaining-products.csv) |
 | Quartic root $z$ a prime power | All 5,762,859 prime powers through 100,000,000 are excluded. Through one trillion both counts would have to equal $z^2$. [Proof and verification](prime-power-roots.md) |
 | Quartic square counts | $\pi(y^4)=m^2$ is excluded for every $y\ge2$ and $1\le m\le10{,}000{,}000$. [Exact square checks](diagonal-exact.csv) |
 
@@ -61,7 +61,7 @@ to 21 triples. A refinement using the integrated explicit formula then ruled out
 
 The next computation bracketed 99,076,598 additional zeta zeros up to height 44 million, charged all 2,296,704 unbracketed zeros their full possible contribution, and excluded four more quartic triples. An exact count at $245517^4$ also excluded $z=598{,}325$. At that stage the least remaining root was 416,010. [Proof and reproducible grid computation](grid-bound.md) · [Remaining triples](remaining-products.csv)
 
-An exact Gourdon count at $289550^4$ then ruled out $z=416{,}010$. It is 45,933,614,780 below the required value. Ten triples through one million remained after this computation. [Exact counts](additional-exact.csv) · [Remaining triples](remaining-products.csv)
+Two exact Gourdon counts then ruled out $z=416{,}010$ and $z=591{,}745$. The complete unrestricted-input quartic search through one million now leaves nine triples, beginning at $z=435{,}564$. [Exact counts](additional-exact.csv) · [Remaining triples](remaining-products.csv)
 
 For prime-power roots, both factors must be powers of the same prime. Testing those exponents rules out every prime-power root through 100 million and every pair of unequal counts at a prime-power root through one trillion. [Lean proof, count intervals, and exact checks](prime-power-roots.md)
 
