@@ -129,6 +129,15 @@ def verify(bits, gourdon=None, deleglise_rivat=None, powers_of_two_table=None):
             power_candidates, power_roots, len(cases), root_cutoff) != (298,119,3711,38,258,41,77739924):
         raise ArithmeticError('The coverage has changed')
 
+    # On a block starting at a the count is at least pi(a^4) and the cube is at most b^3.
+    translation = 6_032_804_317_381_363
+    blocks = ((22_030, 22_030, 6_043_495_936_808_364),
+              (22_031, 22_249, 6_044_565_151_968_045),
+              (22_250, 32_767, 6_282_135_348_863_584))
+    for a, b, lower in blocks:
+        if not (count_bounds(a)[0] == enclosure(a)[0] == lower and lower > b**3 + translation):
+            raise ArithmeticError(f'The translated-cube bound failed on [{a}, {b}]')
+
     if any(isqrt(n)**2 == n for n in TWO_COUNTS):
         raise ArithmeticError('Square count at a tabulated power of two')
     if powers_of_two_table:
@@ -151,7 +160,7 @@ def verify(bits, gourdon=None, deleglise_rivat=None, powers_of_two_table=None):
     return {'perfect_powers':len(powers), 'new_direct_counts':len(cases),
             'independent_counts':len(checked), 'excluded_root_through':root_cutoff,
             'closest_new_input':closest[0], 'distance_to_square':cases[closest[0]],
-            'excluded_roots_near_ten_billion':excluded}
+            'excluded_roots_near_ten_billion':excluded, 'excluded_cube_translation_through':translation}
 
 
 if __name__ == '__main__':
