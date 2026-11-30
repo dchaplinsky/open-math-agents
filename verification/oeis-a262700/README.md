@@ -1,17 +1,26 @@
-# Fourth-power products of prime counts
+# Perfect-power products of prime counts
 
-Let π(n) count primes at most n. For integers x,y ≥ 2, the quartic case of Sun's
-problem asks whether π(x⁴)π(y⁴) can ever be a fourth power. The following partial
-results accompany the [proposed reduction](https://github.com/lefttosolve2/open-math-agents/pull/153704).
+Sun asks whether $\pi(x^n)\pi(y^n)=z^n$ can hold for positive integers $x,y,z$ and any $n\ge3$.
+Here $\pi(t)$ counts primes at most $t$. The following results support the project's
+[quartic reduction](https://github.com/lefttosolve2/open-math-agents/pull/153704)
+and [odd-prime reduction](https://github.com/lefttosolve2/open-math-agents/pull/156922).
+The unrestricted conjecture remains open. [Sun's conjecture on OEIS](https://oeis.org/A262700)
 
-| Question | Result |
+| Range | Result |
 | --- | --- |
-| Can π(y⁴) be m² for 1 ≤ m ≤ 10,000,000? | Every such m is excluded, for all y ≥ 2. |
-| Can π(x⁴)π(y⁴) be z⁴ for 1 ≤ z ≤ 57,467? | Every such z is excluded, for all x,y ≥ 2. |
-| What remains for z ≤ 1,000,000? | Exactly 47 candidate triples still need an exact test. Their z values are distinct. The least is (z,x,y) = (57,468, 2, 95,009). [Candidate table](remaining-products.csv) |
-| How many y can work for a fixed x? | Their proportion among the integers through N tends to zero as N → ∞. The general existence question remains open. |
+| Both inputs at most 100 | All 4,950 unordered pairs with $2\le x\le y\le100$ are excluded for **every** exponent $n\ge3$. An input of one gives zero. [Proof and computation](exponent-cutoff.md) |
+| Fixed inputs $x,y\ge2$, arbitrary exponent | Writing $a=xy$, every exponent $n\ge16a\log(2a)$ is excluded. [Lean proof](ExponentCutoff.lean) |
+| Fixed exponent $n\ge3$, both inputs varying | The proportion of pairs giving an $n$th power tends to zero, including in rectangles with arbitrary positive first-side lengths. [Lean proof and quantitative bounds](pair-count.md) |
+| Quartic product, $1\le z\le 290{,}957$ | Every root is excluded, for every pair of inputs. |
+| Quartic product, $1\le z\le1{,}000{,}000$ | 21 candidate triples remain. The least has $z=290{,}958$, $x=2$, and $y=497{,}902$. [Remaining triples](remaining-products.csv) |
+| Quartic square counts | $\pi(y^4)=m^2$ is excluded for every $y\ge2$ and $1\le m\le10{,}000{,}000$. [Exact square checks](diagonal-exact.csv) |
 
-## Finite search
+The exponent cutoff and the density consequence of the published prime-gap theorem are Lean-checked.
+The finite exclusions use reproducible software computations. The bounded-input runs at 128 and
+192 bits reproduced identical candidate ledgers. [All-exponent check](bounded-inputs.json)
+· [Quartic zero certificate](zero-certificate.json)
+
+## Quartic search
 
 Order the inputs so that u = π(x⁴) ≤ v = π(y⁴). If uv = z⁴ and z ≤ Z, then u ≤ Z².
 For Z = 1,000,000 the exact count π(2341⁴) = 1,001,200,523,719 exceeds Z².
@@ -40,6 +49,15 @@ For the first of those 48 triples, π(80,433⁴) = 947,846,364,452,115,034.
 The required value 48,834⁴/6 = 947,846,356,655,552,856 is smaller by
 7,796,562,178. The two exact prime-counting methods agree. [Exact counts](first-product-exact.json)
 
+Two explicit-formula calculations then excluded 16 of the original 48 triples.
+The larger calculation used 2,001,052 certified zeros from Andrew Odlyzko's
+table. Direct ball summation checked each extra exclusion obtained from that
+table. Twelve additional exact prime counts, one checked with both Gourdon and
+Deleglise–Rivat in different releases of primecount, bring the remaining list
+to 21 triples. The interval and exact methods overlap on two of the 48 triples,
+including the historical first one. [Interval proof and reproduction](zero-screen.md)
+· [Additional exact counts](additional-exact.csv) · [Final table](remaining-products.csv)
+
 For the square question, the interval at y = 7679 already lies wholly above 10¹⁴.
 The prefix has no square counts. For the other inputs the enclosures left 879
 possible squares. We evaluated all 879 using Gourdon and Deleglise–Rivat in
@@ -47,27 +65,12 @@ primecount 7.10. The two methods agreed at every input and every value differed
 from the proposed square. The finite classifications use software computation.
 The Lean files verify the mathematical search criteria. [Exact square checks](diagonal-exact.csv)
 
-## Partner inputs of density zero
-
-Fix a positive integer u, for instance π(x⁴) at any fixed x ≥ 2. For all sufficiently
-large y there is a prime between y⁴ and (y+1)⁴. Indeed, the short interval guaranteed by
-Baker, Harman and Pintz at t = (y+1)⁴ has length $t^{0.525}$, which is eventually smaller
-than (y+1)⁴ − y⁴. Thus y ↦ π(y⁴) increases strictly beyond some A.
-[Baker, Harman and Pintz, Theorem 1](https://www.cs.umd.edu/~gasarch/BLOGPAPERS/BakerHarmanPintz.pdf#page=1)
-
-For A ≤ y ≤ N with uπ(y⁴) = z⁴, distinct y give distinct nonnegative z, and
-each z is at most $(u\pi(N^4))^{1/4}$. Chebyshev's upper bound gives
-π(N⁴) = O(N⁴/log N). Consequently the number of partner inputs through N is
-$O_u(N/(\log N)^{1/4})$, and their proportion tends to zero. Lean checks the finite
-cardinality bound and the density conclusion from the published prime-interval
-theorem, which appears explicitly as a hypothesis. [FixedInput.lean](FixedInput.lean)
-
 ## Reproduce the results
 
 Use Python with python-flint 0.9.0, GNU coreutils (for `factor`), and a primecount
-executable with 128-bit input support. The exact checks here used version 7.10.
-Run the commands in this directory. The two prime counts at 80,433⁴ are the
-most expensive individual checks. [primecount](https://github.com/kimwalisch/primecount)
+executable with 128-bit input support. The square-count ledger and the first quartic exact check used version 7.10.
+The additional exact ledger records the version and algorithm for each count.
+Run the commands in this directory. [primecount](https://github.com/kimwalisch/primecount)
 · [Arb real interval functions](https://python-flint.readthedocs.io/en/latest/arb.html)
 
 ```sh
@@ -76,6 +79,7 @@ python3 resolve.py reproduced-screen.json reproduced-diagonal.csv --kind square 
 python3 audit.py --prefix prefix.csv --screen reproduced-screen.json --ledger reproduced-diagonal.csv --first first-product-exact.json
 primecount 41854009591227965121 --gourdon --threads=4
 primecount 41854009591227965121 --deleglise-rivat --threads=4
+python3 check_candidates.py
 ```
 
 To reconstruct the supplied prefix from both prime-counting methods, use

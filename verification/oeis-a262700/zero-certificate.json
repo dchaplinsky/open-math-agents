@@ -1,0 +1,8 @@
+{
+  "compressed_sha256": "6acacb4707c429bf368f32823a8eef0e0737b6318d3e144c78975a4986d155da",
+  "cutoff": 1132491,
+  "exact_zero_count": 2001052,
+  "disjoint_sign_changes": 2001052,
+  "ordinate_scale": 1000000000,
+  "radius_in_units": 100
+}

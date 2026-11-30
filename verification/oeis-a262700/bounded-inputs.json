@@ -1,0 +1,12 @@
+{
+  "max_base": 100,
+  "unordered_base_pairs": 4950,
+  "exponents_below_cutoffs": 1843189277,
+  "interval_evaluations": 8226422,
+  "precision_bits": 128,
+  "band_divisor": 1,
+  "excluded_by_divisor": 1598,
+  "excluded_by_refinement": 35,
+  "candidate_ledger_sha256": "f9547021e7d7bdb59190f53c2698e400803087b2d3e7ae58fd950e17c7b12230",
+  "unresolved": []
+}
