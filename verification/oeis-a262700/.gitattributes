@@ -1,0 +1,2 @@
+# Preserve the CSV byte representation used for the reproducible prefix digest.
+*.csv -text whitespace=cr-at-eol
