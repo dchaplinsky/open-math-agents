@@ -66,7 +66,7 @@ Both enclosures excluded the same 28 of the original 48 triples. They used the s
 
 At the previous boundary $z=402{,}006$, the product would require $\pi(692300^4)=4{,}352{,}902{,}001{,}049{,}801{,}888{,}216$. The first enclosure has upper endpoint $4{,}352{,}902{,}001{,}040{,}513{,}669{,}615$.
 
-An exact Gourdon count in primecount 9.1 gives $\pi(245517^4)=74{,}728{,}191{,}760{,}706{,}777{,}725$, which is 5,625,019,150 below the value required at $z=598{,}325$. Together the five new exclusions rule out every positive quartic root through 416,009 for all inputs. The 11 remaining triples through one million start at $(z,x,y)=(416010,6,289550)$. [Exact counts](additional-exact.csv) · [Remaining triples](remaining-products.csv)
+An exact Gourdon count in primecount 9.1 gives $\pi(245517^4)=74{,}728{,}191{,}760{,}706{,}777{,}725$, which is 5,625,019,150 below the value required at $z=598{,}325$. Together the five new exclusions rule out every positive quartic root through 416,009 for all inputs. At that stage 11 triples through one million remained, starting at $(z,x,y)=(416010,6,289550)$. [Exact counts](additional-exact.csv) · [Remaining triples](remaining-products.csv)
 
 ## Reproduction
 
