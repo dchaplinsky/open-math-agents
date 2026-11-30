@@ -50,6 +50,14 @@ void check_prefixes() {
         if (solver.prime_count(j) != primes || solver.prime_power_count(j) != powers
                 || solver.squarefree_sum(j) != free)
             throw std::logic_error("prefix differs from independent sieve at "+std::to_string(j));
+        if (j < 16 || j%(13*1271) == 0 || j == limit) {
+            for (unsigned parts : {3u,7u,19u}) {
+                unsigned split = 0;
+                for (unsigned part = 0; part < parts; ++part)
+                    split ^= solver.prime_count(j,part,parts);
+                if (split != primes) throw std::logic_error("split prime-count parity differs");
+            }
+        }
     }
 }
 

@@ -18,7 +18,11 @@ The unrestricted conjecture remains open. [Sun's conjecture on OEIS](https://oei
 | Quartic product, $1\le z\le 435{,}563$ | Every root is excluded, for every pair of inputs. |
 | Quartic product, $1\le z\le1{,}000{,}000$ | Nine candidate triples remain. The least has $z=435{,}564$, $x=2$, and $y=751{,}250$. [Remaining triples](remaining-products.csv) |
 | Quartic root $z$ a prime power | All 5,762,859 prime powers through 100,000,000 are excluded. Through one trillion both counts would have to equal $z^2$. [Proof and verification](prime-power-roots.md) |
-| Quartic square counts | Every input through 22,002 and every positive root through 77,554,369 is excluded. [Exact counts and boundary](#square-counts-through-input-22002) |
+| Composite prime-power roots of the full quartic product | Of 80,070 such roots through one trillion, two specific equal-input pairs remain. Every prime power of exponent at least three in this range is excluded at arbitrary inputs. [Proof and surviving pairs](power-output-roots.md#all-composite-prime-power-roots-through-one-trillion) |
+| Quartic square counts | Every input through 22,029 and every positive root through 77,739,924 is excluded. [Exact counts and boundary](#square-counts-through-input-22029) |
+| Rational ratios at a quartic square hit | The density $\pi(x^4)/x^4$ strictly decreases and $\pi(x^4)/x^3$ strictly increases for all integers $x\ge2$. Every hit satisfies $3528x<m$ and $6m<x^2$. If $\pi(x^4)=m^2$, the reduced numerator of $x^2/m$ exceeds 512. This excludes 12,789 ratios by strict adjacent comparisons and all remaining ratios in the stated range by the finite prefix. [Proof and certificate](prime-ratio.md) |
+| Perfect-power inputs to the quartic equation | All 298 perfect powers through 65,536 miss. For every $X$ the number of possible hits among perfect powers up to $X$ is $O_\varepsilon(X^{10/21+\varepsilon})$. [Polynomial theorem and finite calculation](polynomial-inputs.md) |
+| Perfect-power output roots | At most $O(M^{1/3}(\log M)^{-1/4})$ perfect-power roots through $M$ can occur on the diagonal. Every sufficiently large triple $n^3,(n+1)^3,(n+2)^3$ contains an excluded root. All binary and decimal output powers through exponent 10,000 are excluded at every input. [Inverse prime-count test and proof](power-output-roots.md) |
 | Prime-count parity | A coprime factor-pair sum evaluates the actual parity with $\widetilde O(N^{3/7})$ time and $\widetilde O(N^{3/14})$ space. It rules out individual quartic candidates and reproduces published parities through $N=10^{20}$. [Proof, program and samples](prime-parity.md) |
 | The individual input ten billion | Two enclosures leave 26 possible squares in 15 residues modulo 256. With zeros through height 44 million, a class of bounds using individual absolute values must retain 24 of these squares. [Enclosure and proof of the limit](triangular-window.md) · [Modular test](prime-count-bits.md) |
 | Quartic counts modulo a prime power | For every prime $p$, some $y$ among $2,3,6,11,29$ has $\pi(y^4)$ square modulo $p^e$ for every positive $e$. [Lean proof including the prime counts](LocalPrimePowers.lean) |
@@ -106,6 +110,10 @@ python3 diagonal_grid.py --below-library /path/to/libprimesieve.so.12.18 --above
 ~~~
 
 For the individual input $x=10^{10}$, a triangular average and signed zero sums through height 44 million leave 26 possible roots. The published count at $x=10^7$ is $2\bmod4$, which excludes that input outright. [Ten-billion calculation](triangular-window.md) · [Published counts at powers of ten](zero-screen.md#a-logarithmic-average-at-ten-billion)
+
+### Square counts through input 22,029
+
+The only new inputs at which two finite-range bounds allow a square are $22{,}003$, $22{,}007$ and $22{,}010$. Direct counts exclude all three. At $22{,}030$ the lower bound is strictly greater than $77{,}739{,}924^2$. The new verifier also rechecks the full earlier prefix and every perfect-power input through $65{,}536$. Around $x=10^{10}$, neighboring fourth powers and the central prime-count interval exclude 4,145,002,920 root values globally and leave the same 26 possible at that input. [Finite proof and ledger](polynomial-inputs.md#finite-exclusions) · [Ten-billion root interval](polynomial-inputs.md#the-roots-near-the-input-ten-billion)
 
 ### Square counts through input 22,002
 

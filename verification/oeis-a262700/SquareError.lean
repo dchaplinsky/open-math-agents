@@ -86,4 +86,21 @@ theorem three_integer_errors (a b : ℕ) (i j k : ℤ) (u v w e : ℝ)
 
 #print axioms three_integer_errors
 
+/-- An integer linear combination of several root values forces a total
+approximation error whenever the same combination of the centers lies in [0, 1/2]. -/
+theorem weighted_integer_errors {ι : Type*} (t : Finset ι) (w z : ι → ℤ) (f : ι → ℝ)
+    (hlo : 0 ≤ ∑ i ∈ t, (w i : ℝ) * f i)
+    (hhi : (∑ i ∈ t, (w i : ℝ) * f i) ≤ 1/2) :
+    (∑ i ∈ t, (w i : ℝ) * f i) ≤ ∑ i ∈ t, |(w i : ℝ)| * |(z i : ℝ) - f i| := by
+  let Z : ℤ := ∑ i ∈ t, w i * z i
+  have hz : (Z : ℝ) = ∑ i ∈ t, (w i : ℝ) * (z i : ℝ) := by simp [Z]
+  calc
+    _ ≤ |(Z : ℝ) - ∑ i ∈ t, (w i : ℝ) * f i| := integer_distance Z hlo hhi
+    _ = |∑ i ∈ t, (w i : ℝ) * ((z i : ℝ) - f i)| := by
+      simp only [hz, mul_sub, Finset.sum_sub_distrib]
+    _ ≤ _ := by simpa only [abs_mul] using
+        (Finset.abs_sum_le_sum_abs (fun i => (w i : ℝ) * ((z i : ℝ) - f i)) t)
+
+#print axioms weighted_integer_errors
+
 end QuarticSquareError

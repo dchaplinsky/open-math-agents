@@ -155,6 +155,37 @@ theorem count_29 : (29^4 : ℕ).primeCounting = 57097 := by
   rw [← count_eq _ (by decide)]
   decide +kernel
 
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 1600000 in
+/-- Sieve by the primes 2, 3, 5 and 7. Beyond 7^4 fewer than a
+quarter of the integers can be prime. -/
+private theorem quarter_sieve {N : ℕ} (hN : 2401 ≤ N) : 4*N.primeCounting < N := by
+  have h := Nat.primeCounting_add_le (a := 210) (k := 210) (by decide) le_rfl (N-210)
+  rw [show 210+(N-210) = N by omega, show Nat.primeCounting 210 = 46 by
+      rw [← count_eq _ (by decide)]
+      decide +kernel,
+    show Nat.totient 210 = 48 by decide +kernel] at h
+  omega
+
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 2400000 in
+/-- An unconditional exclusion of the entire region x²/m ≤ 2. -/
+theorem twice_root_lt_input_sq {x m : ℕ} (hx : 2 ≤ x) (hm : (x^4).primeCounting = m^2) :
+    2*m < x^2 := by
+  by_cases hx7 : 7 ≤ x
+  · have hN : 7^4 ≤ x^4 := Nat.pow_le_pow_left hx7 4
+    have h := quarter_sieve (N := x^4) (by norm_num at hN; exact hN)
+    rw [hm] at h
+    by_contra! hle
+    have hs := Nat.pow_le_pow_left hle 2
+    nlinarith only [h, hs]
+  · have hx6 : x ≤ 6 := by omega
+    have hn : ((x^4).primeCounting).sqrt^2 ≠ (x^4).primeCounting := by
+      interval_cases x <;> rw [← count_eq _ (by decide)] <;> decide +kernel
+    exact (hn (by rw [hm, Nat.sqrt_eq'])).elim
+
+#print axioms twice_root_lt_input_sq
+
 end QuarticPrimeSieve
 
 namespace QuarticLocalSquares

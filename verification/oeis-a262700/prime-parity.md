@@ -53,6 +53,8 @@ The resulting deterministic bounds are $\widetilde O(N^{3/7})$ time and $\wideti
 
 ## Reproduction
 
+The command also accepts `N i k` with $0\le i<k$. The XOR of all $k$ outputs is the parity for $N$. The direct-divisor sum uses disjoint integer intervals with boundaries $\lfloor Y(i/k)^3\rfloor$. The grouped sum uses boundaries $\lfloor Ki/k\rfloor$ with $K=\lfloor N/(Y+1)^2\rfloor$. Each part starts its descending squarefree prefix at the lesser of the previous threshold $Z$ and the largest argument it needs. Part zero includes the correction from higher prime powers exactly once. The result follows from the same two finite sums and permits independent runs with different partitions. [Implementation](quartic_parity.cpp) · [Component checks](check_parity_components.cpp)
+
 From the evidence directory, compile with GCC or Clang on a platform supporting unsigned 128-bit integers. The band verifier uses python-flint 0.9.0. The sample checker compares the integer enclosures, parities, full reference counts and exact squares. The component checker compares 12,000 rational floor blocks with direct division, including blocks next to an integral ordinate. It also checks the three prefix functions against elementary sieves at every input below 2,200, every multiple of 1,271 through 1,500,000 and the final endpoint.
 
 ~~~sh

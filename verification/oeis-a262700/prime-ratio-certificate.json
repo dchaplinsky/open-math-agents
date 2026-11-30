@@ -1,0 +1,8 @@
+{
+  "numerator_limit": 512,
+  "strict_brackets": 12789,
+  "expanded_brackets": 0,
+  "undecided": [],
+  "largest_lower_endpoint_bits": 94549,
+  "bracket_sha256": "bdd8ea8daa8ae4a988df38a4b6f99ee01c5c402cf69930367c25e2a92a18aaf6"
+}

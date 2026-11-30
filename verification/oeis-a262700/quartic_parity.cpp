@@ -259,22 +259,30 @@ struct Parity {
         return divisors;
     }
 
-    unsigned prime_power_count(u128 n) const {
+    unsigned prime_power_count(u128 n, unsigned part = 0, unsigned parts = 1) const {
         const u64 y = cutoff(n);
         const u64 k = static_cast<u64>(n/((y+1)*(y+1)));
         const u64 z = u64{1} << (12*bit_length(n)/35);
         if (square_root(std::max(k,z)) > base) throw std::logic_error("insufficient sieve primes");
+        // Cubic boundaries balance the divisor-sum work, proportional to d^(-2/3).
+        const auto head_boundary = [=](u128 i) {
+            return static_cast<u64>(y*i*i*i/(static_cast<u128>(parts)*parts*parts));
+        };
+        const u64 head_end = head_boundary(static_cast<u128>(part)+1);
         unsigned value = 0;
-        for (u64 lo = 1; lo <= y; lo += base) {
-            const u64 hi = std::min(y,lo+base-1);
+        for (u64 lo = head_boundary(part)+1; lo <= head_end; lo += base) {
+            const u64 hi = std::min(head_end,lo+base-1);
             const auto flags = squarefree_segment(lo,hi);
             for (u64 d = lo; d <= hi; ++d)
                 if (flags[d-lo]) value ^= strict_pairs(n/(d*d));
         }
+        const u64 first = static_cast<u64>(static_cast<u128>(k)*part/parts)+1;
+        const u64 last = static_cast<u64>(k*(static_cast<u128>(part)+1)/parts);
+        if (first > last) return value;
         const unsigned at_y = squarefree_sum(y);
-        DescendingPrefix decreasing(*this,z);
-        for (u64 lo = 1; lo <= k; lo += base) {
-            const u64 hi = std::min(k,lo+base-1);
+        DescendingPrefix decreasing(*this,std::min(z,square_root(n/first)));
+        for (u64 lo = first; lo <= last; lo += base) {
+            const u64 hi = std::min(last,lo+base-1);
             const auto tau = divisor_segment(lo,hi);
             for (u64 j = lo; j <= hi; ++j) {
                 if (tau[j-lo] & 2) {
@@ -286,10 +294,13 @@ struct Parity {
         return value;
     }
 
-    unsigned prime_count(u128 n) const {
+    unsigned prime_count(u128 n, unsigned part = 0, unsigned parts = 1) const {
         if (n <= base)
-            return (std::upper_bound(primes.begin(), primes.end(), static_cast<u64>(n))-primes.begin()) & 1;
-        unsigned value = prime_power_count(n);
+            return part == 0 &&
+                ((std::upper_bound(primes.begin(), primes.end(), static_cast<u64>(n))-primes.begin()) & 1);
+        unsigned value = prime_power_count(n,part,parts);
+        // The small prime-power correction belongs to just one part.
+        if (part != 0) return value;
         const unsigned bits = bit_length(n);
         for (unsigned e = 2; e < bits; ++e)
             value ^= prime_count(integer_root(n,e));
@@ -297,9 +308,22 @@ struct Parity {
     }
 };
 
+unsigned part_argument(const std::string& input) {
+    if (input.empty() || input.find_first_not_of("0123456789") != std::string::npos)
+        throw std::invalid_argument("parts must be nonnegative decimal integers");
+    const unsigned long value = std::stoul(input);
+    if (value > std::numeric_limits<unsigned>::max())
+        throw std::out_of_range("part exceeds the unsigned integer range");
+    return static_cast<unsigned>(value);
+}
+
 int main(int argc, char** argv) {
     try {
-        if (argc != 2) throw std::invalid_argument("supply one nonnegative integer N");
+        if (argc != 2 && argc != 4)
+            throw std::invalid_argument("supply N, optionally followed by part and number of parts");
+        const unsigned part = argc == 4 ? part_argument(argv[2]) : 0;
+        const unsigned parts = argc == 4 ? part_argument(argv[3]) : 1;
+        if (part >= parts) throw std::invalid_argument("require 0 <= part < number of parts");
         const std::string input(argv[1]);
         if (input.empty() || input.find_first_not_of("0123456789") != std::string::npos)
             throw std::invalid_argument("N must be a nonnegative decimal integer");
@@ -310,7 +334,7 @@ int main(int argc, char** argv) {
                 throw std::out_of_range("this fixed-width implementation accepts N < 2^90");
         }
         const Parity solver(n);
-        std::cout << solver.prime_count(n) << '\n';
+        std::cout << solver.prime_count(n,part,parts) << '\n';
         return 0;
     } catch (const std::exception& e) {
         std::cerr << e.what() << '\n';
