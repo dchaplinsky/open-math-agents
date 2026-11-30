@@ -130,6 +130,83 @@ theorem gap_iff_below_cutoff {Y v : ℕ} (hv : 0 < v) (hstop : v < countAt Y) :
   · rintro ⟨y,hy,he⟩
     exact ⟨y, (Finset.mem_Ico.mp hy).1, he⟩
 
+private theorem ordered_primePower_counts {p k x y : ℕ} (hp : p.Prime) (hx : 2 ≤ x)
+    (horder : countAt x ≤ countAt y) (h : countAt x * countAt y = (p ^ k) ^ 4) :
+    ∃ a ∈ Finset.Icc 1 (2 * k), countAt x = p ^ a ∧ countAt y = p ^ (4 * k - a) := by
+  have prod : countAt x * countAt y = p ^ (4 * k) := by
+    simpa only [← pow_mul, Nat.mul_comm k 4] using h
+  have divides : countAt x ∣ p ^ (4 * k) := ⟨countAt y, prod.symm⟩
+  obtain ⟨a, ha, hfirst⟩ := (Nat.dvd_prime_pow hp).mp divides
+  have hsecond : countAt y = p ^ (4 * k - a) := by
+    apply Nat.eq_of_mul_eq_mul_left (countAt_pos hx)
+    rw [prod, hfirst, ← pow_add, Nat.add_sub_of_le ha]
+  have hle : a ≤ 4 * k - a := (Nat.pow_le_pow_iff_right hp.one_lt).mp (by
+    simpa only [← hfirst, ← hsecond] using horder)
+  have hcount : 1 < countAt x :=
+    lt_of_lt_of_le (by decide : 1 < countAt 2) (countAt_mono hx)
+  have hpos : a ≠ 0 := by
+    rintro rfl
+    simp only [pow_zero] at hfirst
+    omega
+  exact ⟨a, Finset.mem_Icc.mpr ⟨by omega, by omega⟩, hfirst, hsecond⟩
+
+private theorem primePower_witnesses {p k a : ℕ} (hp : p.Prime) (ha : a ≤ 2 * k)
+    (first : primeGap (p ^ a)) (second : primeGap (p ^ (4 * k - a))) :
+    ∃ x y : ℕ, 2 ≤ x ∧ 2 ≤ y ∧ countAt x = p ^ a ∧ countAt y = p ^ (4*k-a) ∧
+      countAt x * countAt y = (p ^ k) ^ 4 := by
+  obtain ⟨x, hx, hfirst⟩ := (primeGap_iff (pow_pos hp.pos a)).mp first
+  obtain ⟨y, hy, hsecond⟩ := (primeGap_iff (pow_pos hp.pos _)).mp second
+  refine ⟨x, y, hx, hy, hfirst, hsecond, ?_⟩
+  rw [hfirst, hsecond, ← pow_add, ← pow_mul]
+  congr 1
+  omega
+
+/-- For a prime-power output, exactly two gaps with complementary exponents have to hit
+fourth powers. The smaller exponent ranges from one to twice the output exponent. -/
+theorem primePower_root_iff {p k : ℕ} (hp : p.Prime) :
+    (∃ x y : ℕ, 2 ≤ x ∧ 2 ≤ y ∧ countAt x * countAt y = (p ^ k) ^ 4) ↔
+      ∃ a ∈ Finset.Icc 1 (2 * k), primeGap (p ^ a) ∧ primeGap (p ^ (4 * k - a)) := by
+  constructor
+  · rintro ⟨x, y, hx, hy, h⟩
+    have ordered {u v : ℕ} (hu : 2 ≤ u) (hv : 2 ≤ v) (huv : countAt u ≤ countAt v)
+        (he : countAt u * countAt v = (p ^ k) ^ 4) :
+        ∃ a ∈ Finset.Icc 1 (2*k), primeGap (p^a) ∧ primeGap (p^(4*k-a)) := by
+      obtain ⟨a, ha, first, second⟩ := ordered_primePower_counts hp hu huv he
+      exact ⟨a, ha, (primeGap_iff (pow_pos hp.pos a)).mpr ⟨u, hu, first⟩,
+        (primeGap_iff (pow_pos hp.pos _)).mpr ⟨v, hv, second⟩⟩
+    rcases le_total (countAt x) (countAt y) with hxy | hyx
+    · exact ordered hx hy hxy h
+    · exact ordered hy hx hyx ((Nat.mul_comm _ _).trans h)
+  · rintro ⟨a, ha, first, second⟩
+    obtain ⟨x, y, hx, hy, _, _, he⟩ :=
+      primePower_witnesses hp (Finset.mem_Icc.mp ha).2 first second
+    exact ⟨x, y, hx, hy, he⟩
+
+/-- With strictly ordered counts, the central exponent is omitted. Swapping the inputs
+puts any unequal-count solution in this order. -/
+theorem unequal_primePower_root_iff {p k : ℕ} (hp : p.Prime) :
+    (∃ x y : ℕ, 2 ≤ x ∧ 2 ≤ y ∧ countAt x < countAt y ∧
+      countAt x * countAt y = (p ^ k) ^ 4) ↔
+      ∃ a ∈ Finset.Ico 1 (2*k), primeGap (p^a) ∧ primeGap (p^(4*k-a)) := by
+  constructor
+  · rintro ⟨x, y, hx, hy, hxy, he⟩
+    obtain ⟨a, ha, first, second⟩ := ordered_primePower_counts hp hx hxy.le he
+    have hlt : a < 4*k-a := (Nat.pow_lt_pow_iff_right hp.one_lt).mp (by
+      simpa only [← first, ← second] using hxy)
+    exact ⟨a, Finset.mem_Ico.mpr ⟨(Finset.mem_Icc.mp ha).1, by omega⟩,
+      (primeGap_iff (pow_pos hp.pos a)).mpr ⟨x, hx, first⟩,
+      (primeGap_iff (pow_pos hp.pos _)).mpr ⟨y, hy, second⟩⟩
+  · rintro ⟨a, ha, first, second⟩
+    have hlt := (Finset.mem_Ico.mp ha).2
+    obtain ⟨x, y, hx, hy, hfirst, hsecond, he⟩ :=
+      primePower_witnesses hp hlt.le first second
+    refine ⟨x, y, hx, hy, ?_, he⟩
+    rw [hfirst, hsecond, Nat.pow_lt_pow_iff_right hp.one_lt]
+    omega
+
+#print axioms unequal_primePower_root_iff
+#print axioms primePower_root_iff
+
 #print axioms bounded_product_iff
 #print axioms gap_iff_below_cutoff
 end QuarticSearch
