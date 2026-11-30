@@ -204,9 +204,206 @@ theorem unequal_primePower_root_iff {p k : ℕ} (hp : p.Prime) :
     rw [hfirst, hsecond, Nat.pow_lt_pow_iff_right hp.one_lt]
     omega
 
+/-- An equal-input solution is exactly a fourth power in the prime gap of square index. -/
+theorem diagonal_gap_iff {m : ℕ} (hm : 0 < m) :
+    (∃ x : ℕ, 2 ≤ x ∧ countAt x * countAt x = m^4) ↔ primeGap (m^2) := by
+  rw [primeGap_iff (pow_pos hm 2)]
+  constructor
+  · rintro ⟨x,hx,he⟩
+    exact ⟨x,hx,Nat.pow_left_injective (by decide : 2 ≠ 0) (by
+      calc countAt x ^ 2 = m^4 := by simpa only [pow_two] using he
+           _ = (m^2)^2 := by ring)⟩
+  · rintro ⟨x,hx,he⟩
+    exact ⟨x,hx,by rw [he]; ring⟩
+
+section Spacing
+open Filter Real
+open scoped Topology
+
+/-- Specialization of Guth and Maynard, Corollary 1.3, at X = x^4 and
+H = (x+1)^4 - x^4. The paper gives an asymptotic with main term x^3 / log x. -/
+def shortIntervalLower : Prop :=
+  ∀ᶠ x : ℕ in atTop, (x:ℝ)^3 ≤
+    2 * log (x:ℝ) * ((countAt (x+1):ℝ) - (countAt x:ℝ))
+
+private theorem many_primes_per_step (h : shortIntervalLower) (k : ℕ) :
+    ∀ᶠ x : ℕ in atTop, countAt x + k*x^2 < countAt (x+1) := by
+  have hc : 0 < (1:ℝ)/(4*((k:ℝ)+1)) := by positivity
+  have hlog := tendsto_natCast_atTop_atTop.eventually (isLittleO_log_id_atTop.bound hc)
+  filter_upwards [h,hlog,eventually_ge_atTop 2] with x hΔ hl hx
+  have hx' : (1:ℝ) ≤ x := by exact_mod_cast (show 1 ≤ x by omega)
+  have hx0 : (0:ℝ) < x := by linarith
+  have hln := Real.log_nonneg hx'
+  have hlog' : log (x:ℝ) ≤ (x:ℝ)/(4*((k:ℝ)+1)) := by
+    simpa only [id_eq, Real.norm_eq_abs, abs_of_nonneg hln, abs_of_nonneg hx0.le,
+      one_div, div_eq_mul_inv, mul_comm, one_mul] using hl
+  have hlm := (le_div_iff₀ (by positivity : 0 < 4*((k:ℝ)+1))).mp hlog'
+  have hstrict : 2*log (x:ℝ)*(k:ℝ) < x := by
+    nlinarith [mul_nonneg hln (Nat.cast_nonneg k)]
+  by_contra! hbad
+  have hbad' : (countAt (x+1):ℝ) ≤ (countAt x:ℝ) + (k:ℝ)*(x:ℝ)^2 := by exact_mod_cast hbad
+  have hu := mul_le_mul_of_nonneg_left (sub_le_iff_le_add'.mpr hbad') (show 0 ≤ 2*log (x:ℝ) by positivity)
+  nlinarith only [hΔ,hu,mul_lt_mul_of_pos_right hstrict (show 0 < (x:ℝ)^2 by positivity)]
+
+private theorem sqrt_count_le (x : ℕ) (hx : 1 ≤ x) : (countAt x).sqrt ≤ 2*x^2 := by
+  have h : countAt x ≤ x^4+1 := Nat.count_le Nat.Prime
+  have h1 : 1 ≤ x^4 := Nat.one_le_pow _ _ hx
+  have hu : countAt x ≤ (2*x^2)^2 := by nlinarith only [h,h1]
+  simpa only [Nat.sqrt_eq'] using Nat.sqrt_le_sqrt hu
+
+/-- The integer parts of the square roots of successive quartic counts eventually
+differ by more than every fixed distance. -/
+theorem sqrt_steps_separated (h : shortIntervalLower) (K : ℕ) :
+    ∀ᶠ x : ℕ in atTop, (countAt x).sqrt + K < (countAt (x+1)).sqrt := by
+  filter_upwards [many_primes_per_step h (5*(K+1)), eventually_ge_atTop (K+1)]
+    with x hstep hx
+  have hx1 : 1 ≤ x := by omega
+  have hx2 : x ≤ x^2 := by simpa [pow_two] using Nat.mul_le_mul_left x hx1
+  have hk2 : K+1 ≤ x^2 := hx.trans hx2
+  have hf := sqrt_count_le x hx1
+  by_contra! hsmall
+  have htop := (Nat.lt_succ_sqrt' (countAt (x+1))).trans_le
+    (Nat.pow_le_pow_left (Nat.succ_le_succ hsmall) 2)
+  have hbase := Nat.sqrt_le' (countAt x)
+  have hcross := Nat.mul_le_mul_right (K+1) hf
+  have hsq := Nat.mul_le_mul_left (K+1) hk2
+  nlinarith only [hstep,htop,hbase,hcross,hsq]
+
+/-- Beyond a cutoff depending on K, at most one of any K+1 consecutive square-indexed
+prime gaps can contain a fourth power. -/
+theorem square_index_gaps_separated (h : shortIntervalLower) (K : ℕ) :
+    ∀ᶠ m : ℕ in atTop, ∀ n : ℕ, m < n → n ≤ m+K →
+      ¬(primeGap (m^2) ∧ primeGap (n^2)) := by
+  obtain ⟨A,hA⟩ := eventually_atTop.1 (sqrt_steps_separated h K)
+  filter_upwards [eventually_ge_atTop ((countAt A).sqrt+1)] with m hm
+  intro n hmn hnK both
+  obtain ⟨x,_,hx⟩ := (primeGap_iff (pow_pos (by omega : 0 < m) 2)).mp both.1
+  obtain ⟨y,_,hy⟩ := (primeGap_iff (pow_pos (by omega : 0 < n) 2)).mp both.2
+  have fx : (countAt x).sqrt = m := by rw [hx,Nat.sqrt_eq']
+  have fy : (countAt y).sqrt = n := by rw [hy,Nat.sqrt_eq']
+  have hmono : Monotone (fun t => (countAt t).sqrt) :=
+    fun _ _ hab => Nat.sqrt_le_sqrt (countAt_mono hab)
+  have hxA : A ≤ x := by
+    by_contra! hlt
+    have H := hmono hlt.le
+    change (countAt x).sqrt ≤ (countAt A).sqrt at H
+    omega
+  have hxy : x < y := by
+    by_contra! hle
+    have H := hmono hle
+    change (countAt y).sqrt ≤ (countAt x).sqrt at H
+    omega
+  have next := hmono (show x+1 ≤ y by omega)
+  change (countAt (x+1)).sqrt ≤ (countAt y).sqrt at next
+  have gap := hA x hxA
+  omega
+
+/-- The half-main-term consequence of Guth–Maynard, Corollary 1.3, restricted to
+the range X^(3/4) ≤ H ≤ X^(7/8). This is the external analytic theorem used below. -/
+def shortIntervalPrimeBound : Prop :=
+  ∀ᶠ X : ℕ in atTop, ∀ H : ℕ, (X:ℝ)^(3/4:ℝ) ≤ H → (H:ℝ) ≤ (X:ℝ)^(7/8:ℝ) →
+    (H:ℝ) ≤ 2*log (X:ℝ)*(((X+H).primeCounting:ℝ)-(X.primeCounting:ℝ))
+
+theorem shortIntervalLower_of_primeBound (h : shortIntervalPrimeBound) : shortIntervalLower := by
+  have hpow : Tendsto (fun x : ℕ => x^4) atTop atTop := tendsto_pow_atTop (by decide)
+  have hs := (tendsto_rpow_atTop (by norm_num : (0:ℝ) < 1/2)).comp tendsto_natCast_atTop_atTop
+  filter_upwards [hpow.eventually h, hs.eventually (eventually_ge_atTop (15:ℝ)), eventually_ge_atTop 1]
+    with x hX hsqrt hx
+  let H := 4*x^3+6*x^2+4*x+1
+  have he : x^4+H = (x+1)^4 := by dsimp [H]; ring
+  have hx1 : (1:ℝ) ≤ x := by exact_mod_cast hx
+  have hx0 : (0:ℝ) < x := by linarith
+  have hH : (H:ℝ) = 4*(x:ℝ)^3+6*(x:ℝ)^2+4*x+1 := by dsimp [H]; push_cast; ring
+  have hlow : (((x^4:ℕ):ℝ))^(3/4:ℝ) ≤ H := by
+    rw [Nat.cast_pow, ← Real.rpow_natCast_mul hx0.le, show ((4:ℕ):ℝ)*(3/4)=3 by norm_num,
+      show (x:ℝ)^(3:ℝ) = (x:ℝ)^3 from Real.rpow_natCast _ 3, hH]
+    nlinarith only [pow_nonneg hx0.le 3, sq_nonneg (x:ℝ), hx0.le]
+  have hupp : (H:ℝ) ≤ ((x^4:ℕ):ℝ)^(7/8:ℝ) := by
+    rw [Nat.cast_pow, ← Real.rpow_natCast_mul hx0.le, show ((4:ℕ):ℝ)*(7/8)=3+1/2 by norm_num,
+      Real.rpow_add hx0, show (x:ℝ)^(3:ℝ) = (x:ℝ)^3 from Real.rpow_natCast _ 3]
+    change 15 ≤ (x:ℝ)^(1/2:ℝ) at hsqrt
+    have hstep : (x:ℝ) ≤ (x:ℝ)^2 := by nlinarith [mul_nonneg hx0.le (sub_nonneg.mpr hx1)]
+    have hnext : (x:ℝ)^2 ≤ (x:ℝ)^3 := by nlinarith [mul_nonneg (sq_nonneg (x:ℝ)) (sub_nonneg.mpr hx1)]
+    nlinarith only [hH,hx1,hstep,hnext,mul_le_mul_of_nonneg_left hsqrt (show 0 ≤ (x:ℝ)^3 by positivity)]
+  have Hbound := hX H hlow hupp
+  rw [he,Nat.cast_pow,Real.log_pow] at Hbound
+  norm_num only [Nat.cast_ofNat] at Hbound
+  change (x:ℝ)^3 ≤ 2*log (x:ℝ)*((((x+1)^4).primeCounting:ℝ)-((x^4).primeCounting:ℝ))
+  nlinarith only [hH,Hbound,sq_nonneg (x:ℝ),hx0.le]
+
+private theorem step_beats_power (h : shortIntervalLower) {g : ℝ} (hg : g < 1/2) :
+    ∀ᶠ x : ℕ in atTop, 12*(x:ℝ)^(2+2*g) < (countAt (x+1):ℝ) - (countAt x:ℝ) := by
+  have hlog := tendsto_natCast_atTop_atTop.eventually
+    ((isLittleO_log_rpow_atTop (show 0 < 1-2*g by linarith)).bound (by norm_num : (0:ℝ) < 1/48))
+  filter_upwards [h,hlog,eventually_ge_atTop 2] with x hcount hl hx
+  have hx1 : (1:ℝ) ≤ x := by exact_mod_cast (show 1 ≤ x by omega)
+  have hx0 : (0:ℝ) < x := by linarith
+  have hln := Real.log_nonneg hx1
+  have hlog' : log (x:ℝ) ≤ (1/48)*(x:ℝ)^(1-2*g) := by
+    simpa only [Real.norm_eq_abs, abs_of_nonneg hln, abs_of_nonneg (Real.rpow_nonneg hx0.le _)] using hl
+  by_contra! hfail
+  have hδ : 0 ≤ (countAt (x+1):ℝ) - (countAt x:ℝ) := sub_nonneg.mpr
+    (by exact_mod_cast countAt_mono (Nat.le_succ x))
+  have hprod := mul_le_mul hlog' hfail hδ (by positivity)
+  have he : (x:ℝ)^(1-2*g)*(x:ℝ)^(2+2*g) = (x:ℝ)^3 := by
+    rw [← Real.rpow_add hx0, show 1-2*g+(2+2*g)=3 by ring]
+    exact Real.rpow_natCast _ 3
+  nlinarith only [hprod,hcount,he,pow_pos hx0 3]
+
+/-- If two large distinct square-indexed prime gaps contain fourth powers, the difference
+of their square roots exceeds m^g for each fixed nonnegative g < 1/2. -/
+theorem square_index_power_spacing (shortPrimes : shortIntervalPrimeBound) {g : ℝ}
+    (hg0 : 0 ≤ g) (hg : g < 1/2) :
+    ∀ᶠ m : ℕ in atTop, ∀ n : ℕ, m < n → primeGap (m^2) → primeGap (n^2) →
+      (m:ℝ)^g < (n:ℝ)-m := by
+  obtain ⟨A,hA⟩ := eventually_atTop.1 (step_beats_power (shortIntervalLower_of_primeBound shortPrimes) hg)
+  filter_upwards [eventually_ge_atTop ((countAt A).sqrt+1)] with m hm
+  intro n hmn hitsM hitsN
+  obtain ⟨x,hx2,hx⟩ := (primeGap_iff (pow_pos (by omega : 0 < m) 2)).mp hitsM
+  obtain ⟨y,_,hy⟩ := (primeGap_iff (pow_pos (by omega : 0 < n) 2)).mp hitsN
+  have fx : (countAt x).sqrt = m := by rw [hx,Nat.sqrt_eq']
+  have hmono : Monotone (fun t => (countAt t).sqrt) := fun _ _ hab => Nat.sqrt_le_sqrt (countAt_mono hab)
+  have hxA : A ≤ x := by
+    by_contra! hlt
+    have H := hmono hlt.le
+    change (countAt x).sqrt ≤ (countAt A).sqrt at H
+    omega
+  have hxy : x < y := by
+    by_contra! hle
+    have H := countAt_mono hle
+    rw [hx,hy] at H
+    exact H.not_gt (Nat.pow_lt_pow_left hmn (by decide))
+  have hx0 : (0:ℝ) < x := by exact_mod_cast (show 0 < x by omega)
+  have hm1 : (1:ℝ) ≤ m := by exact_mod_cast (show 1 ≤ m by omega)
+  have hmX : (m:ℝ) ≤ 2*(x:ℝ)^2 := by exact_mod_cast fx ▸ sqrt_count_le x (by omega)
+  have hroot : (m:ℝ)^g ≤ 2*(x:ℝ)^(2*g) := calc
+    _ ≤ (2*(x:ℝ)^2)^g := Real.rpow_le_rpow (Nat.cast_nonneg m) hmX hg0
+    _ = (2:ℝ)^g*(x:ℝ)^(2*g) := by
+      rw [Real.mul_rpow (by norm_num) (by positivity), ← Real.rpow_natCast_mul hx0.le]; norm_num
+    _ ≤ _ := mul_le_mul_of_nonneg_right (Real.rpow_le_self_of_one_le (by norm_num) (by linarith))
+      (Real.rpow_nonneg hx0.le _)
+  by_contra! hdiff
+  have hsum : (n:ℝ)+m ≤ 6*(x:ℝ)^2 := by
+    linarith [Real.rpow_le_self_of_one_le hm1 (show g ≤ 1 by linarith)]
+  have hcross := mul_le_mul (hdiff.trans hroot) hsum (by positivity : 0 ≤ (n:ℝ)+m) (by positivity)
+  have hnext := countAt_mono (show x+1 ≤ y by omega)
+  have hdif : (countAt (x+1):ℝ) - (countAt x:ℝ) ≤ (n:ℝ)^2 - (m:ℝ)^2 := by
+    rw [hx, Nat.cast_pow]
+    rw [hy] at hnext
+    exact sub_le_sub_right (by exact_mod_cast hnext : (countAt (x+1):ℝ) ≤ (n:ℝ)^2) _
+  have hgrowth := hA x hxA
+  rw [Real.rpow_add hx0, show (x:ℝ)^(2:ℝ) = (x:ℝ)^2 from Real.rpow_natCast _ 2] at hgrowth
+  nlinarith only [hcross,hdif,hgrowth]
+
+end Spacing
+
+#print axioms diagonal_gap_iff
+#print axioms shortIntervalLower_of_primeBound
+#print axioms sqrt_steps_separated
+#print axioms square_index_gaps_separated
+#print axioms square_index_power_spacing
 #print axioms unequal_primePower_root_iff
 #print axioms primePower_root_iff
-
 #print axioms bounded_product_iff
 #print axioms gap_iff_below_cutoff
 end QuarticSearch
