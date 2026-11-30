@@ -26,7 +26,7 @@ def theta_error(v):
     return v.sqrt() * log_v * (log_v - log_v.log()) / (8 * arb.pi())
 
 
-def low_zero_sum(table, direct):
+def low_zero_sum(table, direct, input_value=INPUT):
     """Enclose the signed sum of t^rho/rho over the certified low zeros."""
     certificate = json.loads((BASE / 'zero-certificate.json').read_text())
     expected = dict(compressed_sha256=TABLE_DIGEST, cutoff=CUT, exact_zero_count=COUNT,
@@ -35,11 +35,11 @@ def low_zero_sum(table, direct):
         raise ValueError('The zero-isolation certificate does not match the table parameters')
     centers = read_centers(table)
     if direct:
-        value = low_sum(enclosures(centers), arb(INPUT**4).log(), INPUT**2)
+        value = low_sum(enclosures(centers), arb(input_value**4).log(), input_value**2)
     else:
         unit, trig = 2**40, 2**30
         weights, b1, b2 = weight_bounds(centers, unit)
-        value = integer_zero_sum(INPUT, centers, weights, sine_table(2**14, trig), b1, b2,
+        value = integer_zero_sum(input_value, centers, weights, sine_table(2**14, trig), b1, b2,
                                  (ctx.prec, 96, unit, trig))
     # Both routines enclose the sum of (t^rho - 1)/rho. The missing conjugate
     # pairs sum to a positive number bounded by the reciprocal-square sum.

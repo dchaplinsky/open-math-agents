@@ -70,12 +70,12 @@ def c_sums(library):
     return accumulate
 
 
-def high_zero_sum(directories, bin_bits, library=None):
+def high_zero_sum(directories, bin_bits, library=None, input_value=INPUT):
     """Return integer outer endpoints for the sum of t^rho/rho and its conjugates."""
     if len(directories) != len(BAND_ENDS) or not 12 <= bin_bits <= 18:
         raise ValueError('Supply five consecutive bracket bands and 12 to 18 phase bits')
     tau = 2*arb.pi()
-    log_t = arb(INPUT**4).log()
+    log_t = arb(input_value**4).log()
     slope = integral((TURN*log_t/(SCALE*tau)).floor())
     accumulate = c_sums(library) if library else python_sums
     tables = {}
@@ -124,7 +124,7 @@ def high_zero_sum(directories, bin_bits, library=None):
             raise ValueError('Incomplete bracket band')
     if known != 99_076_598 or total != 101_373_302:
         raise ArithmeticError('Invalid total bracket or zero count')
-    q = INPUT**2
+    q = input_value**2
     lo = q*(2*arb(lower)/(UNIT*TRIG) - error)
     hi = q*(2*arb(upper)/(UNIT*TRIG) + error)
     return [integral(lo.lower().floor()), integral(hi.upper().ceil())]

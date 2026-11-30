@@ -1,6 +1,6 @@
 # Prime counts at fourth powers through input 56,234
 
-Among the 34,205 integers $22{,}030\le x\le56{,}234$, exactly 4,485 survive the three analytic tests below. At each surviving input there is just one possible square. Exact prime counts exclude 212 of those 4,485. Together with the [earlier exhaustive interval](polynomial-inputs.md#finite-exclusions), this excludes **every integer input from 2 through 23,074** and **every positive root through 85,087,814**. The first input still open in this ledger is 23,075. The unrestricted equation remains open. [Candidate list](power-window-candidates.csv) · [Direct counts](power-window-exact.csv) · [Exact-count verifier](power_window_counts.py)
+Among the 34,205 integers $22{,}030\le x\le56{,}234$, exactly 4,485 survive the three analytic tests below. At each surviving input there is just one possible square. Exact prime counts exclude 453 of those 4,485. The convergent zero-sum difference gives 46 further exclusions among inputs without recorded exact counts. Together with the earlier exhaustive interval this excludes **every integer input from 2 through 24,564** and **every positive root through 96,124,251**. The first input still open in this ledger is 24,565. The unrestricted equation remains open. [Earlier interval](polynomial-inputs.md#finite-exclusions) · [Candidate list](power-window-candidates.csv) · [Direct counts](power-window-exact.csv)
 
 ## Removing the prime powers
 
@@ -34,11 +34,25 @@ $$|D(t)|\le145+\frac{(13/3)A\sqrt t+(26/11)kt}{\log^2t}.$$
 
 At either target, write $C=J(t)-\pi(t)$. Büthe's bounds at $q=\sqrt t$ give the square term $\pi(q)/2$ in $C$. All other terms are positive and total at most $\sum_{j=3}^{\lfloor\log_2t\rfloor}t^{1/j}/j$. Substituting these into $W=(\pi(t)+C-\mathrm{Ei}(\log t)-D(t))\log(t)/\sqrt t$ gives the stated intervals. Every prime-count bound used in the correction is evaluated at $q<10^{19}$. [Lee and Nosal, equation (8)](https://arxiv.org/pdf/2312.05628#page=3) · [Büthe, Theorem 2](https://arxiv.org/pdf/1511.02032#page=2)
 
+At ten billion and at these two inputs, subtracting two explicit formulas gives much narrower necessary intervals for the Chebyshev deviation. [Convergent difference of zero sums](psi-targets.md)
+
+## Subtracting the explicit formulas on the finite band
+
+A fourth analytic test excludes another 46 of the 4,485 candidate squares, leaving **4,439**. This calculation uses the verified zero height $H=3\cdot10^{12}$. At a candidate put $t=x^4$, $L=\log t$, $s=\sqrt t$, $C=J(t)-\pi(t)$ and $K=D(t)L/s$. The proposed square forces $W=(m^2+C-\operatorname{Ei}(L))L/s-K$, while Büthe's Table 1 bounds the actual $W=(\psi(t)-t)/s$. Disjoint intervals exclude the square. [Exact conversion](psi-targets.md#subtracting-two-explicit-formulas) · [Büthe, Table 1](https://arxiv.org/pdf/1511.02032#page=14)
+
+Let $B(V)$ be the explicit two-sided bound for $\sum_{|\gamma|>V}\gamma^{-2}$ used above. Below $H$ every zero has real part $1/2$. Above $H$ the functional equation pairs zeros at the same ordinate with real parts $\beta$ and $1-\beta$, giving $t^\beta+t^{1-\beta}\le t+1$. The error in $K$ after the zeros through $V\le H$ are retained is therefore at most
+
+$$
+\frac1L\left(B(V)+\frac{t+1}{2s}B(H)\right)
+$$
+
+plus the error from evaluating the retained terms. If no zeros are retained, $1/20$ replaces $B(V)$. This coarse enclosure rules out 41 squares immediately. For 12 inputs the necessary interval crosses an endpoint of Büthe's bound. Summing the first 1,561 positive zeros, through height 2,048, rules out five more at inputs 38,444, 38,691, 45,630, 47,494 and 52,654. The small elementary terms and the remainder of each inverse-power expansion use the bounds in the conversion proof. Both runs compare the required intervals against every recorded exact count in the original candidate list. [All 46 exclusions](refined-power-exclusions.csv) · [Two implementations](refined_power_windows.py)
+
 ## Exact counts and independent checks
 
 The candidate lists agree entry for entry at 128 and 256 bits. The first run uses libprimecount for $\pi(x^2)$, integer roots from FLINT, and a sum of Arb intervals. The second uses a segmented odd-integer sieve for every $\pi(x^2)$, bisection for each integer root, and one exact rational sum for the correction. The two runs use independent implementations of the starting prime-count bound. Both compute the same integer endpoints and the same possible square at each input. [Verifier](prime_power_windows.py) · [Prime-counting algorithms](https://github.com/kimwalisch/primecount)
 
-The exact-count ledger contains 159 Gourdon counts, including 4 independent Deleglise–Rivat checks. All previously recorded exact counts in this range also lie in each applicable enclosure. At the first unresolved input $x=23{,}075$ the original lower bound is 7,239,936,249,480,138, strictly greater than $85{,}087{,}814^2$. The only candidate there is $85{,}087{,}815^2$. Prime counting is nondecreasing, so the complete exclusion at smaller inputs rules out all roots through 85,087,814 at every input. Across this band 4,273 candidates remain after all recorded counts. [Direct prime counts](power-window-exact.csv) · [Exhaustive boundary check](power_window_counts.py)
+The exact-count ledger contains 410 Gourdon counts, including 5 independent Deleglise–Rivat checks. All previously recorded exact counts in this range also lie in each applicable enclosure. At the first unresolved input $x=24{,}565$ the original lower bound is 9,239,871,799,959,869, strictly greater than $96{,}124{,}251^2$. The only candidate there is $96{,}124{,}252^2$. Prime counting is nondecreasing, so the complete exclusion at smaller inputs rules out all roots through 96,124,251 at every input. Across this band 3,986 candidates remain after the refined intervals and all recorded counts. The closest recorded candidate has $x=46{,}559$ and $\pi(x^4)-334{,}613{,}798^2=-3{,}386$. [Direct prime counts](power-window-exact.csv) · [Exhaustive boundary check](power_window_counts.py)
 
 The following commands reproduce the complete lists using python-flint 0.9.0. Use the `--library` argument with the path to `libprimecount.so.9.1` and its dependencies on the library search path to replay the other sieve. The exact-count verifier accepts `--gourdon` and `--deleglise-rivat` with paths to the respective executables for optional fresh counts.
 

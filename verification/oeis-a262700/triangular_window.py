@@ -1,6 +1,7 @@
 """Check the triangular-window enclosure and the limits of absolute zero-tail bounds."""
 
 import argparse
+from functools import lru_cache
 import json
 from math import isqrt
 from pathlib import Path
@@ -25,28 +26,41 @@ def roots(bounds):
     return [isqrt(bounds[0]-1)+1, isqrt(bounds[1])]
 
 
-def triangle_radius(q, cells):
-    tau = 2*arb.pi()
-    v = arb(HEIGHT)
-    c = arb(27)/2
-    height = q/c
-    length = 3/height
-    error_constant = arb(ERROR_HUNDREDTHS)/100
-    # Charge F=1 up to H, then integrate the difference from this baseline.
-    if not v/height < arb(1)/32 or cells <= 0 or cells % 32:
-        raise ValueError('The quadrature must cover [1/32, 128]')
-    log_h = (height/tau).log()
-    base = (log_h**2-(v/tau).log()**2)/tau
-    extra = arb(0)
-    for i in range(cells//32, 128*cells):
+@lru_cache(maxsize=8)
+def quadrature_coefficients(bits, cells, start_divisor):
+    """Coefficients of log(H/(2*pi)) and 1 in the finite tail integral."""
+    if bits != ctx.prec or start_divisor not in (4, 8, 16, 32) or cells <= 0 or cells % start_divisor:
+        raise ValueError('Invalid precision or quadrature mesh')
+    slope = offset = arb(0)
+    for i in range(cells//start_divisor, 128*cells):
         a, b = arb(i)/cells, arb(i+1)/cells
         mid = (a+b)/2
         u = 3*mid
         modulus = 2*((1-u.cos())**2+(u-u.sin())**2).sqrt()/u**2
         derivative = arb(1).min(1/a)
         excess = arb(1).min(modulus+derivative/(2*cells)) - int(i < cells)
-        weight = (b/a).log()*(log_h+(a*b).log()/2)
-        extra += weight*excess
+        weight = (b/a).log()*excess
+        slope += weight
+        offset += weight*(a*b).log()/2
+    return slope, offset
+
+
+def triangle_radius(q, cells, mean_shift=None, start_divisor=32):
+    tau = 2*arb.pi()
+    v = arb(HEIGHT)
+    c = arb(27)/2 if mean_shift is None else arb(mean_shift)
+    if not c > 0:
+        raise ValueError('The mean shift must be positive')
+    height = q/c
+    if not v/height < arb(1)/start_divisor:
+        raise ValueError('The verified cutoff must precede the quadrature')
+    length = 3/height
+    error_constant = arb(ERROR_HUNDREDTHS)/100
+    # Charge F=1 up to H, then integrate the difference from this baseline.
+    log_h = (height/tau).log()
+    base = (log_h**2-(v/tau).log()**2)/tau
+    slope, offset = quadrature_coefficients(ctx.prec, cells, start_divisor)
+    extra = slope*log_h+offset
     end = arb(128)
     log_end = (height*end/tau).log()
     extra += 2*(log_end+1)/(3*end)+2*(log_end+arb(1)/2)/(9*end**2)

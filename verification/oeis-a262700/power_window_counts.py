@@ -73,7 +73,9 @@ def verify(gourdon=None, deleglise_rivat=None):
         strips = enclosures(x, squares[x], small_pi, independent=True)
         assert all(lo <= value <= hi for lo, hi in (broad, *strips))
         assert isqrt(value)**2 < value < (isqrt(value)+1)**2
-    missing = sorted(roots.keys()-known.keys())
+    refined = candidates(BASE/'refined-power-exclusions.csv')
+    assert all(roots.get(x) == m for x, m in refined.items())
+    missing = sorted(roots.keys()-known.keys()-refined.keys())
     # The first missing input has just one possible square. Monotonicity then
     # puts the prime counts at all larger inputs above the preceding square.
     first = missing[0]
@@ -82,7 +84,9 @@ def verify(gourdon=None, deleglise_rivat=None):
     assert (m-1)**2 < lower <= m*m <= upper < (m+1)**2
     closest = min((abs(known[x]-m*m), x, known[x]-m*m)
                   for x, m in roots.items() if x in known)
-    print(f'{len(roots)} candidates, {len(roots)-len(missing)} excluded by exact counts, {len(missing)} open in the band')
+    print(f'{len(roots)} candidates, {len(roots.keys() & known.keys())} excluded by exact counts, '
+          f'{len(refined.keys()-known.keys())} further exclusions from the zero-sum difference, '
+          f'{len(missing)} open in the band')
     print(f'{len(records)} direct counts in this ledger, {independent} with both algorithms')
     print(f'Every input through {first-1} and every positive root through {m-1} excluded')
     print(f'Closest checked candidate has x={closest[1]}, difference={closest[2]}')
