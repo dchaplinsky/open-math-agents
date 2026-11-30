@@ -18,7 +18,8 @@ The unrestricted conjecture remains open. [Sun's conjecture on OEIS](https://oei
 | Quartic product, $1\le z\le 435{,}563$ | Every root is excluded, for every pair of inputs. |
 | Quartic product, $1\le z\le1{,}000{,}000$ | Nine candidate triples remain. The least has $z=435{,}564$, $x=2$, and $y=751{,}250$. [Remaining triples](remaining-products.csv) |
 | Quartic root $z$ a prime power | All 5,762,859 prime powers through 100,000,000 are excluded. Through one trillion both counts would have to equal $z^2$. [Proof and verification](prime-power-roots.md) |
-| Quartic square counts | Every input through 18,104 and every positive root through 53,043,624 is excluded. [Exact counts and boundary](#square-counts-through-input-18104) |
+| Quartic square counts | Every input through 19,002 and every positive root through 58,288,295 is excluded. [Exact counts and boundary](#square-counts-through-input-19002) |
+| The individual input ten billion | The 27 possible squares occupy 16 residues modulo 256. A four-term formula for the prime count gives a test for this input. The large sums remain unevaluated. [Modular proof and exact prime-power correction](prime-count-bits.md) |
 | Quartic counts modulo a prime power | For every prime $p$, some $y$ among $2,3,6,11,29$ has $\pi(y^4)$ square modulo $p^e$ for every positive $e$. [Lean proof including the prime counts](LocalPrimePowers.lean) |
 | Frequency of equal-input square counts | Every square class has $O_\varepsilon(X^{16/19+\varepsilon})$ inputs up to $X$, uniformly in the class. In particular this bounds the square hits and gives $O_\varepsilon(X^{35/19+\varepsilon})$ quartic solution pairs. [Written proof](pair-count.md#square-classes-and-prime-moduli) |
 | Three consecutive quartic square hits | At most $O((\log X)^5)$ starting inputs through $X$ can have hits at $n,n+1,n+2$. [Written proof and local Lean lemma](pair-count.md#nearby-triples-of-square-hits) |
@@ -102,6 +103,12 @@ python3 diagonal_grid.py --below-library /path/to/libprimesieve.so.12.18 --above
 ~~~
 
 For the much larger individual input $x=10^{10}$, two explicit-formula calculations using zero brackets up to height 44 million and logarithmic averaging leave 27 possible roots. The published count at $x=10^7$ is $2\bmod4$, which excludes that input outright. [Large-input calculation and proof](zero-screen.md#a-logarithmic-average-at-ten-billion)
+
+### Square counts through input 19,002
+
+The earlier results below exclude inputs through 18,104. From 18,105 through 19,002, two implementations of Büthe's bounds leave 154 inputs with one candidate square each. Direct Gourdon 9.1 counts exclude all 154. Deleglise–Rivat 7.10 agrees at ten inputs including all six closest candidate misses. The closest of the 154 occurs at $x=18{,}704$, where the count is 186,269 above $56{,}515{,}228^2$. The enclosures and the lowest seven bits of each direct count suffice to reject all 154. [156 direct counts including boundary checks](diagonal-bit-extension.csv) · [Verification of candidates, residues and boundary](diagonal_bits.py)
+
+At 19,003 the interval contains only $58{,}288{,}296^2$ and lies strictly above $58{,}288{,}295^2$. Monotonicity then rules out every positive root through 58,288,295 at every input $x\ge2$. The first unresolved input in this contiguous search is 19,003.
 
 ### Square counts through input 18,104
 
