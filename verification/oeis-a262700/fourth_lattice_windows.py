@@ -62,8 +62,8 @@ class LowZeros:
         return lower_int((middle-error)*NORMAL_UNIT), upper_int((middle+error)*NORMAL_UNIT)
 
 
-def prime_count_bounds(x, signed, independent):
-    """Bounds from a triangular average and the Chebyshev bound of Lee and Nosal."""
+def psi_conversion(x, independent):
+    """Return the scale, main term, prime-power correction interval and integral error."""
     assert 27723 <= x <= 10**10
     q, n = arb(x*x), x**4
     t = arb(n)
@@ -78,13 +78,28 @@ def prime_count_bounds(x, signed, independent):
     anchor = arb(10**6)
     coeff = arb(1)/20 + 2/anchor.sqrt() + 1/(anchor*anchor.sqrt())
     d_error = 145 + (arb(13)/3)*coeff*q/ell**2
+    assert corr_low > 0
+    return q, ell, li, corr_low, corr_high, d_error
+
+
+def required_psi_hundredths(x, count, independent):
+    """Enclose (psi(x^4)-x^4)/x^2 if pi(x^4) is the supplied count."""
+    q, ell, li, corr_low, corr_high, d_error = psi_conversion(x, independent)
+    low = 100*ell*(count+corr_low-li-d_error)/q
+    high = 100*ell*(count+corr_high-li+d_error)/q
+    return [lower_int(low), upper_int(high)]
+
+
+def prime_count_bounds(x, signed, independent):
+    """Bounds from a triangular average and the Chebyshev bound of Lee and Nosal."""
+    q, ell, li, corr_low, corr_high, d_error = psi_conversion(x, independent)
     r = ell*(ell-ell.log())/(8*arb.pi())
     lo, hi = -r, r
     for c in (6, 9, 12):
         rad = triangle_radius(q, 256, mean_shift=c, start_divisor=4, cutoff=CUT)
         lo = lo.max(-arb(signed[1])/NORMAL_UNIT-rad)
         hi = hi.min(-arb(signed[0])/NORMAL_UNIT+rad)
-    assert lo < hi and corr_low > 0
+    assert lo < hi
     return integer_bounds(li-corr_high+q*lo/ell-d_error, li-corr_low+q*hi/ell+d_error)
 
 

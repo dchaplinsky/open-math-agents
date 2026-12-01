@@ -9,6 +9,7 @@ import subprocess
 from flint import ctx, fmpz
 
 from fourth_lattice import count_window
+from fourth_lattice_windows import required_psi_hundredths
 from higher_root_powers import verify_remaining
 from prime_power_bits import integer_root
 
@@ -25,8 +26,8 @@ def prime_base(n):
 def summarize(cert, windows, directory, power_cert, binary=None, flag='--gourdon'):
     ctx.prec=224
     classes=cert['classes']
-    rad=[d for d in range(1,20) if all(d%(p*p) for p in range(2,isqrt(d)+1))]
-    assert [c['d'] for c in classes]==rad
+    squarefree_parts=[d for d in range(1,20) if all(d%(p*p) for p in range(2,isqrt(d)+1))]
+    assert [c['d'] for c in classes]==squarefree_parts
     for c in classes:
         assert c['first']==27_723
         assert c['last']==({1:10**10,2:10**9}.get(c['d'],10**8))
@@ -80,7 +81,16 @@ def summarize(cert, windows, directory, power_cert, binary=None, flag='--gourdon
         if binary:
             assert int(subprocess.check_output([binary,str(r),flag,'--threads=1']))==p
     assert [e for e,_,_ in terms]==list(range(2,ROOT_LIMIT.bit_length()))
-    return dict(by_class=result,all_pairs=len(possible),bounded_fourth_powers=sum(d==1 and a*a<=ROOT_LIMIT for x,d,a in possible),
+    normalized=[]
+    for x,p in primes:
+        ctx.prec=192
+        limits=required_psi_hundredths(x,p**4,False)
+        ctx.prec=224
+        assert limits==required_psi_hundredths(x,p**4,True)
+        assert len(limits)==2 and limits[0]<=limits[1] and (limits[1]<-700 or limits[0]>700)
+        normalized.append([x,*limits])
+    return dict(by_class=result,all_pairs=len(possible),required_psi_hundredths=normalized,
+                bounded_fourth_powers=sum(d==1 and a*a<=ROOT_LIMIT for x,d,a in possible),
                 composite_prime_powers=sum(p for e,r,p in terms),prime_square_candidates=primes)
 
 

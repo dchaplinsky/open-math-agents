@@ -1,6 +1,6 @@
 # Squares whose roots contain a large square factor
 
-For every integer $2\le x\le10^{10}$ and every $b\ge2$, **$\pi(x^4)\ne b^{2e}$ for all $e\ge3$**. In fact, for every input $x\ge2$, no root $m\le 11\cdot10^{18}$ of the form $m=b^e$ with $e\ge3$ can satisfy $\pi(x^4)=m^2$. Two certified searches leave just the proposed sixth powers $831^6$ and $973^6$. The exact counts at their only possible inputs settle both. [Certificate](higher-root-certificate.json) · [Verifier](higher_root_powers.py)
+For every integer $2\le x\le10^{10}$ and every $b\ge2$, **$\pi(x^4)\ne b^{2e}$ for all $e\ge3$**. In fact, for every input $x\ge2$, no root $m\le 11\cdot10^{18}$ of the form $m=b^e$ with $e\ge3$ can satisfy $\pi(x^4)=m^2$. Two certified searches leave just the proposed sixth powers $831^6$ and $973^6$. Gourdon 9.1 and Deleglise–Rivat 7.10 independently give the two exact counts in the table. [Certificate](higher-root-certificate.json) · [Verifier](higher_root_powers.py)
 
 | Input $x$ | Proposed count | Actual $\pi(x^4)$ | Actual minus proposed |
 | ---: | ---: | ---: | ---: |
@@ -9,15 +9,17 @@ For every integer $2\le x\le10^{10}$ and every $b\ge2$, **$\pi(x^4)\ne b^{2e}$ f
 
 Among the **152,043,591** composite prime powers $m=p^e\le10^{19}$, only **seven** could give a diagonal square. Each is $m=p^2$. Their only possible input and prime base are given below. Ordinary prime roots and roots having multiple distinct prime factors are part of the unrestricted question. [Class enumeration](fourth-lattice-certificate.json) · [Measurement and primality checks](fourth_lattice_results.py)
 
-| Only possible $x$ | $p$ in $\pi(x^4)=p^4$ |
-| ---: | ---: |
-| 2,503,191 | 907,397 |
-| 9,128,728 | 3,239,051 |
-| 22,963,667 | 8,032,967 |
-| 116,088,797 | 39,679,441 |
-| 400,312,915 | 134,608,679 |
-| 1,196,626,891 | 396,931,427 |
-| 1,347,377,579 | 446,296,897 |
+Let $\psi(t)=\sum_{p^j\le t}\log p$, with the sum over primes and positive powers. The last column gives the interval in which the deviation $W(x)=(\psi(x^4)-x^4)/x^2$ must lie for the proposed equality. Verifying $|W(x)|\le7$ at these seven inputs would rule out every composite prime-power root through $10^{19}$. For $t=x^4$, $L=\log t$, and $C=J(t)-\pi(t)$, the partial-summation inequality below gives $W(x)=(L/x^2)(p^4+C-\operatorname{Ei}(L))+E$ at a hit, with $|E|$ at most $L/x^2$ times the stated integral error. The verifier rounds both endpoints outward to hundredths in two computations. [Deviation bounds](fourth_lattice_windows.py) · [Numeric certificate](fourth-lattice-certificate.json)
+
+| Only possible $x$ | $p$ in $\pi(x^4)=p^4$ | Required $W(x)$ |
+| ---: | ---: | ---: |
+| 2,503,191 | 907,397 | [−16.66, −16.64] |
+| 9,128,728 | 3,239,051 | [−55.30, −55.28] |
+| 22,963,667 | 8,032,967 | [19.61, 19.63] |
+| 116,088,797 | 39,679,441 | [39.85, 39.87] |
+| 400,312,915 | 134,608,679 | [173.72, 173.73] |
+| 1,196,626,891 | 396,931,427 | [7.44, 7.45] |
+| 1,347,377,579 | 446,296,897 | [−93.44, −93.43] |
 
 At the first input an exact divisor sum gives **odd** parity for the prime count. This leaves the six roots ending in 605, 607, 609, 611, 613 and 615 inside the tighter prime-count interval. The root $907397^2$ ends in 609. [Parity calculation](power-output-roots.md#all-composite-prime-power-roots-through-one-trillion) · [Tighter interval](reduced-slopes.md#two-larger-inputs)
 
