@@ -74,3 +74,5 @@ cp "$evidence_dir/PrimePowerBits.lean" "$parity_build/"
 lake env lean -DwarningAsError=true -R "$parity_build" -o "$parity_build/PrimePowerBits.olean" "$parity_build/PrimePowerBits.lean"
 lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"; lean -DwarningAsError=true "$2/CoprimePairs.lean"' _ "$parity_build" "$evidence_dir"
 ~~~
+
+At $x=2{,}503{,}191$ the XOR of 32 disjoint parts gives odd parity. It removes the five even square roots in the published interval. Both prime-counting methods also agree on every smaller correction in the parity formula. [Component bits and corrections](composite-output-certificate.json) · [Remaining roots](reduced-slopes.md#two-larger-inputs)

@@ -2,11 +2,13 @@
 
 If $\pi(x^4)=m^2$, either some prime divides the count to exponent exactly two, or $m$ has the form $a^2b^3$ for a unique positive $a$ and squarefree positive $b$. The second possibility says that $m$ is powerful, meaning every prime that divides it does so at least twice. This includes every perfect power $u^k$ with $u\ge1$ and $k\ge2$. The alternatives cover every positive square root. [Formal proof](PowerfulRoots.lean)
 
-Of the **2,158,391 powerful roots through one trillion**, the exhaustive input search leaves 185 possible pairs, the signed zero sums exclude 96 of them, and direct counts and parity leave **78**. Every powerful root through **1,442,708,288** is excluded at every input. The first pair still allowed in this certificate is $x=98{,}356$, $m=1{,}442{,}708{,}289$. [All candidates and measurements](powerful-root-certificate.json) · [Enumeration](powerful_roots.py) · [Prime-count verifier](powerful_windows.py)
+Of the **2,158,391 powerful roots through one trillion**, the exhaustive input search leaves 185 possible pairs, the signed zero sums exclude 96 of them, and direct counts and parity leave **76**. Every powerful root through **1,598,560,323** is excluded at every input. The first pair still allowed in this certificate is $x=103{,}653$, $m=1{,}598{,}560{,}324$. [All candidates and measurements](powerful-root-certificate.json) · [Enumeration](powerful_roots.py) · [Prime-count verifier](powerful_windows.py)
 
-In particular, $\pi(x^4)=a^4$ is impossible for every integer $x\ge2$ and every $1\le a\le37{,}982$. Its square root would be $m=a^2$, which is powerful. The smallest remaining candidate with $m$ itself a square is $x=98{,}356$, $m=37{,}983^2$. [Remaining pairs](powerful-root-certificate.json)
+In particular, $\pi(x^4)=a^4$ is impossible for every integer $x\ge2$ and every $1\le a\le39{,}981$. Its square root would be $m=a^2$, which is powerful. The smallest remaining candidate with $m$ itself a square is $x=103{,}653$, $m=39{,}982^2$. [Remaining pairs](powerful-root-certificate.json)
 
 The previous first candidate was $35{,}755^4$ at input $92{,}459$. The exact count there is $1{,}634{,}357{,}755{,}910{,}284{,}871 \equiv3\pmod4$. This excludes every square at that input. [Exact prime-count record](powerful-root-certificate.json)
+
+At $x=98{,}356$, the parity computation gives an even prime count, while the proposed fourth power $37{,}983^4$ is odd. At the next candidate, $x=99{,}238$, the exact count is $2{,}155{,}364{,}163{,}378{,}033{,}786$ and differs from $38{,}316^4$ by $-3{,}260{,}578{,}950$. [Recorded measurements](powerful-root-certificate.json) · [Larger search for fourth powers](fourth-lattice.md)
 
 ## An exhaustive search in both variables
 

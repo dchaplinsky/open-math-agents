@@ -45,9 +45,19 @@ def quadrature_coefficients(bits, cells, start_divisor):
     return slope, offset
 
 
-def triangle_radius(q, cells, mean_shift=None, start_divisor=32):
+@lru_cache(maxsize=16)
+def zero_count_through(cutoff):
+    value = arb(cutoff).zeta_nzeros().unique_fmpz()
+    if value is None:
+        raise ArithmeticError('Could not isolate the number of zeros at the cutoff')
+    return int(value)
+
+
+def triangle_radius(q, cells, mean_shift=None, start_divisor=32, cutoff=HEIGHT):
     tau = 2*arb.pi()
-    v = arb(HEIGHT)
+    if cutoff < 15:
+        raise ValueError('The zero-count estimate requires a cutoff above 2*pi')
+    v = arb(cutoff)
     c = arb(27)/2 if mean_shift is None else arb(mean_shift)
     if not c > 0:
         raise ValueError('The mean shift must be positive')
@@ -65,7 +75,7 @@ def triangle_radius(q, cells, mean_shift=None, start_divisor=32):
     log_end = (height*end/tau).log()
     extra += 2*(log_end+1)/(3*end)+2*(log_end+arb(1)/2)/(9*end**2)
     variation = 2*error_constant*(3*v.log()+2)/v
-    low_shift = 2*v.zeta_nzeros()*(length/2).exp()/height
+    low_shift = 2*zero_count_through(cutoff)*(length/2).exp()/height
     tail_shift = (length/2).exp()*reciprocal_square_bound(v, error_constant)
     return c*length.exp()+3/q+low_shift+base+extra/arb.pi()+variation+tail_shift
 

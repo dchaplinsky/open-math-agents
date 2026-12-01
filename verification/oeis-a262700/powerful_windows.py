@@ -193,5 +193,5 @@ if __name__=="__main__":
     assert remaining==data['remaining']
     assert all(m<n for (_,m),(_,n) in zip(remaining,remaining[1:]))
     first_fourth=next((x,isqrt(m)) for x,m in remaining if isqrt(m)**2==m)
-    assert first_fourth==(98_356,37_983)
+    assert first_fourth==(103_653,39_982)
     print(len(remaining),"remaining powerful roots, first pair",remaining[0])

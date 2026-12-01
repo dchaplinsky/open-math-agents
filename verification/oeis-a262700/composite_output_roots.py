@@ -11,6 +11,7 @@ from flint import arb, ctx, fmpz
 
 from audit import enclosure
 from power_output_roots import count_interval, lower_input
+from prime_power_bits import integer_root
 from prime_count_bits import prime_sieve
 from screen import count_bounds
 
@@ -89,15 +90,37 @@ def verify(independent, gourdon=None, parity_binary=None):
         raise ArithmeticError('The analytic candidate list did not reproduce')
     exact = {int(x):n for x,n in certificate['exact_counts'].items()}
     parity = {int(x):v for x,v in certificate['parities'].items()}
+    for key, rows in certificate.get('corrections', {}).items():
+        n = int(key)**4
+        assert [j for j,_,_ in rows] == list(range(2,n.bit_length()))
+        seen = {}
+        for j,r,pi in rows:
+            assert r == integer_root(n,j) == int(fmpz(n).root(j))
+            assert r**j <= n < (r+1)**j and 0 <= pi <= r and seen.setdefault(r,pi) == pi
+        if int(key)==2_503_191:
+            assert len(seen)==32 and sum(row[2] for row in rows)==220_432_632_477
+        if gourdon:
+            for r,pi in seen.items():
+                assert int(subprocess.check_output([gourdon,str(r),'--gourdon','--threads=1']))==pi
     for key, bits in certificate.get('partitioned_parities', {}).items():
         x = int(key)
-        if len(bits) != 16 or any(v not in (0, 1) for v in bits) or sum(bits)%2 != parity[x]:
+        if (len(bits) != {629734:16,2503191:32}[x] or any(v not in (0, 1) for v in bits)
+                or sum(bits)%2 != parity[x]):
             raise ArithmeticError(f'The parity components disagree at {x}')
-        lo, hi = enclosure(x) if independent else count_bounds(x)
-        first, last = isqrt(lo-1)+1, isqrt(hi)
-        if x == 629734 and ((first, last) != (54787360482, 54787360496) or
-                            sum(m % 2 == parity[x] for m in range(first, last+1)) != 8):
-            raise ArithmeticError('The remaining square candidates at 629734 changed')
+        if x == 629734:
+            lo,hi = enclosure(x) if independent else count_bounds(x)
+            first,last = isqrt(lo-1)+1,isqrt(hi)
+            assert (first,last)==(54787360482,54787360496)
+            assert sum(m%2==parity[x] for m in range(first,last+1))==8
+        else:
+            slopes = json.loads((BASE/'slope-zero-certificate.json').read_text())
+            idx = [case['x'] for case in slopes['prime_squares']].index(x)
+            spans = slopes['result']['large_windows'][idx]
+            for span in spans.values():
+                lo,hi=span['prime_count']
+                first,last=isqrt(lo-1)+1,isqrt(hi)
+                assert (first,last)==(823369315605,823369315615)
+                assert sum(m%2==parity[x] for m in range(first,last+1))==6
         if parity_binary:
             for i, expected in enumerate(bits):
                 out = subprocess.check_output([parity_binary, str(x**4), str(i), str(len(bits))])

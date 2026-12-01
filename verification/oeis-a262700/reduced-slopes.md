@@ -16,12 +16,12 @@ The search uses the previously verified exclusion through 23,074 and the sharper
 
 ## Two larger inputs
 
-The table gives all square roots still consistent with the new 224-bit intervals. A separate 192-bit computation gives the same endpoints for the roots. At 629,734 the independently checked even parity leaves precisely four possible roots. The prime-square target at 2,503,191 is still inside its interval. [Interval certificate](slope-zero-certificate.json) · [Verifier](slope_zero_windows.py) · [Parity evidence](power-output-roots.md#all-composite-prime-power-roots-through-one-trillion)
+The table gives all square roots still consistent with the new 224-bit intervals. A separate 192-bit computation gives the same endpoints for the roots. At 629,734 the independently checked even parity leaves precisely four possible roots. The odd parity at 2,503,191 leaves six roots, including the prime-square target. [Interval certificate](slope-zero-certificate.json) · [Verifier](slope_zero_windows.py) · [Parity evidence](power-output-roots.md#all-composite-prime-power-roots-through-one-trillion)
 
 | Input | First possible root | Last possible root | Remaining roots |
 | ---: | ---: | ---: | --- |
 | 629,734 | 54,787,360,486 | 54,787,360,492 | 486, 488, 490 and 492 as the final three digits |
-| 2,503,191 | 823,369,315,605 | 823,369,315,615 | All 11 consecutive integers |
+| 2,503,191 | 823,369,315,605 | 823,369,315,615 | 605, 607, 609, 611, 613 and 615 as the final three digits |
 
 For these two intervals use the triangular average and the classical Riemann hypothesis. For each integer mean-shift parameter between 4 and 12, the verified-zero cutoff lies below one quarter of the smoothing height. Charge the bound $F\le1$ up to $H$ and integrate its correction over the cells from $1/4$ to 128. The integrated cell weight is affine in $\log(H/(2\pi))$, so its two coefficients can be calculated once per mesh. Taking the smallest of the nine upper bounds preserves the enclosure. Both precisions recompute the low and high signed zero sums with different techniques. [Triangular kernel and quadrature](triangular-window.md#a-triangular-average) · [RH verification](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 

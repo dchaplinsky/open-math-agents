@@ -1,0 +1,157 @@
+{
+  "screen": {
+    "previous_root": 121682666,
+    "limit": 11000000000000000000,
+    "exponents": [
+      {
+        "e": 3,
+        "first": 496,
+        "last": 2223980,
+        "checked": 2223485,
+        "candidates": [
+          [
+            61370,
+            831
+          ],
+          [
+            78188,
+            973
+          ]
+        ]
+      },
+      {
+        "e": 4,
+        "first": 106,
+        "last": 57590,
+        "checked": 57485,
+        "candidates": []
+      },
+      {
+        "e": 5,
+        "first": 42,
+        "last": 6431,
+        "checked": 6390,
+        "candidates": []
+      },
+      {
+        "e": 7,
+        "first": 15,
+        "last": 525,
+        "checked": 511,
+        "candidates": []
+      },
+      {
+        "e": 11,
+        "first": 6,
+        "last": 53,
+        "checked": 48,
+        "candidates": []
+      },
+      {
+        "e": 13,
+        "first": 5,
+        "last": 29,
+        "checked": 25,
+        "candidates": []
+      },
+      {
+        "e": 17,
+        "first": 3,
+        "last": 13,
+        "checked": 11,
+        "candidates": []
+      },
+      {
+        "e": 19,
+        "first": 3,
+        "last": 10,
+        "checked": 8,
+        "candidates": []
+      },
+      {
+        "e": 23,
+        "first": 3,
+        "last": 6,
+        "checked": 4,
+        "candidates": []
+      },
+      {
+        "e": 29,
+        "first": 2,
+        "last": 4,
+        "checked": 3,
+        "candidates": []
+      },
+      {
+        "e": 31,
+        "first": 2,
+        "last": 4,
+        "checked": 3,
+        "candidates": []
+      },
+      {
+        "e": 37,
+        "first": 2,
+        "last": 3,
+        "checked": 2,
+        "candidates": []
+      },
+      {
+        "e": 41,
+        "first": 2,
+        "last": 2,
+        "checked": 1,
+        "candidates": []
+      },
+      {
+        "e": 43,
+        "first": 2,
+        "last": 2,
+        "checked": 1,
+        "candidates": []
+      },
+      {
+        "e": 47,
+        "first": 2,
+        "last": 2,
+        "checked": 1,
+        "candidates": []
+      },
+      {
+        "e": 53,
+        "first": 2,
+        "last": 2,
+        "checked": 1,
+        "candidates": []
+      },
+      {
+        "e": 59,
+        "first": 2,
+        "last": 2,
+        "checked": 1,
+        "candidates": []
+      },
+      {
+        "e": 61,
+        "first": 2,
+        "last": 2,
+        "checked": 1,
+        "candidates": []
+      }
+    ],
+    "pairs": [
+      [
+        61370,
+        573856191
+      ],
+      [
+        78188,
+        921167317
+      ]
+    ]
+  },
+  "counts": {
+    "61370": 329310922379749901,
+    "78188": 848549220855211158
+  }
+}
