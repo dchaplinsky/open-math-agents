@@ -2,7 +2,7 @@
 
 If $\pi(x^4)=m^2$, either some prime divides the count to exponent exactly two, or $m$ has the form $a^2b^3$ for a unique positive $a$ and squarefree positive $b$. The second possibility says that $m$ is powerful, meaning every prime that divides it does so at least twice. This includes every perfect power $u^k$ with $u\ge1$ and $k\ge2$. The alternatives cover every positive square root. [Formal proof](PowerfulRoots.lean)
 
-Of the **2,158,391 powerful roots through one trillion**, the exhaustive input search leaves 185 possible pairs, the signed zero sums exclude 96 of them, and direct counts and parity leave **82**. Every powerful root through **1,034,943,007** is excluded at every input. The first pair still allowed in this certificate is $x=82{,}988$, $m=1{,}034{,}943{,}008$. [All candidates and measurements](powerful-root-certificate.json) · [Enumeration](powerful_roots.py) · [Prime-count verifier](powerful_windows.py)
+Of the **2,158,391 powerful roots through one trillion**, the exhaustive input search leaves 185 possible pairs, the signed zero sums exclude 96 of them, and direct counts and parity leave **79**. Every powerful root through **1,278,420,024** is excluded at every input. The first pair still allowed in this certificate is $x=92{,}459$, $m=1{,}278{,}420{,}025$. [All candidates and measurements](powerful-root-certificate.json) · [Enumeration](powerful_roots.py) · [Prime-count verifier](powerful_windows.py)
 
 In particular, $\pi(x^4)=a^4$ is impossible for every integer $x\ge2$ and every $1\le a\le35{,}754$. Its square root would be $m=a^2$, which is powerful. The smallest remaining candidate with $m$ itself a square is $x=92{,}459$, $m=35{,}755^2$. [Remaining pairs](powerful-root-certificate.json)
 
