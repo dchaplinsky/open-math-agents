@@ -32,17 +32,17 @@ At $x=10^{10}$ the certified square-root interval gives exactly the 26 signed of
 
 ## An exhaustive search in small numerators and offsets
 
-For the joint conditions $C_x=m^2$, $1\le p\le50{,}000$, $q\ge1$ and $|qm-px|\le32$, two exhaustive enumerations give 2,473 candidate tuples $(p,q,x,m)$ with $p/q$ in lowest terms, at 285 inputs. The signed prime-count windows and previous refined bounds leave 932 tuples. Exact counts and modular checks leave 887 tuples at 221 inputs. The first possible numerator in each narrower range gives the following proven exclusions for every integer input and every positive denominator. Dividing $p,q$ by their greatest common divisor can only decrease the numerator and absolute error. [Initial tuples](affine-candidates.csv) · [Measurements and survivors](affine-certificate.json)
+For the joint conditions $C_x=m^2$, $1\le p\le50{,}000$, $q\ge1$ and $|qm-px|\le32$, two exhaustive enumerations give 2,473 candidate tuples $(p,q,x,m)$ with $p/q$ in lowest terms, at 285 inputs. The signed prime-count windows and previous refined bounds leave 932 tuples. Exact counts and modular checks leave 872 tuples at 219 inputs. The first possible numerator in each narrower range gives the following proven exclusions for every integer input and every positive denominator. Dividing $p,q$ by their greatest common divisor can only decrease the numerator and absolute error. [Initial tuples](affine-candidates.csv) · [Measurements and survivors](affine-certificate.json)
 
 | Largest allowed value of $\lvert qm-px\rvert$ | Every positive numerator through this bound is excluded |
 | ---: | ---: |
 | 0 | 25,167 |
-| 1 | 19,424 |
-| 2 | 10,843 |
-| 4 | 10,843 |
-| 8 | 8,606 |
-| 16 | 8,606 |
-| 32 | 8,606 |
+| 1 | 20,749 |
+| 2 | 14,941 |
+| 4 | 14,941 |
+| 8 | 11,637 |
+| 16 | 8,845 |
+| 32 | 8,771 |
 
 To prove the finite search region, the verified prefix allows $x\ge26{,}281$, so $qm\le px+32\le(p+1)x$. Chebyshev's bound $x^4<8C_x\log x$ yields $(qx)^2<8(p+1)^2\log x$. For $x\ge B=2^{20}$, $\log x=\log B+\log(x/B)<14x/B$ and $112(50{,}001)^2<B^2$, giving $x^2<Bx$. Thus $x<B$ and $qx<11(p+1)$. Lean proves the triangle directly for every nonnegative allowed error at most $x$. [Chebyshev inequality and finite proof](AffineSlopes.lean)
 

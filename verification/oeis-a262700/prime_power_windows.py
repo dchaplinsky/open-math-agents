@@ -114,7 +114,8 @@ def integer_bounds(lo, hi):
 def enclosures(x, pi_square, pi_small, independent):
     n = x**4
     block = (n//10**16).bit_length()-1
-    assert FIRST <= x <= LAST and 10**16 << block <= n <= min(10**19, 10**16 << (block+1))
+    # The published dyadic tables start at 10^16. The original search starts later.
+    assert 10_000 <= x <= LAST and 10**16 << block <= n <= min(10**19, 10**16 << (block+1))
     if independent:
         scaled = pi_square*(DENOMINATOR//2)
         for j in range(3, n.bit_length()):
