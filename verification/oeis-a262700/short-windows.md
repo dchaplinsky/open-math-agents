@@ -19,7 +19,7 @@ $$
   \pi(28{,}311^4)=16{,}069{,}552{,}088{,}439{,}200
       =126{,}765{,}737^2+11{,}286{,}031,
 $$
-strictly between consecutive squares. This argument allows an isolated hit beyond the verified contiguous range. [Candidate list](power-window-candidates.csv) · [Exact counts](power-window-exact.csv) · [Contiguous range proof](power-windows.md)
+strictly between consecutive squares. The Gourdon and Deleglise–Rivat algorithms gave the same exact count. This argument allows an isolated hit beyond the verified contiguous range. [Candidate list](power-window-candidates.csv) · [Exact counts](power-window-exact.csv) · [Contiguous range proof](power-windows.md)
 
 The first neighboring pair still open in this ledger starts at 29,305. Thus for every $2\le n\le29{,}304$ at least one of $P_n,P_{n+1}$ is a nonsquare. [Inputs and exact counts](power-window-exact.csv)
 
