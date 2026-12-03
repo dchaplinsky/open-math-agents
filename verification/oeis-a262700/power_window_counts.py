@@ -117,7 +117,7 @@ def verify(gourdon=None, deleglise_rivat=None):
     # Cross-check every known count in this range against all three analytic intervals,
     # including known inputs the analytic test rules out on its own.
     checked = sorted(x for x in known if FIRST <= x <= LAST)
-    squares = segmented_counts(FIRST, max(checked))
+    squares = segmented_counts(FIRST, LAST)
     small_pi = make_small_pi()
     for x in checked:
         value = known[x]
@@ -129,13 +129,13 @@ def verify(gourdon=None, deleglise_rivat=None):
     refined = candidates(BASE/'refined-power-exclusions.csv')
     assert all(roots.get(x) == m for x, m in refined.items())
     missing = sorted(roots.keys()-known.keys()-refined.keys())
-    # The first missing input has just one possible square. Monotonicity then
-    # puts the prime counts at all larger inputs above the preceding square.
-    first = missing[0]
+    first = missing[0] if missing else LAST+1
     lower, upper = enclosure(first)
-    m = roots[first]
+    assert (lower, upper) == count_bounds(first)
+    m = isqrt(lower-1)+1
+    if missing:
+        assert m == roots[first] and m*m <= upper < (m+1)**2
     verify_contiguous(first, known, refined, squares, small_pi)
-    assert (m-1)**2 < lower <= m*m <= upper < (m+1)**2
     closest = min((abs(known[x]-m*m), x, known[x]-m*m)
                   for x, m in roots.items() if x in known)
     print(f'{len(roots)} candidates, {len(roots.keys() & known.keys())} excluded by exact counts, '

@@ -7,9 +7,9 @@ For every integer $2\le x\le10^{10}$ and every $b\ge2$, **$\pi(x^4)\ne b^{2e}$ f
 | 61,370 | $831^6$ | 329,310,922,379,749,901 | −5,569,278,580 |
 | 78,188 | $973^6$ | 848,549,220,855,211,158 | −5,053,767,331 |
 
-Among the **152,043,591** composite prime powers $m=p^e\le10^{19}$, only **seven** could give a diagonal square. Each is $m=p^2$. Their only possible input and prime base are given below. Ordinary prime roots and roots having multiple distinct prime factors are part of the unrestricted question. [Class enumeration](fourth-lattice-certificate.json) · [Measurement and primality checks](fourth_lattice_results.py)
+Among the **152,043,591** composite prime powers $m=p^e\le10^{19}$, only **six** could give a diagonal square after a shifted-average calculation rules out the seventh initial candidate. Each is $m=p^2$. Their only possible input and prime base are given below. Ordinary prime roots and roots having multiple distinct prime factors are part of the unrestricted question. [Class enumeration](fourth-lattice-certificate.json) · [Measurement and primality checks](fourth_lattice_results.py)
 
-Let $\psi(t)=\sum_{p^j\le t}\log p$, with the sum over primes and positive powers. The last column gives the interval in which the deviation $W(x)=(\psi(x^4)-x^4)/x^2$ must lie for the proposed equality. Verifying $|W(x)|\le7$ at these seven inputs would rule out every composite prime-power root through $10^{19}$. For $t=x^4$, $L=\log t$, and $C=J(t)-\pi(t)$, the partial-summation inequality below gives $W(x)=(L/x^2)(p^4+C-\operatorname{Ei}(L))+E$ at a hit, with $|E|$ at most $L/x^2$ times the stated integral error. The verifier rounds both endpoints outward to hundredths in two computations. [Deviation bounds](fourth_lattice_windows.py) · [Numeric certificate](fourth-lattice-certificate.json)
+Let $\psi(t)=\sum_{p^j\le t}\log p$, with the sum over primes and positive powers. The last column gives the interval in which the deviation $W(x)=(\psi(x^4)-x^4)/x^2$ must lie for the proposed equality. Verifying $|W(x)|\le7$ at these six inputs would rule out every composite prime-power root through $10^{19}$. For $t=x^4$, $L=\log t$, and $C=J(t)-\pi(t)$, the partial-summation inequality below gives $W(x)=(L/x^2)(p^4+C-\operatorname{Ei}(L))+E$ at a hit, with $|E|$ at most $L/x^2$ times the stated integral error. The verifier rounds both endpoints outward to hundredths in two computations. [Deviation bounds](fourth_lattice_windows.py) · [Numeric certificate](fourth-lattice-certificate.json)
 
 | Only possible $x$ | $p$ in $\pi(x^4)=p^4$ | Required $W(x)$ |
 | ---: | ---: | ---: |
@@ -17,9 +17,10 @@ Let $\psi(t)=\sum_{p^j\le t}\log p$, with the sum over primes and positive power
 | 9,128,728 | 3,239,051 | [−55.30, −55.28] |
 | 22,963,667 | 8,032,967 | [19.61, 19.63] |
 | 116,088,797 | 39,679,441 | [39.85, 39.87] |
-| 400,312,915 | 134,608,679 | [173.72, 173.73] |
 | 1,196,626,891 | 396,931,427 | [7.44, 7.45] |
 | 1,347,377,579 | 446,296,897 | [−93.44, −93.43] |
+
+At $x=400{,}312{,}915$ the initial candidate $134{,}608{,}679^4$ requires $W(x)\ge173.72$. Two certified upper bounds give $W(x)\le173.1142$ and $W(x)\le173.0984$. This eliminates the proposed equality. [Shifted-average proof and reproduction](shifted-chebyshev.md)
 
 At the first input an exact divisor sum gives **odd** parity for the prime count. This leaves the six roots ending in 605, 607, 609, 611, 613 and 615 inside the tighter prime-count interval. The root $907397^2$ ends in 609. [Parity calculation](power-output-roots.md#all-composite-prime-power-roots-through-one-trillion) · [Tighter interval](reduced-slopes.md#two-larger-inputs)
 
@@ -33,7 +34,7 @@ For a quick enclosure put $F(x)=\operatorname{Ei}(4\log x)$. In a block with lef
 
 Every positive integer $m$ can be written uniquely as $m=da^2$ with $d$ squarefree. For a fixed $d$ we test $\pi(x^4)=d^2a^4$. The search covers all $x\le10^{10}$ for $d=1$, all $x\le10^9$ for $d=2$, and all $x\le10^8$ for every other squarefree $d\le19$. The earlier unrestricted prefix covers $x<27723$. Across the thirteen classes two enumerations agree on all 1,268 pairs surviving the initial intervals. A signed sum over the first 2,001,052 positive zeta zeros leaves 883. The table records the effect of the remaining checks. [Integer decomposition in Lean](FourthLattice.lean) · [Candidate search](fourth_lattice.py) · [Certified signed windows](fourth-lattice-windows.csv)
 
-| Squarefree $d$ | Inputs through | Initial pairs | After signed window | Still possible |
+| Squarefree $d$ | Inputs through | Initial pairs | After signed window | After initial checks |
 | ---: | ---: | ---: | ---: | ---: |
 | 1 | 10,000,000,000 | 408 | 318 | 296 |
 | 2 | 1,000,000,000 | 194 | 129 | 123 |
@@ -49,7 +50,7 @@ Every positive integer $m$ can be written uniquely as $m=da^2$ with $d$ squarefr
 | 17 | 100,000,000 | 47 | 33 | 33 |
 | 19 | 100,000,000 | 43 | 30 | 30 |
 
-For $d=1$ the left-tangent run used 1,615,681 blocks and examined 807,792 integer points in the strips through ten billion. It returned 408 initial candidate pairs. The right-tangent implementation and its different block boundaries returned exactly the same pairs. Direct examination of every input through one million also gives the same 56 pairs in the overlap. In the previous exhaustive powerful-root study, all 76 preliminary square-root candidates from the overlap $x\ge27723$, $a\le10^6$ agree. A lower prime-count bound at $x=10^{10}+1$ already exceeds $10^{38}$. Hence the search for $d=1$ covers every $m=a^2\le10^{19}$ at **all** inputs. Primality tests on the remaining bases give the seven prime squares above. The number of composite prime powers through $M=10^{19}$ is exactly $\sum_{e=2}^{\lfloor\log_2 M\rfloor}\pi(\lfloor M^{1/e}\rfloor)$. Both Gourdon and Deleglise–Rivat give every summand. [Enumeration and small-count certificate](fourth-lattice-certificate.json)
+For $d=1$ the left-tangent run used 1,615,681 blocks and examined 807,792 integer points in the strips through ten billion. It returned 408 initial candidate pairs. The right-tangent implementation and its different block boundaries returned exactly the same pairs. Direct examination of every input through one million also gives the same 56 pairs in the overlap. In the previous exhaustive powerful-root study, all 76 preliminary square-root candidates from the overlap $x\ge27723$, $a\le10^6$ agree. A lower prime-count bound at $x=10^{10}+1$ already exceeds $10^{38}$. Hence the search for $d=1$ covers every $m=a^2\le10^{19}$ at **all** inputs. Primality tests on the remaining bases give seven initial prime squares. The shifted-average bound eliminates one. The number of composite prime powers through $M=10^{19}$ is exactly $\sum_{e=2}^{\lfloor\log_2 M\rfloor}\pi(\lfloor M^{1/e}\rfloor)$. Both Gourdon and Deleglise–Rivat give every summand. [Enumeration and small-count certificate](fourth-lattice-certificate.json)
 
 For $27723\le x\le10^{10}$ set $L=4\log x$, $F=\operatorname{Ei}(L)$, $G=F^{1/4}/\sqrt d$ and $B=L e^{-L}\operatorname{Ei}(L)$. Then $40<L<93$ and
 $$

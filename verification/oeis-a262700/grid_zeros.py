@@ -50,7 +50,7 @@ def initialize(library, end, radius, samples, width, bits):
     TAU, LOG_PI = 2*arb.pi(), arb.pi().log()
     RADIUS, SAMPLES, WIDTH = radius,samples,width
     limit = upper((arb(end)/TAU).sqrt())
-    if not 1 <= width <= 32 or not 1 <= end <= 45_000_000 or width*samples > 512:
+    if not 1 <= width <= 32 or not 1 <= end <= 125_000_000 or width*samples > 512:
         raise ValueError('Unsupported grid configuration')
     logs = [approx(TURN*arb(j).log()/(SCALE*TAU)) for j in range(1,limit+1)]
     ws = [approx(WEIGHT_SCALE/arb(j).sqrt()) for j in range(1,limit+1)]
@@ -155,7 +155,7 @@ def run(args):
     if not CUT<=args.start<args.stop or args.workers<1 or args.bits<96 or args.samples not in (4,8,16) or not 0<args.radius<SCALE//args.samples:
         raise ValueError('Invalid zero scan')
     height=args.bound_height or args.stop
-    if not args.stop<=height<=45_000_000:
+    if not args.stop<=height<=125_000_000:
         raise ValueError('The common error bound must cover the entire segment')
     args.output.mkdir(exist_ok=True,parents=True)
     tasks=[(a,min(a+CHUNK,args.stop),args.output) for a in range(args.start,args.stop,CHUNK)]
